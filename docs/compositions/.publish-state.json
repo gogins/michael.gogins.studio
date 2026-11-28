@@ -1,754 +1,284 @@
 {
   "files": {
-    "big_bell/big_bell-manifest.json": {
+    "Side_Steps/Side_Steps-manifest.json": {
       "kind": "manifest",
-      "sha256": "860c9bda4a4b3e0a0b6c4dd1273051cc809c705872ebd1e9b6ee54f70dbe10e9",
-      "source": "music/ai-compositions/big_bell/big_bell-manifest.json"
+      "sha256": "db9ed950e8d45cf5e8dcfa5ba06216e98315f082db27ab443dcc7957ad633121",
+      "source": "music/ai-compositions/Side_Steps/Side_Steps-manifest.json"
     },
-    "big_bell/big_bell-prompt-001.md": {
+    "Side_Steps/Side_Steps-prompt-001.md": {
       "kind": "prompts",
-      "sha256": "776861008f933c79ea2f4841da6c43c61089f577fb83091b2b4ea6f1090b4076",
-      "source": "music/ai-compositions/big_bell/big_bell-prompt-001.md"
+      "sha256": "85ce54465bb1a877437579c84145d3a4294991197f316bd0bd2c513ea6ae9527",
+      "source": "music/ai-compositions/Side_Steps/Side_Steps-prompt-001.md"
     },
-    "big_bell/big_bell-prompt-002.md": {
+    "Side_Steps/Side_Steps-prompt-002.md": {
       "kind": "prompts",
-      "sha256": "9357a925226f7252faddcd5c2f20deb7fe32243dfc1d12ae04a5d07400c50196",
-      "source": "music/ai-compositions/big_bell/big_bell-prompt-002.md"
+      "sha256": "bbf3f10cb3d217e96097cfa2c11b463438b67d1d72cf9b8fc79aa70e550ee0fb",
+      "source": "music/ai-compositions/Side_Steps/Side_Steps-prompt-002.md"
     },
-    "big_bell/big_bell-prompt-003.md": {
+    "Side_Steps/Side_Steps-prompt-003.md": {
       "kind": "prompts",
-      "sha256": "b5a30c29d160a656cdf9830973d7fc5ef7567b5d3f1e93f79ae84989c1de1f17",
-      "source": "music/ai-compositions/big_bell/big_bell-prompt-003.md"
+      "sha256": "6bf697ebf627e5d972e6539f839e8900e428b1feb8ed4e017c956a53ec673beb",
+      "source": "music/ai-compositions/Side_Steps/Side_Steps-prompt-003.md"
     },
-    "big_bell/big_bell-prompt-004.md": {
+    "Side_Steps/Side_Steps-prompt-004.md": {
       "kind": "prompts",
-      "sha256": "22e954c7cc6f0d6d0a74d988e08e81af361191f78952723574e48bafb57afb60",
-      "source": "music/ai-compositions/big_bell/big_bell-prompt-004.md"
+      "sha256": "0fbbe532a2681bad9eaf6094a78b3a56c6cd6c4ac7e348b98839e3104e956027",
+      "source": "music/ai-compositions/Side_Steps/Side_Steps-prompt-004.md"
     },
-    "big_bell/big_bell-prompt-005.md": {
+    "Side_Steps/Side_Steps-prompt-005.md": {
       "kind": "prompts",
-      "sha256": "10a84d4d05822c4cb9ff3cfa298480d025bd4edf37d51371bbcc247cb48b1a3e",
-      "source": "music/ai-compositions/big_bell/big_bell-prompt-005.md"
+      "sha256": "c7e4161b721e7dfbe7a795959435c05ac4aeea5a83787b6d289b1c5892507155",
+      "source": "music/ai-compositions/Side_Steps/Side_Steps-prompt-005.md"
     },
-    "big_bell/big_bell-prompt-006.md": {
+    "Side_Steps/Side_Steps-prompt-006.md": {
       "kind": "prompts",
-      "sha256": "a7afc19da9824573c08222074ff0d12e364f44fecb4b9a6d478e143c94563a76",
-      "source": "music/ai-compositions/big_bell/big_bell-prompt-006.md"
+      "sha256": "ecf1bbdba738cfda90415f26b11e079fd814b7eab77540742868842d781e0e36",
+      "source": "music/ai-compositions/Side_Steps/Side_Steps-prompt-006.md"
     },
-    "big_bell/big_bell-prompt-007.md": {
+    "Side_Steps/Side_Steps-prompt-007.md": {
       "kind": "prompts",
-      "sha256": "7235d173bf7e1cb2334bdd8a0d3fc3f7b7c8d59b950a792688c5f234d7cde221",
-      "source": "music/ai-compositions/big_bell/big_bell-prompt-007.md"
+      "sha256": "3e1dcd29ef1a154a714fb435528d5b65ecf43c04b03b9d9f3e9caa1c43aed874",
+      "source": "music/ai-compositions/Side_Steps/Side_Steps-prompt-007.md"
     },
-    "big_bell/big_bell-prompt-008.md": {
-      "kind": "prompts",
-      "sha256": "d86587d65a7c23e8cdb9b75a1ffc363dd9b48996b9b6b7763113cda38cf83bd1",
-      "source": "music/ai-compositions/big_bell/big_bell-prompt-008.md"
-    },
-    "big_bell/big_bell-prompt-009.md": {
-      "kind": "prompts",
-      "sha256": "24c1b06514d4f80779184da9695948fcd179e43b64b8a3b91605e5978a5f10c2",
-      "source": "music/ai-compositions/big_bell/big_bell-prompt-009.md"
-    },
-    "big_bell/big_bell-prompt-010.md": {
-      "kind": "prompts",
-      "sha256": "a4a4bea584d6bcaaea02e019a8d9f1c634bd43502f976d6df98ece1e690c918f",
-      "source": "music/ai-compositions/big_bell/big_bell-prompt-010.md"
-    },
-    "big_bell/big_bell.csd": {
+    "Side_Steps/Side_Steps.csd": {
       "kind": "csd",
-      "sha256": "ac24360903a0eaf2ddcc7f74a051c6055b483fd0eef30c18ab0aaf0627b2225a",
-      "source": "music/ai-compositions/big_bell/big_bell.csd"
+      "sha256": "fe661757b2be7170b3cc0d522c7a7b0ac1af57246309ca14cb6e3437d5968f5f",
+      "source": "music/ai-compositions/Side_Steps/Side_Steps.csd"
     },
-    "big_bell/outputs/big_bell.mid": {
+    "Side_Steps/code/Side_Steps-generate.py": {
+      "kind": "code",
+      "sha256": "73df7f6c92df8d2432c9dae680ca474acf644cf69dceedf2daf9084f9e6e7d94",
+      "source": "music/ai-compositions/Side_Steps/code/Side_Steps-generate.py"
+    },
+    "Side_Steps/outputs/Side_Steps.mid": {
       "kind": "derived",
-      "sha256": "4f3174500f6c759687e25b68b80c6793b02070a829aabadbd49bb2698389db71",
-      "source": "music/ai-compositions/big_bell/outputs/big_bell.mid"
+      "sha256": "f92d4b4b2a1df05d3bb6afd637c257082881fc3e177e660418a21d0c2d7cdcfd",
+      "source": "music/ai-compositions/Side_Steps/outputs/Side_Steps.mid"
     },
-    "big_bell/version-0001/big_bell-manifest.json": {
+    "Side_Steps/version-0001/Side_Steps-manifest.json": {
       "kind": "manifest",
-      "sha256": "66095494397a63fdeba562e5573c4a80cfe138f251f7aa1e57fe94123d9e4f3e",
-      "source": "music/ai-compositions/big_bell/version-0001/big_bell-manifest.json"
+      "sha256": "953d5868579e06bc56f8419e9242652c1d3e38900f7e2de52c3427952a648651",
+      "source": "music/ai-compositions/Side_Steps/version-0001/Side_Steps-manifest.json"
     },
-    "big_bell/version-0001/big_bell-prompt-001.md": {
+    "Side_Steps/version-0001/Side_Steps-prompt-001.md": {
       "kind": "prompts",
-      "sha256": "776861008f933c79ea2f4841da6c43c61089f577fb83091b2b4ea6f1090b4076",
-      "source": "music/ai-compositions/big_bell/version-0001/big_bell-prompt-001.md"
+      "sha256": "85ce54465bb1a877437579c84145d3a4294991197f316bd0bd2c513ea6ae9527",
+      "source": "music/ai-compositions/Side_Steps/version-0001/Side_Steps-prompt-001.md"
     },
-    "big_bell/version-0001/big_bell.csd": {
+    "Side_Steps/version-0001/Side_Steps.csd": {
       "kind": "csd",
-      "sha256": "ddcd94f2814274a7c79b55ad2c5e83d3702fc56f59c7af53499a41076c58c4de",
-      "source": "music/ai-compositions/big_bell/version-0001/big_bell.csd"
+      "sha256": "09316bf447d5818d5620e8e3b49c23ac175af73e5deeb63f4cce44615406ea9f",
+      "source": "music/ai-compositions/Side_Steps/version-0001/Side_Steps.csd"
     },
-    "big_bell/version-0002/big_bell-manifest.json": {
-      "kind": "manifest",
-      "sha256": "05f2e0cf06569de2e817a21f7f20e769baef245c71a6ed5ef91ddfce8f2003bb",
-      "source": "music/ai-compositions/big_bell/version-0002/big_bell-manifest.json"
-    },
-    "big_bell/version-0002/big_bell-prompt-001.md": {
-      "kind": "prompts",
-      "sha256": "776861008f933c79ea2f4841da6c43c61089f577fb83091b2b4ea6f1090b4076",
-      "source": "music/ai-compositions/big_bell/version-0002/big_bell-prompt-001.md"
-    },
-    "big_bell/version-0002/big_bell-prompt-002.md": {
-      "kind": "prompts",
-      "sha256": "9357a925226f7252faddcd5c2f20deb7fe32243dfc1d12ae04a5d07400c50196",
-      "source": "music/ai-compositions/big_bell/version-0002/big_bell-prompt-002.md"
-    },
-    "big_bell/version-0002/big_bell.csd": {
-      "kind": "csd",
-      "sha256": "ee643d9b11fdf60454e1f0f15a5db1c5d2e84c7324815a361cc3462f63ee26d3",
-      "source": "music/ai-compositions/big_bell/version-0002/big_bell.csd"
-    },
-    "big_bell/version-0003/big_bell-manifest.json": {
-      "kind": "manifest",
-      "sha256": "6e30c15d81e2bdeec031eceebb94ac9834a64fc25da2abe09bfe6d064bcec40d",
-      "source": "music/ai-compositions/big_bell/version-0003/big_bell-manifest.json"
-    },
-    "big_bell/version-0003/big_bell-prompt-001.md": {
-      "kind": "prompts",
-      "sha256": "776861008f933c79ea2f4841da6c43c61089f577fb83091b2b4ea6f1090b4076",
-      "source": "music/ai-compositions/big_bell/version-0003/big_bell-prompt-001.md"
-    },
-    "big_bell/version-0003/big_bell-prompt-002.md": {
-      "kind": "prompts",
-      "sha256": "9357a925226f7252faddcd5c2f20deb7fe32243dfc1d12ae04a5d07400c50196",
-      "source": "music/ai-compositions/big_bell/version-0003/big_bell-prompt-002.md"
-    },
-    "big_bell/version-0003/big_bell-prompt-003.md": {
-      "kind": "prompts",
-      "sha256": "b5a30c29d160a656cdf9830973d7fc5ef7567b5d3f1e93f79ae84989c1de1f17",
-      "source": "music/ai-compositions/big_bell/version-0003/big_bell-prompt-003.md"
-    },
-    "big_bell/version-0003/big_bell.csd": {
-      "kind": "csd",
-      "sha256": "ccfa1b4a6195b0a020b41a480fc680b78c07f157b0c69807315507a4d4c6c331",
-      "source": "music/ai-compositions/big_bell/version-0003/big_bell.csd"
-    },
-    "big_bell/version-0004/big_bell-manifest.json": {
-      "kind": "manifest",
-      "sha256": "c00cc3d4876712c6b943ab5a8c305524de16be16fad21364e247ca002662b884",
-      "source": "music/ai-compositions/big_bell/version-0004/big_bell-manifest.json"
-    },
-    "big_bell/version-0004/big_bell-prompt-001.md": {
-      "kind": "prompts",
-      "sha256": "776861008f933c79ea2f4841da6c43c61089f577fb83091b2b4ea6f1090b4076",
-      "source": "music/ai-compositions/big_bell/version-0004/big_bell-prompt-001.md"
-    },
-    "big_bell/version-0004/big_bell-prompt-002.md": {
-      "kind": "prompts",
-      "sha256": "9357a925226f7252faddcd5c2f20deb7fe32243dfc1d12ae04a5d07400c50196",
-      "source": "music/ai-compositions/big_bell/version-0004/big_bell-prompt-002.md"
-    },
-    "big_bell/version-0004/big_bell-prompt-003.md": {
-      "kind": "prompts",
-      "sha256": "b5a30c29d160a656cdf9830973d7fc5ef7567b5d3f1e93f79ae84989c1de1f17",
-      "source": "music/ai-compositions/big_bell/version-0004/big_bell-prompt-003.md"
-    },
-    "big_bell/version-0004/big_bell-prompt-004.md": {
-      "kind": "prompts",
-      "sha256": "22e954c7cc6f0d6d0a74d988e08e81af361191f78952723574e48bafb57afb60",
-      "source": "music/ai-compositions/big_bell/version-0004/big_bell-prompt-004.md"
-    },
-    "big_bell/version-0004/big_bell.csd": {
-      "kind": "csd",
-      "sha256": "31277aa023e977642b55f99f55af22216fdfb6b9f9cdb9655a2e56e8cb2f6593",
-      "source": "music/ai-compositions/big_bell/version-0004/big_bell.csd"
-    },
-    "big_bell/version-0005/big_bell-manifest.json": {
-      "kind": "manifest",
-      "sha256": "7abaa65b042f3d95549730bea7772406141ea2253e414535b3cade0ba30f53ed",
-      "source": "music/ai-compositions/big_bell/version-0005/big_bell-manifest.json"
-    },
-    "big_bell/version-0005/big_bell-prompt-001.md": {
-      "kind": "prompts",
-      "sha256": "776861008f933c79ea2f4841da6c43c61089f577fb83091b2b4ea6f1090b4076",
-      "source": "music/ai-compositions/big_bell/version-0005/big_bell-prompt-001.md"
-    },
-    "big_bell/version-0005/big_bell-prompt-002.md": {
-      "kind": "prompts",
-      "sha256": "9357a925226f7252faddcd5c2f20deb7fe32243dfc1d12ae04a5d07400c50196",
-      "source": "music/ai-compositions/big_bell/version-0005/big_bell-prompt-002.md"
-    },
-    "big_bell/version-0005/big_bell-prompt-003.md": {
-      "kind": "prompts",
-      "sha256": "b5a30c29d160a656cdf9830973d7fc5ef7567b5d3f1e93f79ae84989c1de1f17",
-      "source": "music/ai-compositions/big_bell/version-0005/big_bell-prompt-003.md"
-    },
-    "big_bell/version-0005/big_bell-prompt-004.md": {
-      "kind": "prompts",
-      "sha256": "22e954c7cc6f0d6d0a74d988e08e81af361191f78952723574e48bafb57afb60",
-      "source": "music/ai-compositions/big_bell/version-0005/big_bell-prompt-004.md"
-    },
-    "big_bell/version-0005/big_bell-prompt-005.md": {
-      "kind": "prompts",
-      "sha256": "10a84d4d05822c4cb9ff3cfa298480d025bd4edf37d51371bbcc247cb48b1a3e",
-      "source": "music/ai-compositions/big_bell/version-0005/big_bell-prompt-005.md"
-    },
-    "big_bell/version-0005/big_bell.csd": {
-      "kind": "csd",
-      "sha256": "d60d6f64415ad490fc12771bc2a2e8fe0afcf6db06b793cd149d6287dc26a81c",
-      "source": "music/ai-compositions/big_bell/version-0005/big_bell.csd"
-    },
-    "big_bell/version-0006/big_bell-manifest.json": {
-      "kind": "manifest",
-      "sha256": "ceb8a35d8510abbd2d07c7291251b041b2344003ec1ee4bafc70f0a8979ede32",
-      "source": "music/ai-compositions/big_bell/version-0006/big_bell-manifest.json"
-    },
-    "big_bell/version-0006/big_bell-prompt-001.md": {
-      "kind": "prompts",
-      "sha256": "776861008f933c79ea2f4841da6c43c61089f577fb83091b2b4ea6f1090b4076",
-      "source": "music/ai-compositions/big_bell/version-0006/big_bell-prompt-001.md"
-    },
-    "big_bell/version-0006/big_bell-prompt-002.md": {
-      "kind": "prompts",
-      "sha256": "9357a925226f7252faddcd5c2f20deb7fe32243dfc1d12ae04a5d07400c50196",
-      "source": "music/ai-compositions/big_bell/version-0006/big_bell-prompt-002.md"
-    },
-    "big_bell/version-0006/big_bell-prompt-003.md": {
-      "kind": "prompts",
-      "sha256": "b5a30c29d160a656cdf9830973d7fc5ef7567b5d3f1e93f79ae84989c1de1f17",
-      "source": "music/ai-compositions/big_bell/version-0006/big_bell-prompt-003.md"
-    },
-    "big_bell/version-0006/big_bell-prompt-004.md": {
-      "kind": "prompts",
-      "sha256": "22e954c7cc6f0d6d0a74d988e08e81af361191f78952723574e48bafb57afb60",
-      "source": "music/ai-compositions/big_bell/version-0006/big_bell-prompt-004.md"
-    },
-    "big_bell/version-0006/big_bell-prompt-005.md": {
-      "kind": "prompts",
-      "sha256": "10a84d4d05822c4cb9ff3cfa298480d025bd4edf37d51371bbcc247cb48b1a3e",
-      "source": "music/ai-compositions/big_bell/version-0006/big_bell-prompt-005.md"
-    },
-    "big_bell/version-0006/big_bell-prompt-006.md": {
-      "kind": "prompts",
-      "sha256": "a7afc19da9824573c08222074ff0d12e364f44fecb4b9a6d478e143c94563a76",
-      "source": "music/ai-compositions/big_bell/version-0006/big_bell-prompt-006.md"
-    },
-    "big_bell/version-0006/big_bell-prompt-007.md": {
-      "kind": "prompts",
-      "sha256": "7235d173bf7e1cb2334bdd8a0d3fc3f7b7c8d59b950a792688c5f234d7cde221",
-      "source": "music/ai-compositions/big_bell/version-0006/big_bell-prompt-007.md"
-    },
-    "big_bell/version-0006/big_bell.csd": {
-      "kind": "csd",
-      "sha256": "b5cfee7f6d0c8264dfaaa4935062febd64a43ccf6ee4c948ee7d6300afb5b47d",
-      "source": "music/ai-compositions/big_bell/version-0006/big_bell.csd"
-    },
-    "big_bell/version-0007/big_bell-manifest.json": {
-      "kind": "manifest",
-      "sha256": "2315610f25a071784b980fcc7df23c721ce635b9d68c90f3fec997f21a46db55",
-      "source": "music/ai-compositions/big_bell/version-0007/big_bell-manifest.json"
-    },
-    "big_bell/version-0007/big_bell-prompt-001.md": {
-      "kind": "prompts",
-      "sha256": "776861008f933c79ea2f4841da6c43c61089f577fb83091b2b4ea6f1090b4076",
-      "source": "music/ai-compositions/big_bell/version-0007/big_bell-prompt-001.md"
-    },
-    "big_bell/version-0007/big_bell-prompt-002.md": {
-      "kind": "prompts",
-      "sha256": "9357a925226f7252faddcd5c2f20deb7fe32243dfc1d12ae04a5d07400c50196",
-      "source": "music/ai-compositions/big_bell/version-0007/big_bell-prompt-002.md"
-    },
-    "big_bell/version-0007/big_bell-prompt-003.md": {
-      "kind": "prompts",
-      "sha256": "b5a30c29d160a656cdf9830973d7fc5ef7567b5d3f1e93f79ae84989c1de1f17",
-      "source": "music/ai-compositions/big_bell/version-0007/big_bell-prompt-003.md"
-    },
-    "big_bell/version-0007/big_bell-prompt-004.md": {
-      "kind": "prompts",
-      "sha256": "22e954c7cc6f0d6d0a74d988e08e81af361191f78952723574e48bafb57afb60",
-      "source": "music/ai-compositions/big_bell/version-0007/big_bell-prompt-004.md"
-    },
-    "big_bell/version-0007/big_bell-prompt-005.md": {
-      "kind": "prompts",
-      "sha256": "10a84d4d05822c4cb9ff3cfa298480d025bd4edf37d51371bbcc247cb48b1a3e",
-      "source": "music/ai-compositions/big_bell/version-0007/big_bell-prompt-005.md"
-    },
-    "big_bell/version-0007/big_bell-prompt-006.md": {
-      "kind": "prompts",
-      "sha256": "a7afc19da9824573c08222074ff0d12e364f44fecb4b9a6d478e143c94563a76",
-      "source": "music/ai-compositions/big_bell/version-0007/big_bell-prompt-006.md"
-    },
-    "big_bell/version-0007/big_bell-prompt-007.md": {
-      "kind": "prompts",
-      "sha256": "7235d173bf7e1cb2334bdd8a0d3fc3f7b7c8d59b950a792688c5f234d7cde221",
-      "source": "music/ai-compositions/big_bell/version-0007/big_bell-prompt-007.md"
-    },
-    "big_bell/version-0007/big_bell-prompt-008.md": {
-      "kind": "prompts",
-      "sha256": "d86587d65a7c23e8cdb9b75a1ffc363dd9b48996b9b6b7763113cda38cf83bd1",
-      "source": "music/ai-compositions/big_bell/version-0007/big_bell-prompt-008.md"
-    },
-    "big_bell/version-0007/big_bell.csd": {
-      "kind": "csd",
-      "sha256": "28188401abb42d37bd63bc60fd60a86dc184fd4a892c141f783d993ac9992539",
-      "source": "music/ai-compositions/big_bell/version-0007/big_bell.csd"
-    },
-    "big_bell/version-0008/big_bell-manifest.json": {
-      "kind": "manifest",
-      "sha256": "4e0f7ab363c6f6cbf5d861961ae730540557ac11e1c3c6a61722aeaed74c5ba6",
-      "source": "music/ai-compositions/big_bell/version-0008/big_bell-manifest.json"
-    },
-    "big_bell/version-0008/big_bell-prompt-001.md": {
-      "kind": "prompts",
-      "sha256": "776861008f933c79ea2f4841da6c43c61089f577fb83091b2b4ea6f1090b4076",
-      "source": "music/ai-compositions/big_bell/version-0008/big_bell-prompt-001.md"
-    },
-    "big_bell/version-0008/big_bell-prompt-002.md": {
-      "kind": "prompts",
-      "sha256": "9357a925226f7252faddcd5c2f20deb7fe32243dfc1d12ae04a5d07400c50196",
-      "source": "music/ai-compositions/big_bell/version-0008/big_bell-prompt-002.md"
-    },
-    "big_bell/version-0008/big_bell-prompt-003.md": {
-      "kind": "prompts",
-      "sha256": "b5a30c29d160a656cdf9830973d7fc5ef7567b5d3f1e93f79ae84989c1de1f17",
-      "source": "music/ai-compositions/big_bell/version-0008/big_bell-prompt-003.md"
-    },
-    "big_bell/version-0008/big_bell-prompt-004.md": {
-      "kind": "prompts",
-      "sha256": "22e954c7cc6f0d6d0a74d988e08e81af361191f78952723574e48bafb57afb60",
-      "source": "music/ai-compositions/big_bell/version-0008/big_bell-prompt-004.md"
-    },
-    "big_bell/version-0008/big_bell-prompt-005.md": {
-      "kind": "prompts",
-      "sha256": "10a84d4d05822c4cb9ff3cfa298480d025bd4edf37d51371bbcc247cb48b1a3e",
-      "source": "music/ai-compositions/big_bell/version-0008/big_bell-prompt-005.md"
-    },
-    "big_bell/version-0008/big_bell-prompt-006.md": {
-      "kind": "prompts",
-      "sha256": "a7afc19da9824573c08222074ff0d12e364f44fecb4b9a6d478e143c94563a76",
-      "source": "music/ai-compositions/big_bell/version-0008/big_bell-prompt-006.md"
-    },
-    "big_bell/version-0008/big_bell-prompt-007.md": {
-      "kind": "prompts",
-      "sha256": "7235d173bf7e1cb2334bdd8a0d3fc3f7b7c8d59b950a792688c5f234d7cde221",
-      "source": "music/ai-compositions/big_bell/version-0008/big_bell-prompt-007.md"
-    },
-    "big_bell/version-0008/big_bell-prompt-008.md": {
-      "kind": "prompts",
-      "sha256": "d86587d65a7c23e8cdb9b75a1ffc363dd9b48996b9b6b7763113cda38cf83bd1",
-      "source": "music/ai-compositions/big_bell/version-0008/big_bell-prompt-008.md"
-    },
-    "big_bell/version-0008/big_bell-prompt-009.md": {
-      "kind": "prompts",
-      "sha256": "24c1b06514d4f80779184da9695948fcd179e43b64b8a3b91605e5978a5f10c2",
-      "source": "music/ai-compositions/big_bell/version-0008/big_bell-prompt-009.md"
-    },
-    "big_bell/version-0008/big_bell.csd": {
-      "kind": "csd",
-      "sha256": "189341a09cbda99df1f6ddee96e69f8ae25d1ca1087feafccc519feff2c70c7e",
-      "source": "music/ai-compositions/big_bell/version-0008/big_bell.csd"
-    },
-    "nu/code/nu-generate.py": {
+    "Side_Steps/version-0001/code/Side_Steps-generate.py": {
       "kind": "code",
-      "sha256": "49687c86a722a31940d4c24da739e8241e705416774f10e0f341be6bb6a9d6fa",
-      "source": "music/ai-compositions/nu/code/nu-generate.py"
+      "sha256": "db5c0956a11001f51068b784976a17f6bbb11bc6144aaea234bf344688f7f124",
+      "source": "music/ai-compositions/Side_Steps/version-0001/code/Side_Steps-generate.py"
     },
-    "nu/nu-manifest.json": {
-      "kind": "manifest",
-      "sha256": "593a35e173552cb481845ac317bfb02e7534814fbaf5e56f4a8471c45d3354c1",
-      "source": "music/ai-compositions/nu/nu-manifest.json"
-    },
-    "nu/nu-prompt-001.md": {
-      "kind": "prompts",
-      "sha256": "9541e095bf039cc2a82a02f4d3b80b4f3a218fc4288c83a2b3caf97d8d903054",
-      "source": "music/ai-compositions/nu/nu-prompt-001.md"
-    },
-    "nu/nu-prompt-002.md": {
-      "kind": "prompts",
-      "sha256": "ca4c3922c0f22aba2f7b10c6a4b4959091a87b1ce1c93298fadc71ef3511c53d",
-      "source": "music/ai-compositions/nu/nu-prompt-002.md"
-    },
-    "nu/nu-prompt-003.md": {
-      "kind": "prompts",
-      "sha256": "579fed5dd7813a1355e62921e84f5060c802790fc7a20bfa0c6e7940e2fcbff4",
-      "source": "music/ai-compositions/nu/nu-prompt-003.md"
-    },
-    "nu/nu-prompt-004.md": {
-      "kind": "prompts",
-      "sha256": "1ea933beb578fed7d1f3a5274ed8f05fb2357fd8f6ee71cde5bda9af08136f8d",
-      "source": "music/ai-compositions/nu/nu-prompt-004.md"
-    },
-    "nu/nu-prompt-005.md": {
-      "kind": "prompts",
-      "sha256": "f94031cf4dfb7f47533db6df04cfa534892461f57fc1d4a700c405652a4ae3a1",
-      "source": "music/ai-compositions/nu/nu-prompt-005.md"
-    },
-    "nu/nu-prompt-006.md": {
-      "kind": "prompts",
-      "sha256": "750acd16db5c806deea5f0660c2c78ecc903ce5545750b6ab98dd306f8b66331",
-      "source": "music/ai-compositions/nu/nu-prompt-006.md"
-    },
-    "nu/nu-prompt-007.md": {
-      "kind": "prompts",
-      "sha256": "1a286812ed6230e4c6c0c8d7d54720a8a060b62da39e7685e2e22bfe5ed337d1",
-      "source": "music/ai-compositions/nu/nu-prompt-007.md"
-    },
-    "nu/nu.csd": {
-      "kind": "csd",
-      "sha256": "3f67a2e6d4c0884e6a9c3192c135f182fb8a0055ed92e630ce71a42ab85ae76f",
-      "source": "music/ai-compositions/nu/nu.csd"
-    },
-    "nu/outputs/nu.mid": {
+    "Side_Steps/version-0001/outputs/Side_Steps.mid": {
       "kind": "derived",
-      "sha256": "215f43ffa160c4e35f27e9e8e405f03b6f01c5c4c41a0a67ff874926169d7a11",
-      "source": "music/ai-compositions/nu/outputs/nu.mid"
+      "sha256": "71f448f6d154f11bbb43f89ede0af18edfcaadb305d93be6213cb0a36397638d",
+      "source": "music/ai-compositions/Side_Steps/version-0001/outputs/Side_Steps.mid"
     },
-    "nu/version-0001/nu-manifest.json": {
+    "Side_Steps/version-0002/Side_Steps-manifest.json": {
       "kind": "manifest",
-      "sha256": "8f498a39bdd8404907dff49663b00a59e71c45cc73a810a6e00cb01653cb8705",
-      "source": "music/ai-compositions/nu/version-0001/nu-manifest.json"
+      "sha256": "2b3da4ec9cc2d257df2a089117f4dfc05d775922f8302272976e7fefb5eaffe1",
+      "source": "music/ai-compositions/Side_Steps/version-0002/Side_Steps-manifest.json"
     },
-    "nu/version-0001/nu-prompt-001.md": {
+    "Side_Steps/version-0002/Side_Steps-prompt-001.md": {
       "kind": "prompts",
-      "sha256": "9541e095bf039cc2a82a02f4d3b80b4f3a218fc4288c83a2b3caf97d8d903054",
-      "source": "music/ai-compositions/nu/version-0001/nu-prompt-001.md"
+      "sha256": "85ce54465bb1a877437579c84145d3a4294991197f316bd0bd2c513ea6ae9527",
+      "source": "music/ai-compositions/Side_Steps/version-0002/Side_Steps-prompt-001.md"
     },
-    "nu/version-0001/nu.csd": {
+    "Side_Steps/version-0002/Side_Steps-prompt-002.md": {
+      "kind": "prompts",
+      "sha256": "bbf3f10cb3d217e96097cfa2c11b463438b67d1d72cf9b8fc79aa70e550ee0fb",
+      "source": "music/ai-compositions/Side_Steps/version-0002/Side_Steps-prompt-002.md"
+    },
+    "Side_Steps/version-0002/Side_Steps.csd": {
       "kind": "csd",
-      "sha256": "26db34a31d95053210a736bec8a9def894fe68f66995add77ad9158d186a278f",
-      "source": "music/ai-compositions/nu/version-0001/nu.csd"
+      "sha256": "7f70d9b2086c4d9c74bcbce4311f1d9c84582bbd1c8f3b9d6b99d8e3d4bff3e7",
+      "source": "music/ai-compositions/Side_Steps/version-0002/Side_Steps.csd"
     },
-    "nu/version-0002/code/nu-generate.py": {
+    "Side_Steps/version-0002/code/Side_Steps-generate.py": {
       "kind": "code",
-      "sha256": "43e07156f4c7c44352c6b80789a926eb8c7771cba8b038e63fcd52ca0619b42e",
-      "source": "music/ai-compositions/nu/version-0002/code/nu-generate.py"
+      "sha256": "a1193034db2d4120c23aac712fca466b0349ded22ae7964636d99cd528a5b7da",
+      "source": "music/ai-compositions/Side_Steps/version-0002/code/Side_Steps-generate.py"
     },
-    "nu/version-0002/nu-manifest.json": {
-      "kind": "manifest",
-      "sha256": "77c02d79b98c9b780d24e7096bb6a3f657442755fa43a3ed4d2d1f022549804d",
-      "source": "music/ai-compositions/nu/version-0002/nu-manifest.json"
-    },
-    "nu/version-0002/nu-prompt-001.md": {
-      "kind": "prompts",
-      "sha256": "9541e095bf039cc2a82a02f4d3b80b4f3a218fc4288c83a2b3caf97d8d903054",
-      "source": "music/ai-compositions/nu/version-0002/nu-prompt-001.md"
-    },
-    "nu/version-0002/nu-prompt-002.md": {
-      "kind": "prompts",
-      "sha256": "ca4c3922c0f22aba2f7b10c6a4b4959091a87b1ce1c93298fadc71ef3511c53d",
-      "source": "music/ai-compositions/nu/version-0002/nu-prompt-002.md"
-    },
-    "nu/version-0002/nu.csd": {
-      "kind": "csd",
-      "sha256": "064a267fd7086392cef442b542ddf1a0ffcd53e9efeb64b82d0d82c8ccd65e6a",
-      "source": "music/ai-compositions/nu/version-0002/nu.csd"
-    },
-    "nu/version-0003/code/nu-generate.py": {
-      "kind": "code",
-      "sha256": "49687c86a722a31940d4c24da739e8241e705416774f10e0f341be6bb6a9d6fa",
-      "source": "music/ai-compositions/nu/version-0003/code/nu-generate.py"
-    },
-    "nu/version-0003/nu-manifest.json": {
-      "kind": "manifest",
-      "sha256": "2d080ab5e014807c4d8291ee5ba83b6122185949f2e2dd9085f170078eb72980",
-      "source": "music/ai-compositions/nu/version-0003/nu-manifest.json"
-    },
-    "nu/version-0003/nu-prompt-001.md": {
-      "kind": "prompts",
-      "sha256": "9541e095bf039cc2a82a02f4d3b80b4f3a218fc4288c83a2b3caf97d8d903054",
-      "source": "music/ai-compositions/nu/version-0003/nu-prompt-001.md"
-    },
-    "nu/version-0003/nu-prompt-002.md": {
-      "kind": "prompts",
-      "sha256": "ca4c3922c0f22aba2f7b10c6a4b4959091a87b1ce1c93298fadc71ef3511c53d",
-      "source": "music/ai-compositions/nu/version-0003/nu-prompt-002.md"
-    },
-    "nu/version-0003/nu-prompt-003.md": {
-      "kind": "prompts",
-      "sha256": "579fed5dd7813a1355e62921e84f5060c802790fc7a20bfa0c6e7940e2fcbff4",
-      "source": "music/ai-compositions/nu/version-0003/nu-prompt-003.md"
-    },
-    "nu/version-0003/nu.csd": {
-      "kind": "csd",
-      "sha256": "30fe0eb239ab7ae828dbfae40a7667ddd107ef66e0322d338df7d403f7ec49bb",
-      "source": "music/ai-compositions/nu/version-0003/nu.csd"
-    },
-    "nu/version-0004/code/nu-generate.py": {
-      "kind": "code",
-      "sha256": "49687c86a722a31940d4c24da739e8241e705416774f10e0f341be6bb6a9d6fa",
-      "source": "music/ai-compositions/nu/version-0004/code/nu-generate.py"
-    },
-    "nu/version-0004/nu-manifest.json": {
-      "kind": "manifest",
-      "sha256": "6525954320b1f6e784f83226df7ec5468513c6e8c485a41a34dbfa08f55c2f40",
-      "source": "music/ai-compositions/nu/version-0004/nu-manifest.json"
-    },
-    "nu/version-0004/nu-prompt-001.md": {
-      "kind": "prompts",
-      "sha256": "9541e095bf039cc2a82a02f4d3b80b4f3a218fc4288c83a2b3caf97d8d903054",
-      "source": "music/ai-compositions/nu/version-0004/nu-prompt-001.md"
-    },
-    "nu/version-0004/nu-prompt-002.md": {
-      "kind": "prompts",
-      "sha256": "ca4c3922c0f22aba2f7b10c6a4b4959091a87b1ce1c93298fadc71ef3511c53d",
-      "source": "music/ai-compositions/nu/version-0004/nu-prompt-002.md"
-    },
-    "nu/version-0004/nu-prompt-003.md": {
-      "kind": "prompts",
-      "sha256": "579fed5dd7813a1355e62921e84f5060c802790fc7a20bfa0c6e7940e2fcbff4",
-      "source": "music/ai-compositions/nu/version-0004/nu-prompt-003.md"
-    },
-    "nu/version-0004/nu-prompt-004.md": {
-      "kind": "prompts",
-      "sha256": "1ea933beb578fed7d1f3a5274ed8f05fb2357fd8f6ee71cde5bda9af08136f8d",
-      "source": "music/ai-compositions/nu/version-0004/nu-prompt-004.md"
-    },
-    "nu/version-0004/nu.csd": {
-      "kind": "csd",
-      "sha256": "30fe0eb239ab7ae828dbfae40a7667ddd107ef66e0322d338df7d403f7ec49bb",
-      "source": "music/ai-compositions/nu/version-0004/nu.csd"
-    },
-    "nu/version-0005/code/nu-generate.py": {
-      "kind": "code",
-      "sha256": "49687c86a722a31940d4c24da739e8241e705416774f10e0f341be6bb6a9d6fa",
-      "source": "music/ai-compositions/nu/version-0005/code/nu-generate.py"
-    },
-    "nu/version-0005/nu-manifest.json": {
-      "kind": "manifest",
-      "sha256": "6f8e73634f4ce79a11a62beaec335a9a7978449cabb0b28b4464ba272cefe20d",
-      "source": "music/ai-compositions/nu/version-0005/nu-manifest.json"
-    },
-    "nu/version-0005/nu-prompt-001.md": {
-      "kind": "prompts",
-      "sha256": "9541e095bf039cc2a82a02f4d3b80b4f3a218fc4288c83a2b3caf97d8d903054",
-      "source": "music/ai-compositions/nu/version-0005/nu-prompt-001.md"
-    },
-    "nu/version-0005/nu-prompt-002.md": {
-      "kind": "prompts",
-      "sha256": "ca4c3922c0f22aba2f7b10c6a4b4959091a87b1ce1c93298fadc71ef3511c53d",
-      "source": "music/ai-compositions/nu/version-0005/nu-prompt-002.md"
-    },
-    "nu/version-0005/nu-prompt-003.md": {
-      "kind": "prompts",
-      "sha256": "579fed5dd7813a1355e62921e84f5060c802790fc7a20bfa0c6e7940e2fcbff4",
-      "source": "music/ai-compositions/nu/version-0005/nu-prompt-003.md"
-    },
-    "nu/version-0005/nu-prompt-004.md": {
-      "kind": "prompts",
-      "sha256": "1ea933beb578fed7d1f3a5274ed8f05fb2357fd8f6ee71cde5bda9af08136f8d",
-      "source": "music/ai-compositions/nu/version-0005/nu-prompt-004.md"
-    },
-    "nu/version-0005/nu-prompt-005.md": {
-      "kind": "prompts",
-      "sha256": "f94031cf4dfb7f47533db6df04cfa534892461f57fc1d4a700c405652a4ae3a1",
-      "source": "music/ai-compositions/nu/version-0005/nu-prompt-005.md"
-    },
-    "nu/version-0005/nu.csd": {
-      "kind": "csd",
-      "sha256": "30fe0eb239ab7ae828dbfae40a7667ddd107ef66e0322d338df7d403f7ec49bb",
-      "source": "music/ai-compositions/nu/version-0005/nu.csd"
-    },
-    "nu/version-0006/code/nu-generate.py": {
-      "kind": "code",
-      "sha256": "49687c86a722a31940d4c24da739e8241e705416774f10e0f341be6bb6a9d6fa",
-      "source": "music/ai-compositions/nu/version-0006/code/nu-generate.py"
-    },
-    "nu/version-0006/nu-manifest.json": {
-      "kind": "manifest",
-      "sha256": "70d6a59f55762f83852e0c8bbc83535475cf14be956e6be6e498b9f70b67b224",
-      "source": "music/ai-compositions/nu/version-0006/nu-manifest.json"
-    },
-    "nu/version-0006/nu-prompt-001.md": {
-      "kind": "prompts",
-      "sha256": "9541e095bf039cc2a82a02f4d3b80b4f3a218fc4288c83a2b3caf97d8d903054",
-      "source": "music/ai-compositions/nu/version-0006/nu-prompt-001.md"
-    },
-    "nu/version-0006/nu-prompt-002.md": {
-      "kind": "prompts",
-      "sha256": "ca4c3922c0f22aba2f7b10c6a4b4959091a87b1ce1c93298fadc71ef3511c53d",
-      "source": "music/ai-compositions/nu/version-0006/nu-prompt-002.md"
-    },
-    "nu/version-0006/nu-prompt-003.md": {
-      "kind": "prompts",
-      "sha256": "579fed5dd7813a1355e62921e84f5060c802790fc7a20bfa0c6e7940e2fcbff4",
-      "source": "music/ai-compositions/nu/version-0006/nu-prompt-003.md"
-    },
-    "nu/version-0006/nu-prompt-004.md": {
-      "kind": "prompts",
-      "sha256": "1ea933beb578fed7d1f3a5274ed8f05fb2357fd8f6ee71cde5bda9af08136f8d",
-      "source": "music/ai-compositions/nu/version-0006/nu-prompt-004.md"
-    },
-    "nu/version-0006/nu-prompt-005.md": {
-      "kind": "prompts",
-      "sha256": "f94031cf4dfb7f47533db6df04cfa534892461f57fc1d4a700c405652a4ae3a1",
-      "source": "music/ai-compositions/nu/version-0006/nu-prompt-005.md"
-    },
-    "nu/version-0006/nu-prompt-006.md": {
-      "kind": "prompts",
-      "sha256": "750acd16db5c806deea5f0660c2c78ecc903ce5545750b6ab98dd306f8b66331",
-      "source": "music/ai-compositions/nu/version-0006/nu-prompt-006.md"
-    },
-    "nu/version-0006/nu.csd": {
-      "kind": "csd",
-      "sha256": "0f3615b05da595d9ce69325f02f03381d6a1877f857f7891928c2cd2af2884d8",
-      "source": "music/ai-compositions/nu/version-0006/nu.csd"
-    },
-    "nu_canon/code/nu_canon-generate.py": {
-      "kind": "code",
-      "sha256": "094f8e3eb9e63b7d71d81d6b943feda5e423126c2ae483ddde7234a4dce04cdd",
-      "source": "music/ai-compositions/nu_canon/code/nu_canon-generate.py"
-    },
-    "nu_canon/code/nu_canon-source.csd": {
-      "kind": "code",
-      "sha256": "3f67a2e6d4c0884e6a9c3192c135f182fb8a0055ed92e630ce71a42ab85ae76f",
-      "source": "music/ai-compositions/nu_canon/code/nu_canon-source.csd"
-    },
-    "nu_canon/nu_canon-manifest.json": {
-      "kind": "manifest",
-      "sha256": "a8b831abd3fc14b4f19fae64855a6bbd6f66124bc98bd66a1ae2b68f289270b5",
-      "source": "music/ai-compositions/nu_canon/nu_canon-manifest.json"
-    },
-    "nu_canon/nu_canon-prompt-001.md": {
-      "kind": "prompts",
-      "sha256": "c90379ce3d6c68c41caababa578f85fcd7bb8e85eacf8ad6b84f409d851dfdf2",
-      "source": "music/ai-compositions/nu_canon/nu_canon-prompt-001.md"
-    },
-    "nu_canon/nu_canon-prompt-002.md": {
-      "kind": "prompts",
-      "sha256": "b0acc134564fabbbf12754ef204a2887949ac157cc10bdf433dcf34b077b4dde",
-      "source": "music/ai-compositions/nu_canon/nu_canon-prompt-002.md"
-    },
-    "nu_canon/nu_canon-prompt-003.md": {
-      "kind": "prompts",
-      "sha256": "1fe490621f28191f2eae78e8335de2aa20697df6df511347243944d1f9962755",
-      "source": "music/ai-compositions/nu_canon/nu_canon-prompt-003.md"
-    },
-    "nu_canon/nu_canon-prompt-004.md": {
-      "kind": "prompts",
-      "sha256": "4a3957044baf81d5f7f8e86c9a569b7ad1b1735de51d991ea3de878690a2d3a9",
-      "source": "music/ai-compositions/nu_canon/nu_canon-prompt-004.md"
-    },
-    "nu_canon/nu_canon-prompt-005.md": {
-      "kind": "prompts",
-      "sha256": "5eee6385cd1c63a3863f24109f9b5f315126c8bea81350f05681733b83af2fcb",
-      "source": "music/ai-compositions/nu_canon/nu_canon-prompt-005.md"
-    },
-    "nu_canon/nu_canon.csd": {
-      "kind": "csd",
-      "sha256": "7d5e42a2c669300de9cf43a01b0e6064d5d7eab6815cbac0d0e537700679b93c",
-      "source": "music/ai-compositions/nu_canon/nu_canon.csd"
-    },
-    "nu_canon/outputs/nu_canon.mid": {
+    "Side_Steps/version-0002/outputs/Side_Steps.mid": {
       "kind": "derived",
-      "sha256": "324dd873ccc4ca4cb5cd529ec71c9f97edc855184b3daa7ea35ac51949fe4d46",
-      "source": "music/ai-compositions/nu_canon/outputs/nu_canon.mid"
+      "sha256": "77abb79c0767d93d1472227a23d9ad475a5d644f27cb58dd94341db71810be83",
+      "source": "music/ai-compositions/Side_Steps/version-0002/outputs/Side_Steps.mid"
     },
-    "nu_canon/version-0001/code/nu_canon-generate.py": {
-      "kind": "code",
-      "sha256": "a50de2c3df4177adf3bc7de5b8804b6eba1ceef1e3d33b019e0351996873b648",
-      "source": "music/ai-compositions/nu_canon/version-0001/code/nu_canon-generate.py"
-    },
-    "nu_canon/version-0001/code/nu_canon-source.csd": {
-      "kind": "code",
-      "sha256": "3f67a2e6d4c0884e6a9c3192c135f182fb8a0055ed92e630ce71a42ab85ae76f",
-      "source": "music/ai-compositions/nu_canon/version-0001/code/nu_canon-source.csd"
-    },
-    "nu_canon/version-0001/nu_canon-manifest.json": {
+    "Side_Steps/version-0003/Side_Steps-manifest.json": {
       "kind": "manifest",
-      "sha256": "cb7a0faf294d9407723a4179b52a35df1f0b9b55ba4ea34046a2033bdf9a51b3",
-      "source": "music/ai-compositions/nu_canon/version-0001/nu_canon-manifest.json"
+      "sha256": "a122d69dd6f6f9a97ee75e54b7e8cec19324f406519ef278d42ae3f704e91f8e",
+      "source": "music/ai-compositions/Side_Steps/version-0003/Side_Steps-manifest.json"
     },
-    "nu_canon/version-0001/nu_canon-prompt-001.md": {
+    "Side_Steps/version-0003/Side_Steps-prompt-001.md": {
       "kind": "prompts",
-      "sha256": "c90379ce3d6c68c41caababa578f85fcd7bb8e85eacf8ad6b84f409d851dfdf2",
-      "source": "music/ai-compositions/nu_canon/version-0001/nu_canon-prompt-001.md"
+      "sha256": "85ce54465bb1a877437579c84145d3a4294991197f316bd0bd2c513ea6ae9527",
+      "source": "music/ai-compositions/Side_Steps/version-0003/Side_Steps-prompt-001.md"
     },
-    "nu_canon/version-0001/nu_canon.csd": {
+    "Side_Steps/version-0003/Side_Steps-prompt-002.md": {
+      "kind": "prompts",
+      "sha256": "bbf3f10cb3d217e96097cfa2c11b463438b67d1d72cf9b8fc79aa70e550ee0fb",
+      "source": "music/ai-compositions/Side_Steps/version-0003/Side_Steps-prompt-002.md"
+    },
+    "Side_Steps/version-0003/Side_Steps-prompt-003.md": {
+      "kind": "prompts",
+      "sha256": "6bf697ebf627e5d972e6539f839e8900e428b1feb8ed4e017c956a53ec673beb",
+      "source": "music/ai-compositions/Side_Steps/version-0003/Side_Steps-prompt-003.md"
+    },
+    "Side_Steps/version-0003/Side_Steps.csd": {
       "kind": "csd",
-      "sha256": "2a747175e1ffb2c3f3f129607ab087c24456d20f306626732701feed095fe484",
-      "source": "music/ai-compositions/nu_canon/version-0001/nu_canon.csd"
+      "sha256": "8d26ea829d1231a762823e03c9ada0255871ec62084a16becc58a1bdb15e4186",
+      "source": "music/ai-compositions/Side_Steps/version-0003/Side_Steps.csd"
     },
-    "nu_canon/version-0001/outputs/nu_canon.mid": {
+    "Side_Steps/version-0003/code/Side_Steps-generate.py": {
+      "kind": "code",
+      "sha256": "2f91b594dba75fed2d88f9ba9fc130fd227912f47f87e3c2149ed0f9e6c3ee70",
+      "source": "music/ai-compositions/Side_Steps/version-0003/code/Side_Steps-generate.py"
+    },
+    "Side_Steps/version-0003/outputs/Side_Steps.mid": {
       "kind": "derived",
-      "sha256": "0fdf1d43005b332de4a7c710b839433a31431c265ed7e0f981d973edd671bd33",
-      "source": "music/ai-compositions/nu_canon/version-0001/outputs/nu_canon.mid"
+      "sha256": "cd06d6bca812b026e829800063b77ba50a5b5c602795240abef8e32fc647c911",
+      "source": "music/ai-compositions/Side_Steps/version-0003/outputs/Side_Steps.mid"
     },
-    "nu_canon/version-0002/code/nu_canon-generate.py": {
-      "kind": "code",
-      "sha256": "0a748efde045b27ef159bd682cb4f1de9b23aa52f01199e91f7da28ffd31fa69",
-      "source": "music/ai-compositions/nu_canon/version-0002/code/nu_canon-generate.py"
-    },
-    "nu_canon/version-0002/code/nu_canon-source.csd": {
-      "kind": "code",
-      "sha256": "3f67a2e6d4c0884e6a9c3192c135f182fb8a0055ed92e630ce71a42ab85ae76f",
-      "source": "music/ai-compositions/nu_canon/version-0002/code/nu_canon-source.csd"
-    },
-    "nu_canon/version-0002/nu_canon-manifest.json": {
+    "Side_Steps/version-0004/Side_Steps-manifest.json": {
       "kind": "manifest",
-      "sha256": "764724bb34913747c9c10dafac06a2dc18f3dbc4bbf01932c12b0171a78d42bb",
-      "source": "music/ai-compositions/nu_canon/version-0002/nu_canon-manifest.json"
+      "sha256": "b6a04f6ab1dfb7c0fc41b240e29ff43fb9704beec7de5c63c63cf4a2b02d560b",
+      "source": "music/ai-compositions/Side_Steps/version-0004/Side_Steps-manifest.json"
     },
-    "nu_canon/version-0002/nu_canon-prompt-001.md": {
+    "Side_Steps/version-0004/Side_Steps-prompt-001.md": {
       "kind": "prompts",
-      "sha256": "c90379ce3d6c68c41caababa578f85fcd7bb8e85eacf8ad6b84f409d851dfdf2",
-      "source": "music/ai-compositions/nu_canon/version-0002/nu_canon-prompt-001.md"
+      "sha256": "85ce54465bb1a877437579c84145d3a4294991197f316bd0bd2c513ea6ae9527",
+      "source": "music/ai-compositions/Side_Steps/version-0004/Side_Steps-prompt-001.md"
     },
-    "nu_canon/version-0002/nu_canon-prompt-002.md": {
+    "Side_Steps/version-0004/Side_Steps-prompt-002.md": {
       "kind": "prompts",
-      "sha256": "b0acc134564fabbbf12754ef204a2887949ac157cc10bdf433dcf34b077b4dde",
-      "source": "music/ai-compositions/nu_canon/version-0002/nu_canon-prompt-002.md"
+      "sha256": "bbf3f10cb3d217e96097cfa2c11b463438b67d1d72cf9b8fc79aa70e550ee0fb",
+      "source": "music/ai-compositions/Side_Steps/version-0004/Side_Steps-prompt-002.md"
     },
-    "nu_canon/version-0002/nu_canon-prompt-003.md": {
+    "Side_Steps/version-0004/Side_Steps-prompt-003.md": {
       "kind": "prompts",
-      "sha256": "1fe490621f28191f2eae78e8335de2aa20697df6df511347243944d1f9962755",
-      "source": "music/ai-compositions/nu_canon/version-0002/nu_canon-prompt-003.md"
+      "sha256": "6bf697ebf627e5d972e6539f839e8900e428b1feb8ed4e017c956a53ec673beb",
+      "source": "music/ai-compositions/Side_Steps/version-0004/Side_Steps-prompt-003.md"
     },
-    "nu_canon/version-0002/nu_canon.csd": {
+    "Side_Steps/version-0004/Side_Steps-prompt-004.md": {
+      "kind": "prompts",
+      "sha256": "0fbbe532a2681bad9eaf6094a78b3a56c6cd6c4ac7e348b98839e3104e956027",
+      "source": "music/ai-compositions/Side_Steps/version-0004/Side_Steps-prompt-004.md"
+    },
+    "Side_Steps/version-0004/Side_Steps.csd": {
       "kind": "csd",
-      "sha256": "c115a6699636444deb9e3a30fe67c11329fe88ca8726eb513760306bbd077b96",
-      "source": "music/ai-compositions/nu_canon/version-0002/nu_canon.csd"
+      "sha256": "2267cc0e8b3a0d44af72c9152c650b003c91b634658615305d07d1c6578b7ae6",
+      "source": "music/ai-compositions/Side_Steps/version-0004/Side_Steps.csd"
     },
-    "nu_canon/version-0002/outputs/nu_canon.mid": {
+    "Side_Steps/version-0004/code/Side_Steps-generate.py": {
+      "kind": "code",
+      "sha256": "f7302db92923045e8fcbe2602ee17d60bd7555b5a1ea91078419d4403fb615d4",
+      "source": "music/ai-compositions/Side_Steps/version-0004/code/Side_Steps-generate.py"
+    },
+    "Side_Steps/version-0004/outputs/Side_Steps.mid": {
       "kind": "derived",
-      "sha256": "49f4dc034ca78a0da2a9d09cb7118723f1ba8ca6811d9a137e442584ddd0f70d",
-      "source": "music/ai-compositions/nu_canon/version-0002/outputs/nu_canon.mid"
+      "sha256": "113f5382b83ab127438432c113ebaa5b0e4ea5473ed875d64aec7272da436acd",
+      "source": "music/ai-compositions/Side_Steps/version-0004/outputs/Side_Steps.mid"
     },
-    "nu_canon/version-0003/code/nu_canon-generate.py": {
-      "kind": "code",
-      "sha256": "b8e6ae315d0284e44d40590da2d50d9ec350b366caee43f60c914e59d3131057",
-      "source": "music/ai-compositions/nu_canon/version-0003/code/nu_canon-generate.py"
-    },
-    "nu_canon/version-0003/code/nu_canon-source.csd": {
-      "kind": "code",
-      "sha256": "3f67a2e6d4c0884e6a9c3192c135f182fb8a0055ed92e630ce71a42ab85ae76f",
-      "source": "music/ai-compositions/nu_canon/version-0003/code/nu_canon-source.csd"
-    },
-    "nu_canon/version-0003/nu_canon-manifest.json": {
+    "Side_Steps/version-0005/Side_Steps-manifest.json": {
       "kind": "manifest",
-      "sha256": "af3fd7339550de0280466313d67d6654717bf2957b36b086a6340e7d0d49893b",
-      "source": "music/ai-compositions/nu_canon/version-0003/nu_canon-manifest.json"
+      "sha256": "b532277ad6e780387f4fdcba37d9141e19ae99edfecfb0d2fe67cf51cd6547b5",
+      "source": "music/ai-compositions/Side_Steps/version-0005/Side_Steps-manifest.json"
     },
-    "nu_canon/version-0003/nu_canon-prompt-001.md": {
+    "Side_Steps/version-0005/Side_Steps-prompt-001.md": {
       "kind": "prompts",
-      "sha256": "c90379ce3d6c68c41caababa578f85fcd7bb8e85eacf8ad6b84f409d851dfdf2",
-      "source": "music/ai-compositions/nu_canon/version-0003/nu_canon-prompt-001.md"
+      "sha256": "85ce54465bb1a877437579c84145d3a4294991197f316bd0bd2c513ea6ae9527",
+      "source": "music/ai-compositions/Side_Steps/version-0005/Side_Steps-prompt-001.md"
     },
-    "nu_canon/version-0003/nu_canon-prompt-002.md": {
+    "Side_Steps/version-0005/Side_Steps-prompt-002.md": {
       "kind": "prompts",
-      "sha256": "b0acc134564fabbbf12754ef204a2887949ac157cc10bdf433dcf34b077b4dde",
-      "source": "music/ai-compositions/nu_canon/version-0003/nu_canon-prompt-002.md"
+      "sha256": "bbf3f10cb3d217e96097cfa2c11b463438b67d1d72cf9b8fc79aa70e550ee0fb",
+      "source": "music/ai-compositions/Side_Steps/version-0005/Side_Steps-prompt-002.md"
     },
-    "nu_canon/version-0003/nu_canon-prompt-003.md": {
+    "Side_Steps/version-0005/Side_Steps-prompt-003.md": {
       "kind": "prompts",
-      "sha256": "1fe490621f28191f2eae78e8335de2aa20697df6df511347243944d1f9962755",
-      "source": "music/ai-compositions/nu_canon/version-0003/nu_canon-prompt-003.md"
+      "sha256": "6bf697ebf627e5d972e6539f839e8900e428b1feb8ed4e017c956a53ec673beb",
+      "source": "music/ai-compositions/Side_Steps/version-0005/Side_Steps-prompt-003.md"
     },
-    "nu_canon/version-0003/nu_canon-prompt-004.md": {
+    "Side_Steps/version-0005/Side_Steps-prompt-004.md": {
       "kind": "prompts",
-      "sha256": "4a3957044baf81d5f7f8e86c9a569b7ad1b1735de51d991ea3de878690a2d3a9",
-      "source": "music/ai-compositions/nu_canon/version-0003/nu_canon-prompt-004.md"
+      "sha256": "0fbbe532a2681bad9eaf6094a78b3a56c6cd6c4ac7e348b98839e3104e956027",
+      "source": "music/ai-compositions/Side_Steps/version-0005/Side_Steps-prompt-004.md"
     },
-    "nu_canon/version-0003/nu_canon.csd": {
+    "Side_Steps/version-0005/Side_Steps-prompt-005.md": {
+      "kind": "prompts",
+      "sha256": "c7e4161b721e7dfbe7a795959435c05ac4aeea5a83787b6d289b1c5892507155",
+      "source": "music/ai-compositions/Side_Steps/version-0005/Side_Steps-prompt-005.md"
+    },
+    "Side_Steps/version-0005/Side_Steps.csd": {
       "kind": "csd",
-      "sha256": "81607c5728daa1b5f19c04adc4301c41986d74f0e7950f0dbea341685af38ab4",
-      "source": "music/ai-compositions/nu_canon/version-0003/nu_canon.csd"
+      "sha256": "746ff9c6bf61ae8eefb69f8d2063bd99d461e9411ce2f2417255f0553d4f0e42",
+      "source": "music/ai-compositions/Side_Steps/version-0005/Side_Steps.csd"
     },
-    "nu_canon/version-0003/outputs/nu_canon.mid": {
+    "Side_Steps/version-0005/code/Side_Steps-generate.py": {
+      "kind": "code",
+      "sha256": "977c9a0d6bc8410ea93026d96cf417d732be11b34c6cf1f32a2c13a825ed1a08",
+      "source": "music/ai-compositions/Side_Steps/version-0005/code/Side_Steps-generate.py"
+    },
+    "Side_Steps/version-0005/outputs/Side_Steps.mid": {
       "kind": "derived",
-      "sha256": "4f869d7c3a2e4884cf1d925773ed5b1f910c1db0c6866e1f857d8df046644c0b",
-      "source": "music/ai-compositions/nu_canon/version-0003/outputs/nu_canon.mid"
+      "sha256": "c630113f250610a5eb54ffff858fd229a73eb0634737c4f5e1400846dcfb630d",
+      "source": "music/ai-compositions/Side_Steps/version-0005/outputs/Side_Steps.mid"
+    },
+    "Side_Steps/version-0006/Side_Steps-manifest.json": {
+      "kind": "manifest",
+      "sha256": "bdd1a7b76a6a6686221ff1b7c87433ba30bf39321d87a42ce05ed286d055f7c8",
+      "source": "music/ai-compositions/Side_Steps/version-0006/Side_Steps-manifest.json"
+    },
+    "Side_Steps/version-0006/Side_Steps-prompt-001.md": {
+      "kind": "prompts",
+      "sha256": "85ce54465bb1a877437579c84145d3a4294991197f316bd0bd2c513ea6ae9527",
+      "source": "music/ai-compositions/Side_Steps/version-0006/Side_Steps-prompt-001.md"
+    },
+    "Side_Steps/version-0006/Side_Steps-prompt-002.md": {
+      "kind": "prompts",
+      "sha256": "bbf3f10cb3d217e96097cfa2c11b463438b67d1d72cf9b8fc79aa70e550ee0fb",
+      "source": "music/ai-compositions/Side_Steps/version-0006/Side_Steps-prompt-002.md"
+    },
+    "Side_Steps/version-0006/Side_Steps-prompt-003.md": {
+      "kind": "prompts",
+      "sha256": "6bf697ebf627e5d972e6539f839e8900e428b1feb8ed4e017c956a53ec673beb",
+      "source": "music/ai-compositions/Side_Steps/version-0006/Side_Steps-prompt-003.md"
+    },
+    "Side_Steps/version-0006/Side_Steps-prompt-004.md": {
+      "kind": "prompts",
+      "sha256": "0fbbe532a2681bad9eaf6094a78b3a56c6cd6c4ac7e348b98839e3104e956027",
+      "source": "music/ai-compositions/Side_Steps/version-0006/Side_Steps-prompt-004.md"
+    },
+    "Side_Steps/version-0006/Side_Steps-prompt-005.md": {
+      "kind": "prompts",
+      "sha256": "c7e4161b721e7dfbe7a795959435c05ac4aeea5a83787b6d289b1c5892507155",
+      "source": "music/ai-compositions/Side_Steps/version-0006/Side_Steps-prompt-005.md"
+    },
+    "Side_Steps/version-0006/Side_Steps-prompt-006.md": {
+      "kind": "prompts",
+      "sha256": "ecf1bbdba738cfda90415f26b11e079fd814b7eab77540742868842d781e0e36",
+      "source": "music/ai-compositions/Side_Steps/version-0006/Side_Steps-prompt-006.md"
+    },
+    "Side_Steps/version-0006/Side_Steps.csd": {
+      "kind": "csd",
+      "sha256": "491ec8eb27cb3ae928321a8e53211e0090b05ac6f98c96edb5ca312fde0500c3",
+      "source": "music/ai-compositions/Side_Steps/version-0006/Side_Steps.csd"
+    },
+    "Side_Steps/version-0006/code/Side_Steps-generate.py": {
+      "kind": "code",
+      "sha256": "dc0ddc7697e80c6c78afe7f1e96cc2652cdbbf5d6e9b2052a31fda8f74a3aa0c",
+      "source": "music/ai-compositions/Side_Steps/version-0006/code/Side_Steps-generate.py"
+    },
+    "Side_Steps/version-0006/outputs/Side_Steps.mid": {
+      "kind": "derived",
+      "sha256": "f7143d39735554dc7f043e338e0d4cb26ac5419647e3c338990fa5305e7ffa96",
+      "source": "music/ai-compositions/Side_Steps/version-0006/outputs/Side_Steps.mid"
     }
   },
   "schema": "ai-composition-studio/publish-state/1"

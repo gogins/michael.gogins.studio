@@ -1,0 +1,307 @@
+{
+  "adopted_from": {
+    "ai": {
+      "agent": "Cursor desktop (macOS)",
+      "model": "Grok 4.7"
+    },
+    "created_at": "2026-11-27T19:03:51Z",
+    "ordinal": 7,
+    "prompts": [
+      "Side_Steps-prompt-007.md"
+    ],
+    "tree_sha256": "9abc2273bb2cfc363dba2f7f10e57eec6726bf13a5073275d64784c38e601eff"
+  },
+  "ai": {
+    "agent": "Cursor Cloud Agent",
+    "model": "Composer"
+  },
+  "composition": "Side_Steps",
+  "created_at": "2026-11-28T21:01:31Z",
+  "dependencies": {
+    "includes": [],
+    "plugins": [],
+    "samples": []
+  },
+  "environment": {
+    "browser_csound": {
+      "available": true,
+      "file": "csound.js",
+      "package": "@csound/browser",
+      "sha256": "c86c69291326fa3d64872f430ca9a06324a94c96db373d6bd207fdd4e5a3fc9e",
+      "version": "7.0.0"
+    },
+    "csound": {
+      "available": true,
+      "banner": "Csound version 7.0 (double samples) Nov 27 2026",
+      "commit": "bb55ae3f91925182b4a0949b4338e9381530934e",
+      "major": 7,
+      "path": "~/.local/ai-composition-studio/bin/csound",
+      "version": "7.0"
+    },
+    "machine": "x86_64",
+    "node": {
+      "available": true,
+      "csoundac_wasm_dir": "~/.local/ai-composition-studio/csound-wasm",
+      "csoundac_wasm_present": true,
+      "path": "/exec-daemon/node",
+      "version": "v22.23.4"
+    },
+    "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
+    "python": {
+      "csoundac": true,
+      "csoundac_default_event_nan": false,
+      "csoundac_event_csound_methods": [
+        "toBlueIStatement",
+        "toCsoundIStatement",
+        "toCsoundIStatementHeld",
+        "toCsoundIStatementRelease"
+      ],
+      "csoundac_module": "~/.local/ai-composition-studio/lib/python3.12/site-packages/CsoundAC.py",
+      "csoundac_pfield_layout": "gogins",
+      "csoundac_probe_istatement": "i 3 1.5 2.5 61 71 0.33 0.22 0.44 0.11 4095 1",
+      "csoundac_revision": "v9.1.1-beta-26-gd884dea62",
+      "path": "/usr/bin/python3",
+      "version": "3.12.3"
+    },
+    "studio_python": "3.12.3"
+  },
+  "files": {
+    "Side_Steps-prompt-001.md": {
+      "bytes": 997,
+      "sha256": "85ce54465bb1a877437579c84145d3a4294991197f316bd0bd2c513ea6ae9527"
+    },
+    "Side_Steps-prompt-002.md": {
+      "bytes": 212,
+      "sha256": "bbf3f10cb3d217e96097cfa2c11b463438b67d1d72cf9b8fc79aa70e550ee0fb"
+    },
+    "Side_Steps-prompt-003.md": {
+      "bytes": 1790,
+      "sha256": "6bf697ebf627e5d972e6539f839e8900e428b1feb8ed4e017c956a53ec673beb"
+    },
+    "Side_Steps-prompt-004.md": {
+      "bytes": 161,
+      "sha256": "0fbbe532a2681bad9eaf6094a78b3a56c6cd6c4ac7e348b98839e3104e956027"
+    },
+    "Side_Steps-prompt-005.md": {
+      "bytes": 168,
+      "sha256": "c7e4161b721e7dfbe7a795959435c05ac4aeea5a83787b6d289b1c5892507155"
+    },
+    "Side_Steps-prompt-006.md": {
+      "bytes": 149,
+      "sha256": "ecf1bbdba738cfda90415f26b11e079fd814b7eab77540742868842d781e0e36"
+    },
+    "Side_Steps-prompt-007.md": {
+      "bytes": 181,
+      "sha256": "3e1dcd29ef1a154a714fb435528d5b65ecf43c04b03b9d9f3e9caa1c43aed874"
+    },
+    "Side_Steps.csd": {
+      "bytes": 161456,
+      "sha256": "fe661757b2be7170b3cc0d522c7a7b0ac1af57246309ca14cb6e3437d5968f5f"
+    },
+    "code/Side_Steps-generate.py": {
+      "bytes": 9477,
+      "sha256": "73df7f6c92df8d2432c9dae680ca474acf644cf69dceedf2daf9084f9e6e7d94"
+    },
+    "outputs/Side_Steps-render.log": {
+      "bytes": 214924,
+      "sha256": "5da3f83532d5325d1407cd8295cce598c224492bff107b3467f01a3b4cd04a35"
+    },
+    "outputs/Side_Steps.mid": {
+      "bytes": 43256,
+      "sha256": "f92d4b4b2a1df05d3bb6afd637c257082881fc3e177e660418a21d0c2d7cdcfd"
+    }
+  },
+  "generator": {
+    "kind": "python",
+    "runs": [
+      {
+        "argv": [
+          "python",
+          "code/Steps-generate.py"
+        ],
+        "exit_code": 0,
+        "seconds": 0.04,
+        "seed": 7,
+        "started_at": "2026-11-27T19:03:23Z"
+      }
+    ],
+    "seeds": [
+      7
+    ],
+    "sources": [
+      "code/Side_Steps-generate.py"
+    ]
+  },
+  "history": [
+    {
+      "archived_at": "2026-11-28T21:00:43Z",
+      "ordinal": 1,
+      "tree_sha256": "160908d4d4f570dd16a12483cf4a0d3a88dbd719ae0589cd7f12b50bff360f16",
+      "version": "version-0001"
+    },
+    {
+      "archived_at": "2026-11-28T21:00:49Z",
+      "ordinal": 2,
+      "tree_sha256": "14bab559e851466cb622dabb5422e6b0f940e1093d8f0662b7a9533188ad153b",
+      "version": "version-0002"
+    },
+    {
+      "archived_at": "2026-11-28T21:00:58Z",
+      "ordinal": 3,
+      "tree_sha256": "38ca5c993da5266e7c2e56694cb8f3578d281246095237d4feff32cc454f742f",
+      "version": "version-0003"
+    },
+    {
+      "archived_at": "2026-11-28T21:01:07Z",
+      "ordinal": 4,
+      "tree_sha256": "1ab84a119ab4c4c3f0eadf5a5a9cd202b89562c41c7c7ac7233a9779249984bb",
+      "version": "version-0004"
+    },
+    {
+      "archived_at": "2026-11-28T21:01:16Z",
+      "ordinal": 5,
+      "tree_sha256": "7b750950bcbb65ef051baecec9ae268a078d73be3fabae42538e21c3c495df05",
+      "version": "version-0005"
+    },
+    {
+      "archived_at": "2026-11-28T21:01:31Z",
+      "ordinal": 6,
+      "tree_sha256": "be4fe87b0bc0ff4896bad13cc91722b1f10a331c057af10b82468aa377eef216",
+      "version": "version-0006"
+    }
+  ],
+  "new_prompts": [
+    "Side_Steps-prompt-007.md"
+  ],
+  "ordinal": 7,
+  "prompts": [
+    "Side_Steps-prompt-001.md",
+    "Side_Steps-prompt-002.md",
+    "Side_Steps-prompt-003.md",
+    "Side_Steps-prompt-004.md",
+    "Side_Steps-prompt-005.md",
+    "Side_Steps-prompt-006.md",
+    "Side_Steps-prompt-007.md"
+  ],
+  "render": {
+    "analysis": {
+      "bits": 24,
+      "channel_peaks_dbfs": [
+        -17.57,
+        -19.97
+      ],
+      "channels": 2,
+      "clipped_samples": 0,
+      "duration_seconds": 360.0,
+      "frames": 17280000,
+      "peak": 0.132286,
+      "peak_dbfs": -17.57,
+      "rms_dbfs": -32.09,
+      "sample_format": "pcm",
+      "sample_rate": 48000
+    },
+    "browser": {
+      "channels": 2,
+      "checked": true,
+      "compiled": true,
+      "csound_version": "7.0",
+      "duration_seconds": 360,
+      "engine": {
+        "package": "@csound/browser",
+        "sha256": "c86c69291326fa3d64872f430ca9a06324a94c96db373d6bd207fdd4e5a3fc9e",
+        "version": "7.0.0"
+      },
+      "errors": [],
+      "performed": true,
+      "playable": true,
+      "realtime_factor": 50.9,
+      "runtime_errors": 0,
+      "sample_rate": 48000,
+      "seconds": 7.296,
+      "started": true
+    },
+    "commands": [
+      {
+        "argv": [
+          "csound",
+          "--syntax-check-only",
+          "Side_Steps.csd"
+        ],
+        "exit_code": 0,
+        "seconds": 0.023,
+        "step": "syntax-check"
+      },
+      {
+        "argv": [
+          "csound",
+          "-d",
+          "-W",
+          "-3",
+          "-o",
+          "<temporary>/Side_Steps.wav",
+          "Side_Steps.csd"
+        ],
+        "exit_code": 0,
+        "seconds": 4.95,
+        "step": "render"
+      }
+    ],
+    "finished_at": "2026-11-28T21:01:31Z",
+    "log": "outputs/Side_Steps-render.log",
+    "started_at": "2026-11-28T21:01:16Z",
+    "wav_sha256": "92f52d1c3329e8320fe8d4c97228dc9e86e791e39c18011cd3d0b5ab02a88b54"
+  },
+  "schema": "ai-composition-studio/manifest/1",
+  "title": "Side Steps",
+  "validation": {
+    "checks": [
+      {
+        "check": "naming conventions",
+        "detail": "",
+        "passed": true
+      },
+      {
+        "check": "complete .csd structure",
+        "detail": "",
+        "passed": true
+      },
+      {
+        "check": "csound --syntax-check-only",
+        "detail": "",
+        "passed": true
+      },
+      {
+        "check": "csound render",
+        "detail": "",
+        "passed": true
+      },
+      {
+        "check": "no run-time errors in the Csound log",
+        "detail": "",
+        "passed": true
+      },
+      {
+        "check": "audio rendered",
+        "detail": "temporary file, measured and deleted",
+        "passed": true
+      },
+      {
+        "check": "audio is not silent",
+        "detail": "peak -17.57 dBFS",
+        "passed": true
+      },
+      {
+        "check": "no clipping",
+        "detail": "0 samples out of range",
+        "passed": true
+      },
+      {
+        "check": "performs in the player's Csound engine (@csound/browser 7.0.0)",
+        "detail": "360 s at 50.9 times real time here",
+        "passed": true
+      }
+    ],
+    "status": "passed",
+    "warnings": []
+  }
+}
