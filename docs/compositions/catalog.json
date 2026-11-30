@@ -1410,8 +1410,74 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Sanguinisque_pretiosi_1",
+      "path": "Sanguinisque_pretiosi_1/",
+      "prompt_texts": {
+        "8361761edfe478b8240378e18d039df7365ab5dc9c546764b70f6166c0853a92": "# Sanguinisque_pretiosi_1 - prompt 001\n\n<!-- recorded: 2026-11-30T10:51:17Z; source: user -->\n\nMake a copy of \"/Users/michaelgogins/michael.gogins.studio/music/direct_ai/Sanguinisque_pretiosi.csd\" in the AI studio environment; change the name in the AI studio by changing \".csd\" to \".1.csd\".\n"
+      },
+      "title": "Sanguinisque pretiosi",
+      "updated_at": "2026-11-30T10:51:44Z",
+      "versions": [
+        {
+          "code": [],
+          "csd": {
+            "bytes": 33892,
+            "file": "Sanguinisque_pretiosi_1.csd",
+            "path": "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1.csd"
+          },
+          "derived": [],
+          "id": "current",
+          "info": {
+            "ai_agent": "Cursor desktop (macOS)",
+            "ai_model": "Grok 4.7",
+            "browser_checked": true,
+            "browser_engine": "@csound/browser 7.0.0",
+            "browser_playable": true,
+            "browser_realtime_factor": 63.3,
+            "channels": 2,
+            "created_at": "2026-11-30T10:51:44Z",
+            "csound": "Csound version 7.0 (double samples) Oct 28 2026",
+            "duration_seconds": 548.0,
+            "generator": "direct-csd",
+            "new_prompts": [
+              "Sanguinisque_pretiosi_1-prompt-001.md"
+            ],
+            "node": "v26.13.1",
+            "ordinal": 1,
+            "peak_dbfs": -13.77,
+            "python": "3.15.2",
+            "rms_dbfs": -32.2,
+            "sample_rate": 48000,
+            "warnings": [
+              "no General MIDI notes. A note needs p4 (key) and p5 (velocity); mark a program with '; gm INSTR PROGRAM' or '; gm INSTR drums'.",
+              "<CsOptions> names an audio output; it is ignored: the studio renders to a temporary file and the player plays in real time. Leave the output out of <CsOptions>"
+            ]
+          },
+          "is_current": true,
+          "logs": [],
+          "manifest": {
+            "bytes": 5298,
+            "file": "Sanguinisque_pretiosi_1-manifest.json",
+            "path": "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-manifest.json"
+          },
+          "ordinal": 1,
+          "path": "Sanguinisque_pretiosi_1/",
+          "prompts": [
+            {
+              "bytes": 292,
+              "file": "Sanguinisque_pretiosi_1-prompt-001.md",
+              "new": true,
+              "number": 1,
+              "path": "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-prompt-001.md",
+              "sha256": "8361761edfe478b8240378e18d039df7365ab5dc9c546764b70f6166c0853a92"
+            }
+          ]
+        }
+      ]
     }
   ],
-  "generated_at": "2026-11-30T10:30:00Z",
+  "generated_at": "2026-11-30T10:51:51Z",
   "schema": "ai-composition-studio/catalog/2"
 }

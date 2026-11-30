@@ -1,4 +1,20 @@
 {
-  "files": {},
+  "files": {
+    "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-manifest.json": {
+      "kind": "manifest",
+      "sha256": "c25cc96fa843a9b5c7cdc035195c5afe494959f1a7b30fe6b32fc590b80e70bc",
+      "source": "music/ai-compositions/Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-manifest.json"
+    },
+    "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-prompt-001.md": {
+      "kind": "prompts",
+      "sha256": "8361761edfe478b8240378e18d039df7365ab5dc9c546764b70f6166c0853a92",
+      "source": "music/ai-compositions/Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-prompt-001.md"
+    },
+    "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1.csd": {
+      "kind": "csd",
+      "sha256": "497be677bc4d5c199170e29e50905eb7462760536be086f037cf45a9dd39ed54",
+      "source": "music/ai-compositions/Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1.csd"
+    }
+  },
   "schema": "ai-composition-studio/publish-state/1"
 }
