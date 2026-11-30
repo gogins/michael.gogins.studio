@@ -1,4 +1,4 @@
-// Player.
+// AI Studio Player.
 //
 // A static page: it reads ../compositions/catalog.json and shows the
 // published compositions, their versions, prompts, Csound files and
@@ -60,7 +60,7 @@ function go(name, version, tab) {
 // ---------------------------------------------------------------- library
 
 function renderLibrary() {
-  document.title = 'Player';
+  document.title = 'AI Studio Player';
   clearMessages();
   if (catalog.compositions.length === 0) {
     replaceChildren(app,
@@ -68,7 +68,7 @@ function renderLibrary() {
       h('p', { class: 'status', id: 'empty-library' },
         'No compositions have been published yet. Create one in Cursor with ',
         h('code', {}, 'studio new'), ', then ', h('code', {}, 'studio publish'),
-        '. The Player only plays what has been published.'));
+        '. The AI Studio Player only plays what has been published.'));
     return;
   }
   const items = catalog.compositions.map((composition) => {
@@ -119,7 +119,7 @@ function renderComposition(composition, version, tab) {
 
 function buildComposition(composition, version) {
   stopAllPlayers(); // another version: what was playing belongs to the page being replaced
-  document.title = `${composition.title || composition.name} · Player`;
+  document.title = `${composition.title || composition.name} · AI Studio Player`;
   const versions = composition.versions; // newest first
   const index = versions.indexOf(version);
   const older = versions[index + 1] || null;

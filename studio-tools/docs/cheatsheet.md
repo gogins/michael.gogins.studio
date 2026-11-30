@@ -1,11 +1,11 @@
 # Cheat sheet
 
-[Player](https://gogins.github.io/michael.gogins.studio/studio/)
+[AI Studio Player](https://gogins.github.io/michael.gogins.studio/studio/)
 
-The Player links back to this sheet at `docs/studio/cheatsheet.html`. Keep
+The AI Studio Player links back to this sheet at `docs/studio/cheatsheet.html`. Keep
 that page the same as the text below.
 
-Create and revise pieces in Cursor. The Player only plays them.
+Create and revise pieces in Cursor. The AI Studio Player only plays them.
 
 Say the same sentences on the computer (Cursor chat) and on the phone
 (`cursor.com/agents`, this repository). Begin with
@@ -39,7 +39,7 @@ the sentence, read the text, then send it. In the Agents window, hold
 Ctrl+M while you talk. On the phone, use the microphone in the prompt box
 at `cursor.com/agents`.
 
-The Player header link Prompt opens the Cursor app on the computer with
+The AI Studio Player header link Prompt opens the Cursor app on the computer with
 this already in the chat:
 
 [Prompt](cursor://anysphere.cursor-deeplink/prompt?text=Follow%20studio-tools%2FAGENT_INSTRUCTIONS.md.%20)
@@ -52,7 +52,7 @@ address when the app is installed.
 
 [https://gogins.github.io/michael.gogins.studio/studio/](https://gogins.github.io/michael.gogins.studio/studio/)
 
-The Player performs the published .csd. Play MIDI previews the General MIDI
+The AI Studio Player performs the published .csd. Play MIDI previews the General MIDI
 file in the browser. On the website, Open MIDI downloads that file. On this
 Mac, Open MIDI shows it in its folder.
 

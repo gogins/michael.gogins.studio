@@ -9,7 +9,7 @@ as PDF scores). Files are served exactly as they are: Jekyll processing is
 not emulated.
 
 When a Studio instance is passed, ``/api/v1`` can stage, render, accept and
-publish. The Player does not create pieces through it. On this Mac, Open MIDI
+publish. The AI Studio Player does not create pieces through it. On this Mac, Open MIDI
 asks ``/api/v1/reveal`` to show the file selected in its folder.
 """
 from __future__ import annotations
@@ -137,7 +137,7 @@ class StaticHandler(SimpleHTTPRequestHandler):
 
     def _cors_headers(self) -> None:
         # Same-origin for local serve. Echo Origin so a test client on another
-        # port can call the API. The Player does not.
+        # port can call the API. The AI Studio Player does not.
         origin = self.headers.get("Origin")
         if origin:
             self.send_header("Access-Control-Allow-Origin", origin)
@@ -312,7 +312,7 @@ def serve(
             print(f"http://localhost:{bound}/ is not this server ({error}).")
     shown = "localhost" if primary == "127.0.0.1" else primary
     print(f"Serving {directory} at http://{shown}:{bound}/")
-    print(f"Player: http://{shown}:{bound}/studio/")
+    print(f"AI Studio Player: http://{shown}:{bound}/studio/")
     if studio is not None:
         print(f"Compose API: http://{shown}:{bound}/api/v1/")
     print("Press Ctrl-C to stop.")

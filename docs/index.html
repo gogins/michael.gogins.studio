@@ -1,6 +1,3 @@
----
-layout: null
----
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,7 +5,7 @@ layout: null
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <title>Michael Gogins</title>
-    <link rel="stylesheet" href="{{ '/readme.css' | relative_url }}">
+    <link rel="stylesheet" href="readme.css">
 </head>
 
 <body class="landing-page">
@@ -23,7 +20,7 @@ layout: null
             </h3>
 
             <p align="center">
-                <img src="{{ '/michael-gogins.jpg' | relative_url }}" alt="Michael Gogins" width="300" />
+                <img src="michael-gogins.jpg" alt="Michael Gogins" width="300" />
             </p>
 
             <p>I compose algorithmic and electroacoustic music, and build tools for
@@ -32,9 +29,9 @@ layout: null
                 <a href="https://github.com/gogins/csound-ac">CsoundAC</a>, and
                 related systems.</p>
 
-            <h2 id="studio">Player</h2>
-            <p>Pieces published from the studio play here in the browser, performed by Csound.
-                <a href="{{ '/studio/' | relative_url }}">Open the Player</a>.</p>
+            <h2 id="studio">AI Studio Player</h2>
+            <p>Pieces published from AI Studio play here in the browser, performed by Csound.
+                <a href="studio/">Open the AI Studio Player</a>.</p>
 
             <h2 id="evoking-harmony-via-convolution">Evoking Harmony via Convolution</h2>
             <ul class="media-list">
@@ -70,7 +67,7 @@ layout: null
             <h2 id="links">Links</h2>
             <nav>
                 <ul class="sidebar-links">
-                    <li><a href="{{ '/studio/' | relative_url }}">Player</a></li>
+                    <li><a href="studio/">AI Studio Player</a></li>
                     <li><a href="https://michaelgogins.tumblr.com">Blog (Tumblr)</a></li>
                     <li><a href="https://www.youtube.com/channel/UCG9XGUQzP1ddkOmLNKot7kw">YouTube</a></li>
                     <li><a href="https://michaelgogins.bandcamp.com/">Bandcamp</a></li>
@@ -90,7 +87,7 @@ layout: null
         </div>
         <div class="pdf-dialog-body">
             <embed id="pdf-embed" type="application/pdf"
-                src="{{ '/icsc2026_evoking_harmony_4p.pdf' | relative_url }}#view=FitH" />
+                src="icsc2026_evoking_harmony_4p.pdf#view=FitH" />
         </div>
     </dialog>
 
@@ -99,7 +96,7 @@ layout: null
             const dialog = document.getElementById('pdf-reader');
             const openButton = document.getElementById('open-pdf-reader');
             const closeButton = document.getElementById('close-pdf-reader');
-            const pdfUrl = {{ '/icsc2026_evoking_harmony_4p.pdf' | relative_url | jsonify }};
+            const pdfUrl = 'icsc2026_evoking_harmony_4p.pdf';
             const pdfEmbed = document.getElementById('pdf-embed');
 
             openButton.addEventListener('click', function () {

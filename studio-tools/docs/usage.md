@@ -69,7 +69,7 @@ studio serve --host 0.0.0.0 --port 8000
 and open `http://<the MacBook's address>:8000/studio/` on the phone. This
 exposes `docs/` to the local network while it runs.
 
-**Cheat sheet** in the header opens the command list. That page links back to the Player. The rest of the Player:
+**Cheat sheet** in the header opens the command list. That page links back to the AI Studio Player. The rest of the AI Studio Player:
 
 - The first page lists the published compositions.
 - A composition's page has a version selector (and Older and Newer

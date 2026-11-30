@@ -47,7 +47,7 @@ Cursor Cloud Agents alike. The human-readable documentation is in
 ## One way in
 
 Create and revise pieces only with these commands, from a Cursor prompt on
-the computer or from a Cursor cloud agent on the phone. The Player
+the computer or from a Cursor cloud agent on the phone. The AI Studio Player
 does not take prompts. It only plays what `studio publish` has copied to
 `docs/compositions/` on the branch GitHub Pages serves (`master`).
 

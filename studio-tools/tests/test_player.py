@@ -411,7 +411,7 @@ class BrowserTests(Browser, StudioTestCase):
         self.assertEqual(result["cheatSheetHref"], "cheatsheet.html")
         self.assertEqual(result["cheatSheetLabel"], "Cheat sheet")
         self.assertIn('href="index.html"', result["commandSheet"])
-        self.assertIn(">Player<", result["commandSheet"])
+        self.assertIn(">AI Studio Player<", result["commandSheet"])
         self.assertIn("Create a composition named NAME", result["commandSheet"])
         self.assertIn("Revise NAME", result["commandSheet"])
         self.assertIn("studio new NAME", result["commandSheet"])

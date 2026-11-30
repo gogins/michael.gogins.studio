@@ -2,10 +2,10 @@
 
 `studio render` writes `outputs/NAME.mid` from the Csound score at the same
 time as it checks that score. Accept keeps the file with the version, and
-publish copies it. The Player then shows two play buttons: **Csound**
+publish copies it. The AI Studio Player then shows two play buttons: **Csound**
 performs the `.csd`, and **Play MIDI** previews the file in the browser.
 **Open MIDI**, beside it, downloads the file on the website. When the
-Player is served on this Mac, it shows the file selected in its folder
+AI Studio Player is served on this Mac, it shows the file selected in its folder
 instead, and the Mac's own menu chooses the application. The same page
 does this on a computer and on a phone, locally and on the site.
 

@@ -37,7 +37,7 @@ in Cursor. It is not a digital audio workstation.
 3. **Published files**, `docs/compositions/`. Copies of selected files from
    the archive, at the same relative paths, plus `catalog.json`, which the
    tools generate by scanning this directory.
-4. **Player**, `docs/studio/`. Plain HTML, CSS and native JavaScript modules.
+4. **AI Studio Player**, `docs/studio/`. Plain HTML, CSS and native JavaScript modules.
    It reads `../compositions/catalog.json` and the published files. No build
    step, no framework, no server-side code.
 
@@ -90,7 +90,7 @@ relative, so they work under any site address and from `studio serve`.
 | `serve.py` | A local static server with byte-range support, so the page can be played on this machine. |
 | `cli.py` | The `studio` command. |
 
-## Player modules
+## AI Studio Player modules
 
 | File | Responsibility |
 | --- | --- |
@@ -99,7 +99,7 @@ relative, so they work under any site address and from `studio serve`.
 | `player.js` | Performs the published `.csd` in the browser and draws the level meter. |
 | `messages.js` | The Csound message dock. |
 | `status.js` | The one-line status bar. |
-| `cheatsheet.html` | The command list. The Player links to it, and it links back to the Player. Same text as [cheatsheet.md](cheatsheet.md). |
+| `cheatsheet.html` | The command list. The AI Studio Player links to it, and it links back to the AI Studio Player. Same text as [cheatsheet.md](cheatsheet.md). |
 | `catalog.js` | Loading the catalog, resolving published paths, fetching text. |
 | `diff.js` | Line comparison of two versions of a text. |
 | `dom.js` | Element construction and formatting helpers. All text is inserted as text, never as HTML. |

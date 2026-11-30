@@ -66,7 +66,7 @@ def export_template(studio: Studio, destination: Path) -> dict:
             "[the player](../docs/studio/index.html)",
         )
         cheat = destination / "studio-tools" / "docs" / "cheatsheet.md"
-        _replace(cheat, f"[Player]({_PERSONAL_PLAYER})", "[Player](../../docs/studio/index.html)")
+        _replace(cheat, f"[AI Studio Player]({_PERSONAL_PLAYER})", "[AI Studio Player](../../docs/studio/index.html)")
         _replace(
             cheat,
             f"[https://gogins.github.io/michael.gogins.studio/studio/]({_PERSONAL_PLAYER})",
