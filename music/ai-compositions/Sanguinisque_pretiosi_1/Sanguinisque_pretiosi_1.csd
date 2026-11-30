@@ -39,6 +39,20 @@ connect "SwirlPad", "outleft",  "DroneField",   "inleft"
 connect "SwirlPad", "outright", "DroneField",   "inright"
 connect "ZakianFlute", "outleft",  "DroneField",   "inleft"
 connect "ZakianFlute", "outright", "DroneField",   "inright"
+connect "Blower", "outleft",  "DroneField",   "inleft"
+connect "Blower", "outright", "DroneField",   "inright"
+connect "ChebyshevMelody", "outleft",  "DroneField",   "inleft"
+connect "ChebyshevMelody", "outright", "DroneField",   "inright"
+connect "ChebyshevPoly", "outleft",  "DroneField",   "inleft"
+connect "ChebyshevPoly", "outright", "DroneField",   "inright"
+connect "FMModulatedChorus", "outleft",  "DroneField",   "inleft"
+connect "FMModulatedChorus", "outright", "DroneField",   "inright"
+connect "Shiner", "outleft",  "DroneField",   "inleft"
+connect "Shiner", "outright", "DroneField",   "inright"
+connect "FilteredSines", "outleft",  "DroneField",   "inleft"
+connect "FilteredSines", "outright", "DroneField",   "inright"
+connect "Droner", "outleft",  "DroneField",   "inleft"
+connect "Droner", "outright", "DroneField",   "inright"
 connect "DroneField", "outleft",  "MasterOutput", "inleft"
 connect "DroneField", "outright", "MasterOutput", "inright"
 
@@ -411,6 +425,489 @@ flute_end:
            nstrstr(p1), p1, p2, p3, p4, p5, p7, active(p1)
 endin
 
+gk_Blower_grainDensity init 40
+gk_Blower_grainDuration init 0.2
+gk_Blower_grainAmplitudeRange init 100
+gk_Blower_grainFrequencyRange init 3
+gk_Blower_level init 0
+gk_Blower_midi_dynamic_range init 127
+gi_Blower_grtab ftgen 0, 0, 65537, 10, 1, .3, .1, 0, .2, .02, 0, .1, .04
+gi_Blower_wintab ftgen 0, 0, 65537, 10, 1, 0, .5, 0, .33, 0, .25, 0, .2, 0, .167
+instr Blower
+;////////////////////////////////////////////
+; Original by Hans Mikelson.
+; Adapted by Michael Gogins.
+;////////////////////////////////////////////
+i_instrument = p1
+i_time = p2
+i_duration = p3
+i_midi_key = p4
+i_midi_dynamic_range = i(gk_Blower_midi_dynamic_range)
+i_midi_velocity = p5 * i_midi_dynamic_range / 127 + (63.5 - i_midi_dynamic_range / 2)
+k_space_front_to_back = p6
+k_space_left_to_right = p7
+k_space_bottom_to_top = p8
+i_phase = p9
+i_frequency = cpsmidinn(i_midi_key)
+; Adjust the following value until "overall amps" at the end of performance is about -6 dB.
+i_level_correction = 132
+i_normalization = ampdb(-i_level_correction) / 2
+i_amplitude = ampdb(i_midi_velocity) * i_normalization
+k_gain = ampdb(gk_Blower_level)
+iHz = i_frequency
+ihertz = iHz
+ip4 = i_amplitude
+ip5 = iHz
+ip6 = gi_Blower_grtab
+ip7 = gi_Blower_wintab
+ip8 = 0.033
+ip8 = .002
+ip9 = 150
+ip9 = 100
+ip10 = 1.6
+ip10 = 3
+idur = p3
+iamp = i_amplitude ; p4
+ifqc = iHz ; cpspch(p5)
+igrtab = ip6
+iwintab = ip7
+ifrng = ip8
+idens = ip9
+ifade = ip10
+igdur = 0.2
+iattack = 0.5
+i_sustain = p3
+idecay = 1.5
+xtratim iattack + idecay
+kenvelope transegr 0.0, iattack / 2.0, 1.5, .5, iattack / 2.0, -1.5, 1, i_sustain, 0.0, 1, idecay / 2.0, 1.5, .5, idecay / 2.0, -1.5, 0
+; kamp linseg 0, ifade, 1, idur - 2 * ifade, 1, ifade, 0
+kamp = kenvelope
+; Amp Fqc Dense AmpOff PitchOff GrDur GrTable WinTable MaxGrDur
+aoutl grain ip4, ifqc, gk_Blower_grainDensity, gk_Blower_grainAmplitudeRange, gk_Blower_grainFrequencyRange, gk_Blower_grainDuration, igrtab, iwintab, 5
+aoutr grain ip4, ifqc, gk_Blower_grainDensity, gk_Blower_grainAmplitudeRange, gk_Blower_grainFrequencyRange, gk_Blower_grainDuration, igrtab, iwintab, 5
+a_signal = aoutl + aoutr
+i_attack = .002
+i_release = 0.01
+xtratim i_attack + i_release
+a_declicking linsegr 0, i_attack, 1, i_sustain, 1, i_release, 0
+a_signal = a_signal * i_amplitude * a_declicking * k_gain
+; Matched to ZakianFlute: 12.88 dB above the shared 0.7*20000 scale.
+a_signal *= 61692.18
+a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
+a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
+outleta "outleft", a_out_left
+outleta "outright", a_out_right
+
+prints "%-24s i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d\n", nstrstr(p1), p1, p2, p3, p4, p5, p7, active(p1)
+;;printks "Blower         i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d l%9.4f r%9.4f\n", 1, p1, p2, p3, p4, p5, p7, active(p1), dbamp(rms(a_out_left)), dbamp(rms(a_out_right))
+endin
+
+gk_ChebyshevMelody_level init 0
+gi_ChebyshevMelody_attack init 0.003
+gi_ChebyshevMelody_release init 0.01
+gk_ChebyshevMelody_midi_dynamic_range init 127
+gk_ChebyshevMelody_level init 0
+gi_ChebyshevMelody_chebyshev ftgen 0, 0, 65537, -7, -1, 150, 0.1, 110, 0, 252, 0
+gi_ChebyshevMelody_sine ftgen 0, 0, 65537, 10, 1
+gi_ChebyshevMelody_cook3 ftgen 0, 0, 65537, 10, 1, .4, 0.2, 0.1, 0.1, .05
+instr ChebyshevMelody
+;/////////////////////////////////////////////////////
+; Original by Jon Nelson.
+; Adapted by Michael Gogins.
+;/////////////////////////////////////////////////////
+i_instrument = p1
+i_time = p2
+i_sustain = p3
+xtratim gi_ChebyshevMelody_attack + gi_ChebyshevMelody_release
+i_midi_key = p4
+i_midi_dynamic_range = i(gk_ChebyshevMelody_midi_dynamic_range)
+i_midi_velocity = p5 * i_midi_dynamic_range / 127 + (63.6 - i_midi_dynamic_range / 2)
+; Spatial location is specified in Ambisonic coordinates.
+k_space_front_to_back = p6
+; AKA stereo pan.
+k_space_left_to_right = p7
+k_space_bottom_to_top = p8
+i_phase = p9
+i_frequency = cpsmidinn(i_midi_key)
+; Adjust the following value until "overall amps" at the end of performance is about -6 dB.
+i_level_correction = 72
+i_normalization = ampdb(-i_level_correction) / 2
+i_amplitude = ampdb(i_midi_velocity) * i_normalization
+k_gain = ampdb(gk_ChebyshevMelody_level)
+
+iattack = .01
+isustain = p3
+irelease = .01
+p3 = iattack + isustain + irelease
+iHz = cpsmidinn(i_midi_key)
+iamplitude = ampdb(i_midi_velocity) * 7.
+ip6 = gi_ChebyshevMelody_chebyshev
+kHz = k(iHz)
+idB = i_midi_velocity
+i1 = iHz
+k100 randi 1,0.05
+ak101 poscil 1, 5 + k100, gi_ChebyshevMelody_sine
+ak102 linseg 0, .5, 1, p3, 1
+k100 = i1 + (ak101 * ak102)
+; Envelope for driving oscillator.
+ip3 init 3.0
+; k1 linenr 0.5, ip3 * .3, ip3 * 2, 0.01
+ak1 linseg 0, ip3 * .3, .5, ip3 * 2, 0.01, isustain, 0.01, irelease, 0
+; k2 line 1, p3, .5
+ak2 linseg 1.0, ip3, .5, isustain, .5, irelease, 0
+ak1 = ak2 * ak1
+; Amplitude envelope.
+ak10 expseg 0.0001, iattack, 1.0, isustain, 0.8, irelease, .0001
+ak10 = (ak10 - .0001)
+; Power to partials.
+k20 linseg 1.485, iattack, 1.5, (i_sustain + irelease), 1.485
+; a1-3 are for cheby with p6=1-4
+a1 poscil ak1, k100 - .25, gi_ChebyshevMelody_cook3
+; Tables a1 to fn13, others normalize,
+a2 tablei a1, ip6, 1, .5
+a3 balance a2, a1
+; Try other waveforms as well.
+a4 foscili 1, k100 + .04, 1, 2.000, k20, gi_ChebyshevMelody_sine
+a5 poscil 1, k100, gi_ChebyshevMelody_sine
+a6 = ((a3 * .1) + (a4 * .1) + (a5 * .8)) * ak10
+a7 comb a6, .5, 1 / i1
+a8 = (a6 * .9) + (a7 * .1)
+asignal balance a8, a1
+a_declicking linsegr 0, gi_ChebyshevMelody_attack, 1, i_sustain, 1, gi_ChebyshevMelody_release, 0
+a_signal = asignal * i_amplitude * a_declicking * k_gain
+; Matched to ZakianFlute's sustained level: 14.59 dB above the shared 0.7*20000 scale.
+a_signal *= 75130.56
+a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
+a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
+outleta "outleft", a_out_left
+outleta "outright", a_out_right
+
+prints "%-24s i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d\n", nstrstr(p1), p1, p2, p3, p4, p5, p7, active(p1)
+;printks "ChebyshevMelody i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d l%9.4f r%9.4f\n", .1, p1, p2, p3, p4, p5, p7, active(p1), dbamp(rms(a_out_left)), dbamp(rms(a_out_right))
+endin
+
+gk_ChebyshevPoly_level init 0
+gk_ChebyshevPoly_Coefficient1 init .5
+gk_ChebyshevPoly_Coefficient2 init 1
+gk_ChebyshevPoly_Coefficient3 init 0
+gk_ChebyshevPoly_Coefficient4 init .1
+gk_ChebyshevPoly_Coefficient5 init .01
+gk_ChebyshevPoly_Coefficient6 init .01
+gk_ChebyshevPoly_Coefficient7 init .01
+gk_ChebyshevPoly_Coefficient8 init .1
+gk_ChebyshevPoly_Coefficient9 init .01
+gk_ChebyshevPoly_Coefficient10 init .05
+gi_ChebyshevPoly_attack init 0.003
+gi_ChebyshevPoly_release init 0.01
+gk_ChebyshevPoly_midi_dynamic_range init 127
+gi_ChebyshevPoly_sine ftgen 0, 0, 65536, 10, 1
+instr ChebyshevPoly
+;////////////////////////////////////////////
+; Original by Hans Mikelson.
+; Adapted by Michael Gogins.
+;////////////////////////////////////////////
+i_instrument = p1
+i_time = p2
+; One of the envelopes in this instrument should be releasing, and use this:
+i_sustain = p3
+xtratim gi_ChebyshevPoly_attack + gi_ChebyshevPoly_release
+i_midi_key = p4
+i_midi_dynamic_range = i(gk_ChebyshevPoly_midi_dynamic_range)
+i_midi_velocity = p5 * i_midi_dynamic_range / 127 + (63.6 - i_midi_dynamic_range / 2)
+k_space_front_to_back = p6
+k_space_left_to_right = p7
+k_space_bottom_to_top = p8
+i_phase = p9
+i_frequency = cpsmidinn(i_midi_key)
+; Adjust the following value until "overall amps" at the end of performance is about -6 dB.
+i_level_correction = 78.3
+i_normalization = ampdb(-i_level_correction) / 2
+i_amplitude = ampdb(i_midi_velocity) * i_normalization
+k_gain = ampdb(gk_ChebyshevPoly_level)
+if p3 > 0 then
+iattack init p3 / 4.0
+idecay init p3 / 4.0
+else
+iattack init 1 / 4.0
+idecay init 1 / 4.0
+endif
+aenvelope transegr 0.0, iattack / 2.0, 2.5, i_amplitude / 2.0, iattack / 2.0, -2.5, i_amplitude, i_sustain, 0.0, i_amplitude, idecay / 2.0, 2.5, i_amplitude / 2.0, idecay / 2.0, -2.5, 0.
+a_signal poscil3 1, i_frequency, gi_ChebyshevPoly_sine
+a_signal chebyshevpoly a_signal, 0, gk_ChebyshevPoly_Coefficient1, gk_ChebyshevPoly_Coefficient2, gk_ChebyshevPoly_Coefficient3, gk_ChebyshevPoly_Coefficient4, gk_ChebyshevPoly_Coefficient5, gk_ChebyshevPoly_Coefficient6, gk_ChebyshevPoly_Coefficient7, gk_ChebyshevPoly_Coefficient8, gk_ChebyshevPoly_Coefficient9, gk_ChebyshevPoly_Coefficient10
+a_signal *= aenvelope
+a_declicking linsegr 0, gi_ChebyshevPoly_attack, 1, i_sustain, 1, gi_ChebyshevPoly_release, 0
+a_signal = a_signal * i_amplitude * a_declicking * k_gain
+; Matched to ZakianFlute: 21.73 dB above the shared 0.7*20000 scale.
+a_signal *= 170892.61
+a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
+a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
+outleta "outleft", a_out_left
+outleta "outright", a_out_right
+
+prints "%-24s i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d\n", nstrstr(p1), p1, p2, p3, p4, p5, p7, active(p1)
+;;printks "ChebyshevPoly i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d l%9.4f r%9.4f\n", 1, p1, p2, p3, p4, p5, p7, active(p1), dbamp(rms(a_out_left)), dbamp(rms(a_out_right))
+endin
+
+gk_FMModulatedChorus_level init 0
+gi_FMModulatedChorus_attack init 0.003
+gi_FMModulatedChorus_release init 0.01
+gk_FMModulatedChorus_midi_dynamic_range init 127
+gi_FMModulatedChorus_ln ftgen 0, 0, 65536, -12, 20.0 ; Unscaled ln(I(x)) from 0 to 20.0.
+gi_FMModulatedChorus_cosine ftgen 0, 0, 65536, 11, 1 ; Cosine wave. Get that noise down on the most widely used table!
+gi_FMModulatedChorus_sine ftgen 0, 0, 65536, 10, 1
+instr FMModulatedChorus
+;////////////////////////////////////////////
+; Original by Hans Mikelson.
+; Adapted by Michael Gogins.
+;////////////////////////////////////////////
+i_instrument = p1
+i_time = p2
+i_sustain = p3
+xtratim gi_FMModulatedChorus_attack + gi_FMModulatedChorus_release
+i_duration = p3
+i_midi_key = p4
+i_midi_dynamic_range = i(gk_FMModulatedChorus_midi_dynamic_range)
+i_midi_velocity = p5 * i_midi_dynamic_range / 127 + (63.6 - i_midi_dynamic_range / 2)
+k_space_front_to_back = p6
+k_space_left_to_right = p7
+k_space_bottom_to_top = p8
+i_phase = p9
+i_frequency = cpsmidinn(i_midi_key)
+; Adjust the following value until "overall amps" at the end of performance is about -6 dB.
+i_level_correction = 85.2
+i_normalization = ampdb(-i_level_correction) / 2
+i_amplitude = ampdb(i_midi_velocity) * i_normalization
+k_gain = ampdb(gk_FMModulatedChorus_level)
+
+i_modr_start = 0.3
+i_modr_end = 2.2
+; shift it.
+ishift = 4.0 / 12000
+; convert parameter 5 to oct.
+ioct = i_midi_key
+akadsr linsegr 0, gi_FMModulatedChorus_attack, 1, i_sustain, 1, gi_FMModulatedChorus_release, 0
+akmodi linseg 0, gi_FMModulatedChorus_attack, 5, i_sustain, 2, gi_FMModulatedChorus_release, 0
+; r moves from i_modr_start to i_modr_end in p3 secs.
+akmodr linseg i_modr_start, i_sustain, i_modr_end
+a1 = akmodi * (akmodr - 1 / akmodr) / 2
+; a1*2 is argument normalized from 0-1.
+a1ndx = abs(a1 * 2 / 20)
+a2 = akmodi * (akmodr + 1 / akmodr) / 2
+a3 tablei a1ndx, gi_FMModulatedChorus_ln, 1
+ao1 oscili a1, i_frequency, gi_FMModulatedChorus_cosine
+a4 = exp(-0.5 * a3 + ao1)
+; Cosine
+ao2 oscili a2 * i_frequency, i_frequency, gi_FMModulatedChorus_cosine
+; Final output left
+aoutl oscili 1 * akadsr * a4, ao2 + cpsmidinn(ioct + ishift), gi_FMModulatedChorus_sine
+; Final output right
+aoutr oscili 1 * akadsr * a4, ao2 + cpsmidinn(ioct - ishift), gi_FMModulatedChorus_sine
+asignal = aoutl + aoutr
+a_signal = asignal * i_amplitude
+
+a_declicking linsegr 0, gi_FMModulatedChorus_attack, 1, i_sustain, 1, gi_FMModulatedChorus_release, 0
+a_signal = a_signal * i_amplitude * a_declicking * k_gain
+; Matched to ZakianFlute: 30.40 dB above the shared 0.7*20000 scale.
+a_signal *= 463379.50
+a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
+a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
+outleta "outleft", a_out_left
+outleta "outright", a_out_right
+
+prints "%-24s i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d\n", nstrstr(p1), p1, p2, p3, p4, p5, p7, active(p1)
+;;printks "FMModulatedChorus i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d l%9.4f r%9.4f\n", 1, p1, p2, p3, p4, p5, p7, active(p1), dbamp(rms(a_out_left)), dbamp(rms(a_out_right))
+endin
+
+gk_Shiner_midi_dynamic_range init 127
+gk_Shiner_attack init .0125
+gk_Shiner_release init .0125
+gk_Shiner_level init 0.5
+instr Shiner
+i_instrument = p1
+i_time = p2
+i_duration = p3
+i_midi_key = p4
+i_midi_dynamic_range = i(gk_Shiner_midi_dynamic_range)
+i_midi_velocity = p5 * i_midi_dynamic_range / 127 + (63.5 - i_midi_dynamic_range / 2)
+k_space_front_to_back = p6
+k_space_left_to_right = p7
+k_space_bottom_to_top = p8
+i_phase = p9
+i_frequency = cpsmidinn(i_midi_key)
+; Adjust the following value until "overall amps" at the end of performance is about -6 dB.
+i_level_correction = 92
+i_normalization = ampdb(-i_level_correction) / 2
+i_amplitude = ampdb(i_midi_velocity) * i_normalization
+k_gain = ampdb(gk_Shiner_level)
+
+iattack = i(gk_Shiner_attack)
+idecay = i(gk_Shiner_release)
+isustain = p3 - i(gk_Shiner_attack)
+xtratim iattack + idecay
+kenvelope transeg 0.0, iattack / 2.0, 1.5, i_amplitude / 2.0, iattack / 2.0, -1.5, i_amplitude, isustain, 0.0, i_amplitude, idecay / 2.0, 1.5, i_amplitude / 2.0, idecay / 2.0, -1.5, 0
+ihertz = cpsmidinn(i_midi_key)
+gk_Harmonics = 1 * 20
+asignal vco2 kenvelope * 4, ihertz, 12
+kgain = ampdb(gk_Shiner_level) * .5
+adamping linseg 0, 0.03, 1, p3 - 0.1, 1, 0.07, 0
+a_signal = asignal * kgain * adamping
+; Matched to ZakianFlute's sustained level: 10.65 dB above the shared 0.7*20000 scale.
+a_signal *= 47700.86
+a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
+a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
+outleta "outleft", a_out_left
+outleta "outright", a_out_right
+prints "%-24s i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d\n", nstrstr(p1), p1, p2, p3, p4, p5, p7, active(p1)
+endin
+
+gk_FilteredSines_level init 0
+gi_FilteredSines_attack init 1
+gi_FilteredSines_release init 1
+instr FilteredSines
+; Author: Michael Bergeman
+; Modified by: Michael Gogins
+xtratim gi_FilteredSines_attack + gi_FilteredSines_release
+i_instrument = p1
+i_time = p2
+i_duration = p3
+i_midi_key = p4
+i_midi_velocity = p5
+k_space_front_to_back = p6
+k_space_left_to_right = p7
+k_space_bottom_to_top = p8
+i_phase = p9
+i_overall_amps = 166
+i_normalization = ampdb(-i_overall_amps) / 2
+i_amplitude = ampdb(i_midi_velocity) * i_normalization
+i_frequency = cpsmidinn(i_midi_key)
+k_gain = ampdb(gk_FilteredSines_level)
+kHz = k(i_frequency)
+koctave = octcps(kHz)
+iattack init gi_FilteredSines_attack
+isustain init p3
+irelease init gi_FilteredSines_release
+idb = 1.5
+ibergeman ftgenonce 0, 0, 65537, 10, .28, 1, .74, .66, .78, .48, .05, .33, 0.12, .08, .01, .54, 0.19, .08, .05, 0.16, .01, 0.11, .3, .02, 0.2 ; Bergeman f1
+ip5 = ibergeman
+ip3 = 5.0
+ip6 = 0.9
+ip7 = 1.4
+kp8 = cpsoct(koctave - .01)
+kp9 = cpsoct(koctave + .01)
+isc = idb * .333
+k1 linseg 40, ip3, 800, p3, 800, 0.06, 0.0
+k2 linseg 440, ip3, 220, p3, 220, 0.06, 0.0
+k3 linseg 0.0, ip6, 800, ip7, 200.0, p3, 200, 0.06, 0.0
+k4 linseg 800, ip3, 40, p3, 40, 0.06, 0.0
+k5 linseg 220, ip3, 440, p3, 440, 0.06, 0.0
+k6 linseg isc, ip6, p3, ip7, p3, 0.06, 0.0
+k7 linseg 0.0, ip6, 1, ip7, .3, p3, .1, 0.06, 0.0
+a5 poscil k3, kp8, ip5
+a6 poscil k3, kp8 * 0.999, ip5
+a7 poscil k3, kp8 * 1.001, ip5
+a1 = a5 + a6 + a7
+a8 poscil k6, kp9, ip5
+a9 poscil k6, kp9 * 0.999, ip5
+a10 poscil k6, kp9 * 1.001, ip5
+a11 = a8 + a9 + a10
+a2 butterbp a1, k1, 40
+a3 butterbp a2, k5, k2 * 0.8
+a4 balance a3, a1
+a12 butterbp a11, k4, 40
+a13 butterbp a12, k2, k5 * 0.8
+a14 balance a13, a11
+a15 reverb2 a4, 5, 0.3
+a16 reverb2 a4, 4, 0.2
+a17 = (a15 + a4) * k7
+a18 = (a16 + a4) * k7
+a_signal = (a17 + a18)
+i_attack = .002
+i_sustain = p3
+i_release = 0.01
+a_declicking linsegr 0, i_attack, 1, i_sustain, 1, i_release, 0
+a_signal = a_signal * i_amplitude * a_declicking * k_gain * 1.88
+; Matched to ZakianFlute's sustained level: 32.18 dB above the shared 0.7*20000 scale.
+a_signal *= 569260.75
+a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
+a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
+outleta "outleft", a_out_left
+outleta "outright", a_out_right
+
+prints "%-24s i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d\n", nstrstr(p1), p1, p2, p3, p4, p5, p7, active(p1)
+endin
+
+gk_Droner_partial1 init .5
+gk_Droner_partial2 init .05
+gk_Droner_partial3 init .1
+gk_Droner_partial4 init .2
+gk_Droner_partial5 init .1
+gk_Droner_partial6 init 0
+gk_Droner_partial7 init 0
+gk_Droner_partial8 init 0
+gk_Droner_partial9 init 0
+gk_Droner_partial10 init 0
+gk_Droner_level init 0
+gi_Droner_waveform init 0
+instr Droner
+i_instrument = p1
+i_time = p2
+i_duration = p3
+i_midi_key = p4
+i_midi_velocity = p5
+k_space_front_to_back = p6
+k_space_left_to_right = p7
+k_space_bottom_to_top = p8
+i_phase = p9
+i_frequency = cpsmidinn(i_midi_key)
+; Adjust the following value until "overall amps" at the end of performance is about -6 dB.
+i_overall_amps = -20 + 98 + 4
+i_normalization = ampdb(-i_overall_amps) / 2
+i_amplitude = ampdb(i_midi_velocity) * i_normalization
+k_gain = ampdb(gk_Droner_level)
+k1 = gk_Droner_partial1
+k2 = gk_Droner_partial2
+k3 = gk_Droner_partial3
+k4 = gk_Droner_partial4
+k5 = gk_Droner_partial5
+k6 = gk_Droner_partial6
+k7 = gk_Droner_partial7
+k8 = gk_Droner_partial8
+k9 = gk_Droner_partial9
+k10 = gk_Droner_partial10
+iwaveform = gi_Droner_waveform
+iattack = .5
+idecay = .5
+xtratim iattack + idecay
+isustain = p3
+aenvelope transegr 0.0, iattack / 2.0, 1.5, 1 / 2.0, iattack / 2.0, -1.5, 1, isustain, 0.0, 1, idecay / 2.0, 1.5, 1 / 2.0, idecay / 2.0, -1.5, 0
+ihertz = cpsmidinn(i_midi_key)
+isine ftgenonce 0, 0, 65537, 10, 1, 0, .02
+if iwaveform == 0 goto i_waveform_0
+if iwaveform == 1 goto i_waveform_1
+if iwaveform == 2 goto i_waveform_2
+i_waveform_0:
+asignal poscil3 1, ihertz, isine
+goto i_waveform_endif
+i_waveform_1:
+asignal vco2 1, ihertz, 8 ; integrated saw
+goto i_waveform_endif
+i_waveform_2:
+asignal vco2 1, ihertz, 12 ; triangle
+i_waveform_endif:
+asignal chebyshevpoly asignal, 0, k1, k2, k3, k4, k5, k6, k7, k8, k9, k10
+adeclicking linsegr 0, .004, 1, p3 - .014, 1, .1, 0
+a_signal = asignal * adeclicking
+a_signal = a_signal * i_amplitude * k_gain * 1.4
+; Matched to ZakianFlute's sustained level: 7.31 dB above the shared 0.7*20000 scale.
+a_signal *= 32479.02
+a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
+a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
+outleta "outleft", a_out_left
+outleta "outright", a_out_right
+
+prints "%-24s i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d\n", nstrstr(p1), p1, p2, p3, p4, p5, p7, active(p1)
+endin
+
 ; Same voice as drone.csd instr 1: GEN10 harmonics, then distort(..., 0.125, f2).
 instr SwirlPad
     i_midi_key = p4
@@ -499,8 +996,18 @@ instr JustTone
         ivelocity = ivelocity + p11
     endif
     ikey PhrygianKey imid, itonic
-    if p12 > 0 then
-        event_i "i", "ZakianFlute", istart, iduration, ikey, ivelocity, 0, ipan, 0, 0
+    if p12 == 1 then
+        event_i "i", "ChebyshevMelody", istart, iduration, ikey, ivelocity, 0, ipan, 0, 0
+    elseif p12 == 2 then
+        event_i "i", "Shiner", istart, iduration, ikey, ivelocity, 0, ipan, 0, 0
+    elseif p12 == 3 then
+        event_i "i", "ChebyshevPoly", istart, iduration, ikey, ivelocity, 0, ipan, 0, 0
+    elseif p12 == 4 then
+        event_i "i", "Droner", istart, iduration, ikey, ivelocity, 0, ipan, 0, 0
+    elseif p12 == 5 then
+        event_i "i", "Droner", istart, iduration, ikey, ivelocity, 0, ipan, 0, 0
+    elseif p12 > 0 then
+        event_i "i", "ChebyshevMelody", istart, iduration, ikey, ivelocity, 0, ipan, 0, 0
     else
         event_i "i", "SwirlPad", istart, iduration, ikey, ivelocity, 0, ipan, 0, 0
     endif
@@ -579,12 +1086,17 @@ instr CanonVoice
     i_xpose_alt = p12
     ; Section 3 is by entry beat (do not trust p12==0: score carry can
     ; inherit the prior canon voice's xpose_alt and wrongly select flute).
+    i_timbre = 1
+    if p13 > 0 then
+        i_timbre = p13
+    endif
     if i_entry >= gi_Justly_canon_end then
         ScheduleCantus 0, i_entry, 1.5, i_xpose, i_pan, i_tonic, i_vscale, iattack, ilegato, idb, 0, 0, 0
     elseif i_xpose_alt != 0 then
-        ; Canon section: ZakianFlute; whole-section trim vs final section level.
+        ; Canon section. p13 is the voice order: 1 ChebyshevMelody, 2 Shiner,
+        ; 3 ChebyshevPoly, 4 Droner, 5 Droner. All five send into DroneField.
         idb = idb + gi_Justly_canon_section_db
-        ScheduleCantus 0, i_entry, 1.5, i_xpose, i_pan, gi_Justly_tonic, i_vscale, iattack, ilegato, idb, i_xpose_alt, i_tonic, 1
+        ScheduleCantus 0, i_entry, 1.5, i_xpose, i_pan, gi_Justly_tonic, i_vscale, iattack, ilegato, idb, i_xpose_alt, i_tonic, i_timbre
     else
         ScheduleCantus 0, i_entry, 1.5, i_xpose, i_pan, i_tonic, i_vscale, iattack, ilegato, idb, 0, 0, 0
     endif
@@ -860,10 +1372,14 @@ i "JustTone" 0 1  67 10.0000  50  36  0.814815  0  4  0
 ; Highest canon voice (D4 entry) at center; p11 = dB vs top (= accomp vs cantus).
 ; p5 = Em-chord entry xpose; p12 = G# continuation xpose
 ; ------------------------------------------------------------------
-i "CanonVoice" 0 1  73      -24  0.185185  8  1.00  0  0  3  -20
-i "CanonVoice" 0 1  74.3333 -17  0.342593  8  1.00  0  0  1  -13
-i "CanonVoice" 0 1  75.6667  -9  0.657407  8  1.00  0  0 -1   -5
-i "CanonVoice" 0 1  77        -2  0.5      8  1.00  0  0  0    2
+; Version 2 pitches. p13 is voice order: 1 ChebyshevMelody, 2 Shiner,
+; 3 ChebyshevPoly, 4 Droner, 5 Droner. p11 is trimmed so the five voices
+; match in the reverberated canon.
+i "CanonVoice" 0 1  73      -24  0.185185  8  1.00  0  0  -1.97  -20  1
+i "CanonVoice" 0 1  74.3333 -17  0.342593  8  1.00  0  0   3.23  -13  2
+i "CanonVoice" 0 1  75.6667  -9  0.657407  8  1.00  0  0   5.74   -5  3
+i "CanonVoice" 0 1  77        -2  0.5      8  1.00  0  0   4.50    2  5
+i "CanonVoice" 0 1  78.3333 -12  0.814815  8  1.00  0  0   3.64   -8  5
 
 ; ------------------------------------------------------------------
 ; Reverse pivot into section 3: hold still in G# Phrygian, then E Phrygian.

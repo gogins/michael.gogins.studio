@@ -1415,20 +1415,420 @@
       "name": "Sanguinisque_pretiosi_1",
       "path": "Sanguinisque_pretiosi_1/",
       "prompt_texts": {
-        "8361761edfe478b8240378e18d039df7365ab5dc9c546764b70f6166c0853a92": "# Sanguinisque_pretiosi_1 - prompt 001\n\n<!-- recorded: 2026-11-30T10:51:17Z; source: user -->\n\nMake a copy of \"/Users/michaelgogins/michael.gogins.studio/music/direct_ai/Sanguinisque_pretiosi.csd\" in the AI studio environment; change the name in the AI studio by changing \".csd\" to \".1.csd\".\n"
+        "340d6969c74d1eb2f6bc85552858533cf48d499b3061a1b2bfdfe67d8f1dae6f": "# Sanguinisque_pretiosi_1 - prompt 006\n\n<!-- recorded: 2026-11-30T20:28:16Z; source: user -->\n\nReplace FilteredSines with Droner. Balance levels of voices in the canon sectionl\n\nAll of these voices go through the reverb.\n",
+        "6e024caae661bcf03bcbbccb1ea5f3af1cdcd3ee44dba616148aca2c83213bcd": "# Sanguinisque_pretiosi_1 - prompt 004\n\n<!-- recorded: 2026-11-30T17:16:33Z; source: user -->\n\nMake a new version but drop the voice in the canon that starts on the fifth. Rearrange the instruments if needed so that the FMModulatedChorus and Blower are not used. You can duplicate the ZakianFlute.\n",
+        "7d2bc346b7a190999dfae4ac6d628dd65ed304131cc8598ebbdb1515e5da98b8": "# Sanguinisque_pretiosi_1 - prompt 005\n\n<!-- recorded: 2026-11-30T20:14:16Z; source: user -->\n\nRestore the pitches used in Version 2 to a new version 4, but the instruments should be in be in voice order ChebyshevMelody, Shiner, ChebyshevPoly, FilteredSines, Droner\n\nAgain, voices should be balanced in loudness.\n",
+        "8361761edfe478b8240378e18d039df7365ab5dc9c546764b70f6166c0853a92": "# Sanguinisque_pretiosi_1 - prompt 001\n\n<!-- recorded: 2026-11-30T10:51:17Z; source: user -->\n\nMake a copy of \"/Users/michaelgogins/michael.gogins.studio/music/direct_ai/Sanguinisque_pretiosi.csd\" in the AI studio environment; change the name in the AI studio by changing \".csd\" to \".1.csd\".\n",
+        "bdd682b83a0224c0e96e816134910a1d0ce6466e7db126c638cb2b2cde6be107": "# Sanguinisque_pretiosi_1 - prompt 002\n\n<!-- recorded: 2026-11-30T11:26:12Z; source: user -->\n\nMake a new version of this piece in which the middle section, the canon, uses ZakianFlute for voice 1, but assign other Csound instruments to the other voices: Blower, ChebyshevMelody, ChebyshevPoly, FMModulatedChorus. Bring these instruments into the actual .csd file.,\n",
+        "e794da462b97efddf151e5c8a3cae698aa991cf51f8c80a0893cb500cc080881": "# Sanguinisque_pretiosi_1 - prompt 003\n\n<!-- recorded: 2026-11-30T11:53:51Z; source: user -->\n\nMake a new version in which the new instruments are balanced in loudness.\n"
       },
       "title": "Sanguinisque pretiosi",
-      "updated_at": "2026-11-30T10:51:44Z",
+      "updated_at": "2026-11-30T20:31:07Z",
       "versions": [
         {
           "code": [],
           "csd": {
-            "bytes": 33892,
+            "bytes": 54170,
             "file": "Sanguinisque_pretiosi_1.csd",
             "path": "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1.csd"
           },
           "derived": [],
           "id": "current",
+          "info": {
+            "ai_agent": "Cursor desktop (macOS)",
+            "ai_model": "Grok 4.7",
+            "browser_checked": true,
+            "browser_engine": "@csound/browser 7.0.0",
+            "browser_playable": true,
+            "browser_realtime_factor": 76.5,
+            "channels": 2,
+            "created_at": "2026-11-30T20:31:07Z",
+            "csound": "Csound version 7.0 (double samples) Oct 28 2026",
+            "duration_seconds": 548.0,
+            "generator": "direct-csd",
+            "new_prompts": [
+              "Sanguinisque_pretiosi_1-prompt-006.md"
+            ],
+            "node": "v26.13.1",
+            "ordinal": 6,
+            "peak_dbfs": -13.38,
+            "python": "3.15.2",
+            "rms_dbfs": -31.96,
+            "sample_rate": 48000,
+            "warnings": [
+              "no General MIDI notes. A note needs p4 (key) and p5 (velocity); mark a program with '; gm INSTR PROGRAM' or '; gm INSTR drums'.",
+              "<CsOptions> names an audio output; it is ignored: the studio renders to a temporary file and the player plays in real time. Leave the output out of <CsOptions>"
+            ]
+          },
+          "is_current": true,
+          "logs": [],
+          "manifest": {
+            "bytes": 7306,
+            "file": "Sanguinisque_pretiosi_1-manifest.json",
+            "path": "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-manifest.json"
+          },
+          "ordinal": 6,
+          "path": "Sanguinisque_pretiosi_1/",
+          "prompts": [
+            {
+              "bytes": 292,
+              "file": "Sanguinisque_pretiosi_1-prompt-001.md",
+              "new": false,
+              "number": 1,
+              "path": "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-prompt-001.md",
+              "sha256": "8361761edfe478b8240378e18d039df7365ab5dc9c546764b70f6166c0853a92"
+            },
+            {
+              "bytes": 366,
+              "file": "Sanguinisque_pretiosi_1-prompt-002.md",
+              "new": false,
+              "number": 2,
+              "path": "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-prompt-002.md",
+              "sha256": "bdd682b83a0224c0e96e816134910a1d0ce6466e7db126c638cb2b2cde6be107"
+            },
+            {
+              "bytes": 169,
+              "file": "Sanguinisque_pretiosi_1-prompt-003.md",
+              "new": false,
+              "number": 3,
+              "path": "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-prompt-003.md",
+              "sha256": "e794da462b97efddf151e5c8a3cae698aa991cf51f8c80a0893cb500cc080881"
+            },
+            {
+              "bytes": 298,
+              "file": "Sanguinisque_pretiosi_1-prompt-004.md",
+              "new": false,
+              "number": 4,
+              "path": "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-prompt-004.md",
+              "sha256": "6e024caae661bcf03bcbbccb1ea5f3af1cdcd3ee44dba616148aca2c83213bcd"
+            },
+            {
+              "bytes": 313,
+              "file": "Sanguinisque_pretiosi_1-prompt-005.md",
+              "new": false,
+              "number": 5,
+              "path": "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-prompt-005.md",
+              "sha256": "7d2bc346b7a190999dfae4ac6d628dd65ed304131cc8598ebbdb1515e5da98b8"
+            },
+            {
+              "bytes": 221,
+              "file": "Sanguinisque_pretiosi_1-prompt-006.md",
+              "new": true,
+              "number": 6,
+              "path": "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-prompt-006.md",
+              "sha256": "340d6969c74d1eb2f6bc85552858533cf48d499b3061a1b2bfdfe67d8f1dae6f"
+            }
+          ]
+        },
+        {
+          "code": [],
+          "csd": {
+            "bytes": 54071,
+            "file": "Sanguinisque_pretiosi_1.csd",
+            "path": "Sanguinisque_pretiosi_1/version-0005/Sanguinisque_pretiosi_1.csd"
+          },
+          "derived": [],
+          "id": "version-0005",
+          "info": {
+            "ai_agent": "Cursor desktop (macOS)",
+            "ai_model": "Grok 4.7",
+            "browser_checked": true,
+            "browser_engine": "@csound/browser 7.0.0",
+            "browser_playable": true,
+            "browser_realtime_factor": 59.7,
+            "channels": 2,
+            "created_at": "2026-11-30T20:16:44Z",
+            "csound": "Csound version 7.0 (double samples) Oct 28 2026",
+            "duration_seconds": 548.0,
+            "generator": "direct-csd",
+            "new_prompts": [
+              "Sanguinisque_pretiosi_1-prompt-005.md"
+            ],
+            "node": "v26.13.1",
+            "ordinal": 5,
+            "peak_dbfs": -8.63,
+            "python": "3.15.2",
+            "rms_dbfs": -29.57,
+            "sample_rate": 48000,
+            "warnings": [
+              "no General MIDI notes. A note needs p4 (key) and p5 (velocity); mark a program with '; gm INSTR PROGRAM' or '; gm INSTR drums'.",
+              "<CsOptions> names an audio output; it is ignored: the studio renders to a temporary file and the player plays in real time. Leave the output out of <CsOptions>"
+            ]
+          },
+          "is_current": false,
+          "logs": [],
+          "manifest": {
+            "bytes": 6901,
+            "file": "Sanguinisque_pretiosi_1-manifest.json",
+            "path": "Sanguinisque_pretiosi_1/version-0005/Sanguinisque_pretiosi_1-manifest.json"
+          },
+          "ordinal": 5,
+          "path": "Sanguinisque_pretiosi_1/version-0005/",
+          "prompts": [
+            {
+              "bytes": 292,
+              "file": "Sanguinisque_pretiosi_1-prompt-001.md",
+              "new": false,
+              "number": 1,
+              "path": "Sanguinisque_pretiosi_1/version-0005/Sanguinisque_pretiosi_1-prompt-001.md",
+              "sha256": "8361761edfe478b8240378e18d039df7365ab5dc9c546764b70f6166c0853a92"
+            },
+            {
+              "bytes": 366,
+              "file": "Sanguinisque_pretiosi_1-prompt-002.md",
+              "new": false,
+              "number": 2,
+              "path": "Sanguinisque_pretiosi_1/version-0005/Sanguinisque_pretiosi_1-prompt-002.md",
+              "sha256": "bdd682b83a0224c0e96e816134910a1d0ce6466e7db126c638cb2b2cde6be107"
+            },
+            {
+              "bytes": 169,
+              "file": "Sanguinisque_pretiosi_1-prompt-003.md",
+              "new": false,
+              "number": 3,
+              "path": "Sanguinisque_pretiosi_1/version-0005/Sanguinisque_pretiosi_1-prompt-003.md",
+              "sha256": "e794da462b97efddf151e5c8a3cae698aa991cf51f8c80a0893cb500cc080881"
+            },
+            {
+              "bytes": 298,
+              "file": "Sanguinisque_pretiosi_1-prompt-004.md",
+              "new": false,
+              "number": 4,
+              "path": "Sanguinisque_pretiosi_1/version-0005/Sanguinisque_pretiosi_1-prompt-004.md",
+              "sha256": "6e024caae661bcf03bcbbccb1ea5f3af1cdcd3ee44dba616148aca2c83213bcd"
+            },
+            {
+              "bytes": 313,
+              "file": "Sanguinisque_pretiosi_1-prompt-005.md",
+              "new": true,
+              "number": 5,
+              "path": "Sanguinisque_pretiosi_1/version-0005/Sanguinisque_pretiosi_1-prompt-005.md",
+              "sha256": "7d2bc346b7a190999dfae4ac6d628dd65ed304131cc8598ebbdb1515e5da98b8"
+            }
+          ]
+        },
+        {
+          "code": [],
+          "csd": {
+            "bytes": 47449,
+            "file": "Sanguinisque_pretiosi_1.csd",
+            "path": "Sanguinisque_pretiosi_1/version-0004/Sanguinisque_pretiosi_1.csd"
+          },
+          "derived": [],
+          "id": "version-0004",
+          "info": {
+            "ai_agent": "Cursor desktop (macOS)",
+            "ai_model": "Grok 4.7",
+            "browser_checked": true,
+            "browser_engine": "@csound/browser 7.0.0",
+            "browser_playable": true,
+            "browser_realtime_factor": 70.6,
+            "channels": 2,
+            "created_at": "2026-11-30T17:17:11Z",
+            "csound": "Csound version 7.0 (double samples) Oct 28 2026",
+            "duration_seconds": 548.0,
+            "generator": "direct-csd",
+            "new_prompts": [
+              "Sanguinisque_pretiosi_1-prompt-004.md"
+            ],
+            "node": "v26.13.1",
+            "ordinal": 4,
+            "peak_dbfs": -14.51,
+            "python": "3.15.2",
+            "rms_dbfs": -32.92,
+            "sample_rate": 48000,
+            "warnings": [
+              "no General MIDI notes. A note needs p4 (key) and p5 (velocity); mark a program with '; gm INSTR PROGRAM' or '; gm INSTR drums'.",
+              "<CsOptions> names an audio output; it is ignored: the studio renders to a temporary file and the player plays in real time. Leave the output out of <CsOptions>"
+            ]
+          },
+          "is_current": false,
+          "logs": [],
+          "manifest": {
+            "bytes": 6504,
+            "file": "Sanguinisque_pretiosi_1-manifest.json",
+            "path": "Sanguinisque_pretiosi_1/version-0004/Sanguinisque_pretiosi_1-manifest.json"
+          },
+          "ordinal": 4,
+          "path": "Sanguinisque_pretiosi_1/version-0004/",
+          "prompts": [
+            {
+              "bytes": 292,
+              "file": "Sanguinisque_pretiosi_1-prompt-001.md",
+              "new": false,
+              "number": 1,
+              "path": "Sanguinisque_pretiosi_1/version-0004/Sanguinisque_pretiosi_1-prompt-001.md",
+              "sha256": "8361761edfe478b8240378e18d039df7365ab5dc9c546764b70f6166c0853a92"
+            },
+            {
+              "bytes": 366,
+              "file": "Sanguinisque_pretiosi_1-prompt-002.md",
+              "new": false,
+              "number": 2,
+              "path": "Sanguinisque_pretiosi_1/version-0004/Sanguinisque_pretiosi_1-prompt-002.md",
+              "sha256": "bdd682b83a0224c0e96e816134910a1d0ce6466e7db126c638cb2b2cde6be107"
+            },
+            {
+              "bytes": 169,
+              "file": "Sanguinisque_pretiosi_1-prompt-003.md",
+              "new": false,
+              "number": 3,
+              "path": "Sanguinisque_pretiosi_1/version-0004/Sanguinisque_pretiosi_1-prompt-003.md",
+              "sha256": "e794da462b97efddf151e5c8a3cae698aa991cf51f8c80a0893cb500cc080881"
+            },
+            {
+              "bytes": 298,
+              "file": "Sanguinisque_pretiosi_1-prompt-004.md",
+              "new": true,
+              "number": 4,
+              "path": "Sanguinisque_pretiosi_1/version-0004/Sanguinisque_pretiosi_1-prompt-004.md",
+              "sha256": "6e024caae661bcf03bcbbccb1ea5f3af1cdcd3ee44dba616148aca2c83213bcd"
+            }
+          ]
+        },
+        {
+          "code": [],
+          "csd": {
+            "bytes": 47461,
+            "file": "Sanguinisque_pretiosi_1.csd",
+            "path": "Sanguinisque_pretiosi_1/version-0003/Sanguinisque_pretiosi_1.csd"
+          },
+          "derived": [],
+          "id": "version-0003",
+          "info": {
+            "ai_agent": "Cursor desktop (macOS)",
+            "ai_model": "Grok 4.7",
+            "browser_checked": true,
+            "browser_engine": "@csound/browser 7.0.0",
+            "browser_playable": true,
+            "browser_realtime_factor": 25.6,
+            "channels": 2,
+            "created_at": "2026-11-30T11:57:04Z",
+            "csound": "Csound version 7.0 (double samples) Oct 28 2026",
+            "duration_seconds": 548.0,
+            "generator": "direct-csd",
+            "new_prompts": [
+              "Sanguinisque_pretiosi_1-prompt-003.md"
+            ],
+            "node": "v26.13.1",
+            "ordinal": 3,
+            "peak_dbfs": -15.82,
+            "python": "3.15.2",
+            "rms_dbfs": -33.42,
+            "sample_rate": 48000,
+            "warnings": [
+              "no General MIDI notes. A note needs p4 (key) and p5 (velocity); mark a program with '; gm INSTR PROGRAM' or '; gm INSTR drums'.",
+              "<CsOptions> names an audio output; it is ignored: the studio renders to a temporary file and the player plays in real time. Leave the output out of <CsOptions>"
+            ]
+          },
+          "is_current": false,
+          "logs": [],
+          "manifest": {
+            "bytes": 6105,
+            "file": "Sanguinisque_pretiosi_1-manifest.json",
+            "path": "Sanguinisque_pretiosi_1/version-0003/Sanguinisque_pretiosi_1-manifest.json"
+          },
+          "ordinal": 3,
+          "path": "Sanguinisque_pretiosi_1/version-0003/",
+          "prompts": [
+            {
+              "bytes": 292,
+              "file": "Sanguinisque_pretiosi_1-prompt-001.md",
+              "new": false,
+              "number": 1,
+              "path": "Sanguinisque_pretiosi_1/version-0003/Sanguinisque_pretiosi_1-prompt-001.md",
+              "sha256": "8361761edfe478b8240378e18d039df7365ab5dc9c546764b70f6166c0853a92"
+            },
+            {
+              "bytes": 366,
+              "file": "Sanguinisque_pretiosi_1-prompt-002.md",
+              "new": false,
+              "number": 2,
+              "path": "Sanguinisque_pretiosi_1/version-0003/Sanguinisque_pretiosi_1-prompt-002.md",
+              "sha256": "bdd682b83a0224c0e96e816134910a1d0ce6466e7db126c638cb2b2cde6be107"
+            },
+            {
+              "bytes": 169,
+              "file": "Sanguinisque_pretiosi_1-prompt-003.md",
+              "new": true,
+              "number": 3,
+              "path": "Sanguinisque_pretiosi_1/version-0003/Sanguinisque_pretiosi_1-prompt-003.md",
+              "sha256": "e794da462b97efddf151e5c8a3cae698aa991cf51f8c80a0893cb500cc080881"
+            }
+          ]
+        },
+        {
+          "code": [],
+          "csd": {
+            "bytes": 47177,
+            "file": "Sanguinisque_pretiosi_1.csd",
+            "path": "Sanguinisque_pretiosi_1/version-0002/Sanguinisque_pretiosi_1.csd"
+          },
+          "derived": [],
+          "id": "version-0002",
+          "info": {
+            "ai_agent": "Cursor desktop (macOS)",
+            "ai_model": "Grok 4.7",
+            "browser_checked": true,
+            "browser_engine": "@csound/browser 7.0.0",
+            "browser_playable": true,
+            "browser_realtime_factor": 25.2,
+            "channels": 2,
+            "created_at": "2026-11-30T11:28:56Z",
+            "csound": "Csound version 7.0 (double samples) Oct 28 2026",
+            "duration_seconds": 548.0,
+            "generator": "direct-csd",
+            "new_prompts": [
+              "Sanguinisque_pretiosi_1-prompt-002.md"
+            ],
+            "node": "v26.13.1",
+            "ordinal": 2,
+            "peak_dbfs": -17.19,
+            "python": "3.15.2",
+            "rms_dbfs": -34.7,
+            "sample_rate": 48000,
+            "warnings": [
+              "no General MIDI notes. A note needs p4 (key) and p5 (velocity); mark a program with '; gm INSTR PROGRAM' or '; gm INSTR drums'.",
+              "<CsOptions> names an audio output; it is ignored: the studio renders to a temporary file and the player plays in real time. Leave the output out of <CsOptions>"
+            ]
+          },
+          "is_current": false,
+          "logs": [],
+          "manifest": {
+            "bytes": 5703,
+            "file": "Sanguinisque_pretiosi_1-manifest.json",
+            "path": "Sanguinisque_pretiosi_1/version-0002/Sanguinisque_pretiosi_1-manifest.json"
+          },
+          "ordinal": 2,
+          "path": "Sanguinisque_pretiosi_1/version-0002/",
+          "prompts": [
+            {
+              "bytes": 292,
+              "file": "Sanguinisque_pretiosi_1-prompt-001.md",
+              "new": false,
+              "number": 1,
+              "path": "Sanguinisque_pretiosi_1/version-0002/Sanguinisque_pretiosi_1-prompt-001.md",
+              "sha256": "8361761edfe478b8240378e18d039df7365ab5dc9c546764b70f6166c0853a92"
+            },
+            {
+              "bytes": 366,
+              "file": "Sanguinisque_pretiosi_1-prompt-002.md",
+              "new": true,
+              "number": 2,
+              "path": "Sanguinisque_pretiosi_1/version-0002/Sanguinisque_pretiosi_1-prompt-002.md",
+              "sha256": "bdd682b83a0224c0e96e816134910a1d0ce6466e7db126c638cb2b2cde6be107"
+            }
+          ]
+        },
+        {
+          "code": [],
+          "csd": {
+            "bytes": 33892,
+            "file": "Sanguinisque_pretiosi_1.csd",
+            "path": "Sanguinisque_pretiosi_1/version-0001/Sanguinisque_pretiosi_1.csd"
+          },
+          "derived": [],
+          "id": "version-0001",
           "info": {
             "ai_agent": "Cursor desktop (macOS)",
             "ai_model": "Grok 4.7",
@@ -1455,22 +1855,22 @@
               "<CsOptions> names an audio output; it is ignored: the studio renders to a temporary file and the player plays in real time. Leave the output out of <CsOptions>"
             ]
           },
-          "is_current": true,
+          "is_current": false,
           "logs": [],
           "manifest": {
             "bytes": 5298,
             "file": "Sanguinisque_pretiosi_1-manifest.json",
-            "path": "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-manifest.json"
+            "path": "Sanguinisque_pretiosi_1/version-0001/Sanguinisque_pretiosi_1-manifest.json"
           },
           "ordinal": 1,
-          "path": "Sanguinisque_pretiosi_1/",
+          "path": "Sanguinisque_pretiosi_1/version-0001/",
           "prompts": [
             {
               "bytes": 292,
               "file": "Sanguinisque_pretiosi_1-prompt-001.md",
               "new": true,
               "number": 1,
-              "path": "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-prompt-001.md",
+              "path": "Sanguinisque_pretiosi_1/version-0001/Sanguinisque_pretiosi_1-prompt-001.md",
               "sha256": "8361761edfe478b8240378e18d039df7365ab5dc9c546764b70f6166c0853a92"
             }
           ]
@@ -1478,6 +1878,6 @@
       ]
     }
   ],
-  "generated_at": "2026-11-30T10:51:51Z",
+  "generated_at": "2026-11-30T20:31:07Z",
   "schema": "ai-composition-studio/catalog/2"
 }
