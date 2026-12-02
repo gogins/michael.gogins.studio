@@ -1,10 +1,10 @@
 {
   "ai": {
-    "agent": "Cursor desktop (macOS)",
-    "model": "Grok 4.7"
+    "agent": "Cursor Cloud Agent",
+    "model": "Composer (Cursor Cloud Agent)"
   },
   "composition": "Sanguinisque_pretiosi_1",
-  "created_at": "2026-11-30T20:31:07Z",
+  "created_at": "2026-12-02T12:56:53Z",
   "dependencies": {
     "includes": [],
     "plugins": [],
@@ -20,29 +20,38 @@
     },
     "csound": {
       "available": true,
-      "banner": "Csound version 7.0 (double samples) Oct 28 2026",
-      "commit": "f9434ffc51954b20314352e1620e19cc5ec67185",
+      "banner": "Csound version 7.0 (double samples) Dec  2 2026",
+      "commit": "891a1d2bbce5a3e4701d89bc4420282fea709bcc",
       "major": 7,
-      "path": "/usr/local/bin/csound",
+      "path": "~/.local/ai-composition-studio/bin/csound",
       "version": "7.0"
     },
-    "machine": "arm64",
+    "machine": "x86_64",
     "node": {
       "available": true,
-      "csoundac_wasm_dir": null,
-      "csoundac_wasm_present": false,
-      "path": "/opt/homebrew/bin/node",
-      "version": "v26.13.1"
+      "csoundac_wasm_dir": "~/.local/ai-composition-studio/csound-wasm",
+      "csoundac_wasm_present": true,
+      "path": "/exec-daemon/node",
+      "version": "v22.23.5"
     },
-    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
     "python": {
-      "csoundac": false,
-      "csoundac_error": "ModuleNotFoundError(\"No module named 'CsoundAC'\", name='CsoundAC')",
-      "csoundac_revision": null,
-      "path": "/opt/homebrew/opt/python@3.15/bin/python3.15",
-      "version": "3.15.2"
+      "csoundac": true,
+      "csoundac_default_event_nan": false,
+      "csoundac_event_csound_methods": [
+        "toBlueIStatement",
+        "toCsoundIStatement",
+        "toCsoundIStatementHeld",
+        "toCsoundIStatementRelease"
+      ],
+      "csoundac_module": "~/.local/ai-composition-studio/lib/python3.12/site-packages/CsoundAC.py",
+      "csoundac_pfield_layout": "gogins",
+      "csoundac_probe_istatement": "i 3 1.5 2.5 61 71 0.33 0.22 0.44 0.11 4095 1",
+      "csoundac_revision": "v9.1.1-beta-26-gd884dea62",
+      "path": "/usr/bin/python3",
+      "version": "3.12.3"
     },
-    "studio_python": "3.15.2"
+    "studio_python": "3.12.3"
   },
   "files": {
     "Sanguinisque_pretiosi_1-prompt-001.md": {
@@ -69,13 +78,17 @@
       "bytes": 221,
       "sha256": "340d6969c74d1eb2f6bc85552858533cf48d499b3061a1b2bfdfe67d8f1dae6f"
     },
+    "Sanguinisque_pretiosi_1-prompt-007.md": {
+      "bytes": 281,
+      "sha256": "273b6de9431ddeb331a6ff6c31d3b8e4d926c8d345c5c6d01e2378c9de910766"
+    },
     "Sanguinisque_pretiosi_1.csd": {
-      "bytes": 54170,
-      "sha256": "0e46ffea41fc9cdc658b421c46968d3dfc0c99c246d1d65658e491dfdfae4bac"
+      "bytes": 55114,
+      "sha256": "1111ae3c7b6f5e98248101381ef1e88ad5b3bc767784416a7d74a8c35b3c660d"
     },
     "outputs/Sanguinisque_pretiosi_1-render.log": {
-      "bytes": 59709,
-      "sha256": "a74163a6d1b36f899d7afecaeb17c30ca69e4bef99772b574f76d86a2f637937"
+      "bytes": 59716,
+      "sha256": "2ecb4a9ac39233af61d78a3ed1e54f2db639d68274dc1092857b08136d640b41"
     }
   },
   "generator": {
@@ -114,34 +127,41 @@
       "ordinal": 5,
       "tree_sha256": "c1e784b7f51c20dff05850a42408dc5d8c7885ed6c808c245d21f61db941c4ed",
       "version": "version-0005"
+    },
+    {
+      "archived_at": "2026-12-02T12:56:53Z",
+      "ordinal": 6,
+      "tree_sha256": "fc283d7d14ce190390d94743ebed7b340df7da6121675a28c570d957c1636ef8",
+      "version": "version-0006"
     }
   ],
   "new_prompts": [
-    "Sanguinisque_pretiosi_1-prompt-006.md"
+    "Sanguinisque_pretiosi_1-prompt-007.md"
   ],
-  "ordinal": 6,
+  "ordinal": 7,
   "prompts": [
     "Sanguinisque_pretiosi_1-prompt-001.md",
     "Sanguinisque_pretiosi_1-prompt-002.md",
     "Sanguinisque_pretiosi_1-prompt-003.md",
     "Sanguinisque_pretiosi_1-prompt-004.md",
     "Sanguinisque_pretiosi_1-prompt-005.md",
-    "Sanguinisque_pretiosi_1-prompt-006.md"
+    "Sanguinisque_pretiosi_1-prompt-006.md",
+    "Sanguinisque_pretiosi_1-prompt-007.md"
   ],
   "render": {
     "analysis": {
       "bits": 24,
       "channel_peaks_dbfs": [
-        -13.38,
-        -13.43
+        -13.35,
+        -13.15
       ],
       "channels": 2,
       "clipped_samples": 0,
       "duration_seconds": 548.0,
       "frames": 26304000,
-      "peak": 0.214183,
-      "peak_dbfs": -13.38,
-      "rms_dbfs": -31.96,
+      "peak": 0.220133,
+      "peak_dbfs": -13.15,
+      "rms_dbfs": -31.94,
       "sample_format": "pcm",
       "sample_rate": 48000
     },
@@ -159,10 +179,10 @@
       "errors": [],
       "performed": true,
       "playable": true,
-      "realtime_factor": 76.5,
+      "realtime_factor": 30.1,
       "runtime_errors": 0,
       "sample_rate": 48000,
-      "seconds": 7.475,
+      "seconds": 18.479,
       "started": true
     },
     "commands": [
@@ -173,7 +193,7 @@
           "Sanguinisque_pretiosi_1.csd"
         ],
         "exit_code": 0,
-        "seconds": 0.027,
+        "seconds": 0.082,
         "step": "syntax-check"
       },
       {
@@ -187,14 +207,14 @@
           "Sanguinisque_pretiosi_1.csd"
         ],
         "exit_code": 0,
-        "seconds": 6.374,
+        "seconds": 14.407,
         "step": "render"
       }
     ],
-    "finished_at": "2026-11-30T20:30:59Z",
+    "finished_at": "2026-12-02T12:56:50Z",
     "log": "outputs/Sanguinisque_pretiosi_1-render.log",
-    "started_at": "2026-11-30T20:30:43Z",
-    "wav_sha256": "6d580d92b1e0b8447e5a4bfb22236b19dc167d460312dda1ed2c2c323da7481b"
+    "started_at": "2026-12-02T12:56:13Z",
+    "wav_sha256": "32eda2e669e4f3935eb575455cb31434136d8e45ea72d1c4193656d95e67a6a3"
   },
   "schema": "ai-composition-studio/manifest/1",
   "title": "Sanguinisque pretiosi",
@@ -232,7 +252,7 @@
       },
       {
         "check": "audio is not silent",
-        "detail": "peak -13.38 dBFS",
+        "detail": "peak -13.15 dBFS",
         "passed": true
       },
       {
@@ -242,7 +262,7 @@
       },
       {
         "check": "performs in the player's Csound engine (@csound/browser 7.0.0)",
-        "detail": "548 s at 76.5 times real time here",
+        "detail": "548 s at 30.1 times real time here",
         "passed": true
       }
     ],
