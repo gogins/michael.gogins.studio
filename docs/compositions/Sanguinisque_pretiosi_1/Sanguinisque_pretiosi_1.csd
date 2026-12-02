@@ -1047,14 +1047,35 @@ opcode ScheduleCantus, 0, iiiiiiiiiiiii
     endif
     inote_st = ientry + (ist - ibase)
     inote_du = idu + ilegato
+    ivel_out = ivel * ivscale
     ; Flute is section 2 only: do not let staggered/legato notes spill into section 3.
     if iflute > 0 then
         if inote_st >= gi_Justly_canon_end igoto ScheduleCantus_next
         if inote_st + inote_du > gi_Justly_canon_end then
             inote_du = gi_Justly_canon_end - inote_st
         endif
+        ; Canon-only ascent dynamics (v1's ZakianFlute crest felt clearer):
+        ; a little louder at the cantus high point, then soften a bit after.
+        ; Velocity units are dB via JustTone's ampdb(vel) mapping.
+        if indx == 10 then
+            ; Absolute peak of the middle-section ascent (MIDI 74).
+            ivel_out = ivel_out + 2.0
+        elseif indx >= 7 && indx <= 9 then
+            ; Approach the crest (MIDI 72 holds).
+            ivel_out = ivel_out + 1.0
+        elseif indx >= 11 && indx <= 14 then
+            ; Soften right after the peak.
+            ivel_out = ivel_out - 1.5
+        elseif indx >= 15 && indx <= 18 then
+            ivel_out = ivel_out - 1.0
+        elseif indx == 21 then
+            ; Secondary phrase crest (MIDI 72): milder lift.
+            ivel_out = ivel_out + 1.0
+        elseif indx >= 22 && indx <= 24 then
+            ivel_out = ivel_out - 1.0
+        endif
     endif
-    schedule "JustTone", 0, 1, inote_st, inote_du, imid + ix, ivel * ivscale, ipan, iattack, iton, idb, iflute
+    schedule "JustTone", 0, 1, inote_st, inote_du, imid + ix, ivel_out, ipan, iattack, iton, idb, iflute
 ScheduleCantus_next:
     ScheduleCantus indx + 1, ientry, ibase, ixpose, ipan, itonic, ivscale, iattack, ilegato, idb, ixpose_alt, itonic_alt, iflute
 ScheduleCantus_done:

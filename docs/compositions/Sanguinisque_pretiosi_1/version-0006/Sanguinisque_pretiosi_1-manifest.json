@@ -1,0 +1,255 @@
+{
+  "ai": {
+    "agent": "Cursor desktop (macOS)",
+    "model": "Grok 4.7"
+  },
+  "composition": "Sanguinisque_pretiosi_1",
+  "created_at": "2026-11-30T20:31:07Z",
+  "dependencies": {
+    "includes": [],
+    "plugins": [],
+    "samples": []
+  },
+  "environment": {
+    "browser_csound": {
+      "available": true,
+      "file": "csound.js",
+      "package": "@csound/browser",
+      "sha256": "c86c69291326fa3d64872f430ca9a06324a94c96db373d6bd207fdd4e5a3fc9e",
+      "version": "7.0.0"
+    },
+    "csound": {
+      "available": true,
+      "banner": "Csound version 7.0 (double samples) Oct 28 2026",
+      "commit": "f9434ffc51954b20314352e1620e19cc5ec67185",
+      "major": 7,
+      "path": "/usr/local/bin/csound",
+      "version": "7.0"
+    },
+    "machine": "arm64",
+    "node": {
+      "available": true,
+      "csoundac_wasm_dir": null,
+      "csoundac_wasm_present": false,
+      "path": "/opt/homebrew/bin/node",
+      "version": "v26.13.1"
+    },
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": {
+      "csoundac": false,
+      "csoundac_error": "ModuleNotFoundError(\"No module named 'CsoundAC'\", name='CsoundAC')",
+      "csoundac_revision": null,
+      "path": "/opt/homebrew/opt/python@3.15/bin/python3.15",
+      "version": "3.15.2"
+    },
+    "studio_python": "3.15.2"
+  },
+  "files": {
+    "Sanguinisque_pretiosi_1-prompt-001.md": {
+      "bytes": 292,
+      "sha256": "8361761edfe478b8240378e18d039df7365ab5dc9c546764b70f6166c0853a92"
+    },
+    "Sanguinisque_pretiosi_1-prompt-002.md": {
+      "bytes": 366,
+      "sha256": "bdd682b83a0224c0e96e816134910a1d0ce6466e7db126c638cb2b2cde6be107"
+    },
+    "Sanguinisque_pretiosi_1-prompt-003.md": {
+      "bytes": 169,
+      "sha256": "e794da462b97efddf151e5c8a3cae698aa991cf51f8c80a0893cb500cc080881"
+    },
+    "Sanguinisque_pretiosi_1-prompt-004.md": {
+      "bytes": 298,
+      "sha256": "6e024caae661bcf03bcbbccb1ea5f3af1cdcd3ee44dba616148aca2c83213bcd"
+    },
+    "Sanguinisque_pretiosi_1-prompt-005.md": {
+      "bytes": 313,
+      "sha256": "7d2bc346b7a190999dfae4ac6d628dd65ed304131cc8598ebbdb1515e5da98b8"
+    },
+    "Sanguinisque_pretiosi_1-prompt-006.md": {
+      "bytes": 221,
+      "sha256": "340d6969c74d1eb2f6bc85552858533cf48d499b3061a1b2bfdfe67d8f1dae6f"
+    },
+    "Sanguinisque_pretiosi_1.csd": {
+      "bytes": 54170,
+      "sha256": "0e46ffea41fc9cdc658b421c46968d3dfc0c99c246d1d65658e491dfdfae4bac"
+    },
+    "outputs/Sanguinisque_pretiosi_1-render.log": {
+      "bytes": 59709,
+      "sha256": "a74163a6d1b36f899d7afecaeb17c30ca69e4bef99772b574f76d86a2f637937"
+    }
+  },
+  "generator": {
+    "kind": "direct-csd",
+    "runs": [],
+    "seeds": [],
+    "sources": []
+  },
+  "history": [
+    {
+      "archived_at": "2026-11-30T11:28:56Z",
+      "ordinal": 1,
+      "tree_sha256": "023e2e15a80d4b4894bc37eee2fd7e13dd52ee2c65ca94aa720c3c34d17d87da",
+      "version": "version-0001"
+    },
+    {
+      "archived_at": "2026-11-30T11:57:04Z",
+      "ordinal": 2,
+      "tree_sha256": "87a5fd466ba5bf7a95028c78676413e35069370a7509f6d2f02b7649de62f635",
+      "version": "version-0002"
+    },
+    {
+      "archived_at": "2026-11-30T17:17:11Z",
+      "ordinal": 3,
+      "tree_sha256": "d4909d6be10c88bbf2fcddd04527a606c9c0258c291981b8155be387c55bfe29",
+      "version": "version-0003"
+    },
+    {
+      "archived_at": "2026-11-30T20:16:44Z",
+      "ordinal": 4,
+      "tree_sha256": "a071c1a0143a1ef07d26b8817877ee126db2186fbe43e68db1f28849397f2815",
+      "version": "version-0004"
+    },
+    {
+      "archived_at": "2026-11-30T20:31:07Z",
+      "ordinal": 5,
+      "tree_sha256": "c1e784b7f51c20dff05850a42408dc5d8c7885ed6c808c245d21f61db941c4ed",
+      "version": "version-0005"
+    }
+  ],
+  "new_prompts": [
+    "Sanguinisque_pretiosi_1-prompt-006.md"
+  ],
+  "ordinal": 6,
+  "prompts": [
+    "Sanguinisque_pretiosi_1-prompt-001.md",
+    "Sanguinisque_pretiosi_1-prompt-002.md",
+    "Sanguinisque_pretiosi_1-prompt-003.md",
+    "Sanguinisque_pretiosi_1-prompt-004.md",
+    "Sanguinisque_pretiosi_1-prompt-005.md",
+    "Sanguinisque_pretiosi_1-prompt-006.md"
+  ],
+  "render": {
+    "analysis": {
+      "bits": 24,
+      "channel_peaks_dbfs": [
+        -13.38,
+        -13.43
+      ],
+      "channels": 2,
+      "clipped_samples": 0,
+      "duration_seconds": 548.0,
+      "frames": 26304000,
+      "peak": 0.214183,
+      "peak_dbfs": -13.38,
+      "rms_dbfs": -31.96,
+      "sample_format": "pcm",
+      "sample_rate": 48000
+    },
+    "browser": {
+      "channels": 2,
+      "checked": true,
+      "compiled": true,
+      "csound_version": "7.0",
+      "duration_seconds": 548,
+      "engine": {
+        "package": "@csound/browser",
+        "sha256": "c86c69291326fa3d64872f430ca9a06324a94c96db373d6bd207fdd4e5a3fc9e",
+        "version": "7.0.0"
+      },
+      "errors": [],
+      "performed": true,
+      "playable": true,
+      "realtime_factor": 76.5,
+      "runtime_errors": 0,
+      "sample_rate": 48000,
+      "seconds": 7.475,
+      "started": true
+    },
+    "commands": [
+      {
+        "argv": [
+          "csound",
+          "--syntax-check-only",
+          "Sanguinisque_pretiosi_1.csd"
+        ],
+        "exit_code": 0,
+        "seconds": 0.027,
+        "step": "syntax-check"
+      },
+      {
+        "argv": [
+          "csound",
+          "-d",
+          "-W",
+          "-3",
+          "-o",
+          "<temporary>/Sanguinisque_pretiosi_1.wav",
+          "Sanguinisque_pretiosi_1.csd"
+        ],
+        "exit_code": 0,
+        "seconds": 6.374,
+        "step": "render"
+      }
+    ],
+    "finished_at": "2026-11-30T20:30:59Z",
+    "log": "outputs/Sanguinisque_pretiosi_1-render.log",
+    "started_at": "2026-11-30T20:30:43Z",
+    "wav_sha256": "6d580d92b1e0b8447e5a4bfb22236b19dc167d460312dda1ed2c2c323da7481b"
+  },
+  "schema": "ai-composition-studio/manifest/1",
+  "title": "Sanguinisque pretiosi",
+  "validation": {
+    "checks": [
+      {
+        "check": "naming conventions",
+        "detail": "",
+        "passed": true
+      },
+      {
+        "check": "complete .csd structure",
+        "detail": "",
+        "passed": true
+      },
+      {
+        "check": "csound --syntax-check-only",
+        "detail": "",
+        "passed": true
+      },
+      {
+        "check": "csound render",
+        "detail": "",
+        "passed": true
+      },
+      {
+        "check": "no run-time errors in the Csound log",
+        "detail": "",
+        "passed": true
+      },
+      {
+        "check": "audio rendered",
+        "detail": "temporary file, measured and deleted",
+        "passed": true
+      },
+      {
+        "check": "audio is not silent",
+        "detail": "peak -13.38 dBFS",
+        "passed": true
+      },
+      {
+        "check": "no clipping",
+        "detail": "0 samples out of range",
+        "passed": true
+      },
+      {
+        "check": "performs in the player's Csound engine (@csound/browser 7.0.0)",
+        "detail": "548 s at 76.5 times real time here",
+        "passed": true
+      }
+    ],
+    "status": "passed",
+    "warnings": [
+      "no General MIDI notes. A note needs p4 (key) and p5 (velocity); mark a program with '; gm INSTR PROGRAM' or '; gm INSTR drums'.",
+      "<CsOptions> names an audio output; it is ignored: the studio renders to a temporary file and the player plays in real time. Leave the output out of <CsOptions>"
+    ]
+  }
+}
