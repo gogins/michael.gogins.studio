@@ -4,7 +4,7 @@
     "model": "Composer (Cursor Cloud Agent)"
   },
   "composition": "Sanguinisque_pretiosi_1",
-  "created_at": "2026-12-02T12:56:53Z",
+  "created_at": "2026-12-02T13:33:02Z",
   "dependencies": {
     "includes": [],
     "plugins": [],
@@ -36,18 +36,9 @@
     },
     "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
     "python": {
-      "csoundac": true,
-      "csoundac_default_event_nan": false,
-      "csoundac_event_csound_methods": [
-        "toBlueIStatement",
-        "toCsoundIStatement",
-        "toCsoundIStatementHeld",
-        "toCsoundIStatementRelease"
-      ],
-      "csoundac_module": "~/.local/ai-composition-studio/lib/python3.12/site-packages/CsoundAC.py",
-      "csoundac_pfield_layout": "gogins",
-      "csoundac_probe_istatement": "i 3 1.5 2.5 61 71 0.33 0.22 0.44 0.11 4095 1",
-      "csoundac_revision": "v9.1.1-beta-26-gd884dea62",
+      "csoundac": false,
+      "csoundac_error": "ModuleNotFoundError(\"No module named 'CsoundAC'\")",
+      "csoundac_revision": "unknown",
       "path": "/usr/bin/python3",
       "version": "3.12.3"
     },
@@ -82,13 +73,17 @@
       "bytes": 281,
       "sha256": "273b6de9431ddeb331a6ff6c31d3b8e4d926c8d345c5c6d01e2378c9de910766"
     },
+    "Sanguinisque_pretiosi_1-prompt-008.md": {
+      "bytes": 228,
+      "sha256": "1ac4e84a8694345531c865775e9b31647bc69bc2387fd8c30c1240faaac4c133"
+    },
     "Sanguinisque_pretiosi_1.csd": {
-      "bytes": 55114,
-      "sha256": "1111ae3c7b6f5e98248101381ef1e88ad5b3bc767784416a7d74a8c35b3c660d"
+      "bytes": 57673,
+      "sha256": "41d475ab032189dd54515fb14af7d52956bca3b3042d7e99b3e2788bda6c30d6"
     },
     "outputs/Sanguinisque_pretiosi_1-render.log": {
-      "bytes": 59716,
-      "sha256": "2ecb4a9ac39233af61d78a3ed1e54f2db639d68274dc1092857b08136d640b41"
+      "bytes": 59732,
+      "sha256": "2de7313a3b1b6c83e977de5e2b17afcb89a8c78793ee9be7d4bb5760bf745578"
     }
   },
   "generator": {
@@ -133,12 +128,18 @@
       "ordinal": 6,
       "tree_sha256": "fc283d7d14ce190390d94743ebed7b340df7da6121675a28c570d957c1636ef8",
       "version": "version-0006"
+    },
+    {
+      "archived_at": "2026-12-02T13:33:02Z",
+      "ordinal": 7,
+      "tree_sha256": "658818e00ac19070b3e1092da2e3b37254a12d35eeeaf6a9e58d1a75e3a273a9",
+      "version": "version-0007"
     }
   ],
   "new_prompts": [
-    "Sanguinisque_pretiosi_1-prompt-007.md"
+    "Sanguinisque_pretiosi_1-prompt-008.md"
   ],
-  "ordinal": 7,
+  "ordinal": 8,
   "prompts": [
     "Sanguinisque_pretiosi_1-prompt-001.md",
     "Sanguinisque_pretiosi_1-prompt-002.md",
@@ -146,22 +147,23 @@
     "Sanguinisque_pretiosi_1-prompt-004.md",
     "Sanguinisque_pretiosi_1-prompt-005.md",
     "Sanguinisque_pretiosi_1-prompt-006.md",
-    "Sanguinisque_pretiosi_1-prompt-007.md"
+    "Sanguinisque_pretiosi_1-prompt-007.md",
+    "Sanguinisque_pretiosi_1-prompt-008.md"
   ],
   "render": {
     "analysis": {
       "bits": 24,
       "channel_peaks_dbfs": [
-        -13.35,
-        -13.15
+        -13.77,
+        -12.99
       ],
       "channels": 2,
       "clipped_samples": 0,
       "duration_seconds": 548.0,
       "frames": 26304000,
-      "peak": 0.220133,
-      "peak_dbfs": -13.15,
-      "rms_dbfs": -31.94,
+      "peak": 0.224163,
+      "peak_dbfs": -12.99,
+      "rms_dbfs": -33.25,
       "sample_format": "pcm",
       "sample_rate": 48000
     },
@@ -179,10 +181,10 @@
       "errors": [],
       "performed": true,
       "playable": true,
-      "realtime_factor": 30.1,
+      "realtime_factor": 25.9,
       "runtime_errors": 0,
       "sample_rate": 48000,
-      "seconds": 18.479,
+      "seconds": 21.544,
       "started": true
     },
     "commands": [
@@ -193,7 +195,7 @@
           "Sanguinisque_pretiosi_1.csd"
         ],
         "exit_code": 0,
-        "seconds": 0.082,
+        "seconds": 0.038,
         "step": "syntax-check"
       },
       {
@@ -207,14 +209,14 @@
           "Sanguinisque_pretiosi_1.csd"
         ],
         "exit_code": 0,
-        "seconds": 14.407,
+        "seconds": 16.643,
         "step": "render"
       }
     ],
-    "finished_at": "2026-12-02T12:56:50Z",
+    "finished_at": "2026-12-02T13:33:00Z",
     "log": "outputs/Sanguinisque_pretiosi_1-render.log",
-    "started_at": "2026-12-02T12:56:13Z",
-    "wav_sha256": "32eda2e669e4f3935eb575455cb31434136d8e45ea72d1c4193656d95e67a6a3"
+    "started_at": "2026-12-02T13:32:19Z",
+    "wav_sha256": "55966380bdfe1ee679f248d91418c79319be636438e69b204f3cb284a313267b"
   },
   "schema": "ai-composition-studio/manifest/1",
   "title": "Sanguinisque pretiosi",
@@ -252,7 +254,7 @@
       },
       {
         "check": "audio is not silent",
-        "detail": "peak -13.15 dBFS",
+        "detail": "peak -12.99 dBFS",
         "passed": true
       },
       {
@@ -262,7 +264,7 @@
       },
       {
         "check": "performs in the player's Csound engine (@csound/browser 7.0.0)",
-        "detail": "548 s at 30.1 times real time here",
+        "detail": "548 s at 25.9 times real time here",
         "passed": true
       }
     ],

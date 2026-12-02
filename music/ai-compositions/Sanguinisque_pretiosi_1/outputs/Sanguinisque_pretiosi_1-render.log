@@ -1,4 +1,4 @@
-Render of Sanguinisque_pretiosi_1 started 2026-12-02T12:56:13Z
+Render of Sanguinisque_pretiosi_1 started 2026-12-02T13:32:19Z
 
 $ csound --syntax-check-only Sanguinisque_pretiosi_1.csd
 Reading CSD file:  Sanguinisque_pretiosi_1.csd
@@ -9,9 +9,9 @@ Author:     Michael Gogins
 License:    Lesser GNU General Public License version 2.1
 Copyright:  2026 Michael Gogins
 
-Variant of justly-swirl.2: drone.csd voice (GEN10 + distort) with pre-reverb
-lowpass on each send and a darker reverbsc cutoff, so the wet tank stays
-open and spacious instead of recirculating waveshape grit.
+Variant of justly-swirl.2: drone.csd voice (GEN10 + soft distort) with
+bandlimiting and pre-reverb lowpass on every instrument, plus a darker
+reverbsc cutoff, so the wet tank stays open without recirculating aliases.
 
     E 1/1 | F 16/15 | G 6/5 | A 4/3 | B 3/2 | C 8/5 | D 9/5
 
@@ -45,14 +45,14 @@ instr Melody uses instrument number 13
 instr CanonVoice uses instrument number 14
 instr AccompWithCantus uses instrument number 15
 	 ...done
-Elapsed time at end of code compilation: real: 0.068s, CPU: 0.021s
+Elapsed time at end of code compilation: real: 0.024s, CPU: 0.024s
 Syntax check completed.
 		   overall amps:      0        0  
-Elapsed time at end of performance: real: 0.068s, CPU: 0.021s
+Elapsed time at end of performance: real: 0.024s, CPU: 0.024s
 --Csound version 7.0 (double samples) Dec  2 2026
 [commit: 891a1d2bbce5a3e4701d89bc4420282fea709bcc]
 
-[exit 0; 0.082 s]
+[exit 0; 0.038 s]
 
 $ csound -d -W -3 -o <temporary>/Sanguinisque_pretiosi_1.wav Sanguinisque_pretiosi_1.csd
 Reading CSD file:  Sanguinisque_pretiosi_1.csd
@@ -63,9 +63,9 @@ Author:     Michael Gogins
 License:    Lesser GNU General Public License version 2.1
 Copyright:  2026 Michael Gogins
 
-Variant of justly-swirl.2: drone.csd voice (GEN10 + distort) with pre-reverb
-lowpass on each send and a darker reverbsc cutoff, so the wet tank stays
-open and spacious instead of recirculating waveshape grit.
+Variant of justly-swirl.2: drone.csd voice (GEN10 + soft distort) with
+bandlimiting and pre-reverb lowpass on every instrument, plus a darker
+reverbsc cutoff, so the wet tank stays open without recirculating aliases.
 
     E 1/1 | F 16/15 | G 6/5 | A 4/3 | B 3/2 | C 8/5 | D 9/5
 
@@ -99,7 +99,7 @@ instr Melody uses instrument number 13
 instr CanonVoice uses instrument number 14
 instr AccompWithCantus uses instrument number 15
 	 ...done
-Elapsed time at end of code compilation: real: 0.019s, CPU: 0.019s
+Elapsed time at end of code compilation: real: 0.022s, CPU: 0.022s
 displays suppressed
 sr = 48000.0, kr = 4800.000, ksmps = 10
 0dBFS level = 20000.0, A4 tuning = 440.0
@@ -108,7 +108,7 @@ writing 1536-byte blks of 24bit ints to <temporary>/Sanguinisque_pretiosi_1.wav 
 SECTION 1:
 DroneField               i    1.0000 t    0.0000 d   -1.0000 k    0.0000 v    0.0000 p    0.0000 #  1
 MasterOutput             i    2.0000 t    0.0000 d   -1.0000 k    0.0000 v    0.0000 p    0.0000 #  1
-Master gain: 0.251189
+Master gain: 0.158489
 SwirlPad                 i   11.0000 t    3.5841 d   13.3805 k   64.0000 v   66.0000 p    0.5000 #  1
 SwirlPad                 i   11.0000 t    3.5841 d   13.3805 k   28.0000 v   69.0000 p    0.1852 #  2
 SwirlPad                 i   11.0000 t    3.5841 d   31.2301 k   35.0196 v   67.0000 p    0.3426 #  3
@@ -241,266 +241,266 @@ SwirlPad                 i   11.0000 t  160.0885 d   24.0220 k   35.0196 v   44.
 SwirlPad                 i   11.0000 t  160.0885 d   27.2080 k   43.1564 v   40.0000 p    0.6574 # 14
 SwirlPad                 i   11.0000 t  160.0885 d   30.3938 k   50.1760 v   36.0000 p    0.8148 # 15
 SwirlPad                 i   11.0000 t  160.0885 d   24.4204 k   64.0000 v   67.0000 p    0.5000 # 16
-ChebyshevMelody          i    5.0000 t  174.4248 d    9.5775 k   40.0000 v   56.0300 p    0.1852 #  1
-Shiner                   i    8.0000 t  177.6105 d    9.5575 k   47.0196 v   61.2300 p    0.3426 #  1
-ChebyshevMelody          i    5.0000 t  179.2035 d    8.0244 k   45.1173 v   54.0300 p    0.1852 #  2
-ChebyshevPoly            i    6.0000 t  180.7965 d    9.5575 k   55.1564 v   63.7400 p    0.6574 #  1
-ChebyshevMelody          i    5.0000 t  181.5929 d    8.0244 k   44.0000 v   53.0300 p    0.1852 #  3
-Shiner                   i    8.0000 t  182.3893 d    8.0044 k   52.1369 v   59.2300 p    0.3426 #  2
-ChebyshevMelody          i    5.0000 t  183.9823 d    8.0244 k   42.1760 v   52.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  183.9823 d    9.5575 k   62.1760 v   62.5000 p    0.5000 #  1
-Shiner                   i    8.0000 t  184.7787 d    8.0044 k   51.0196 v   58.2300 p    0.3426 #  3
-ChebyshevPoly            i    6.0000 t  185.5753 d    8.0044 k   60.0000 v   61.7400 p    0.6574 #  2
-ChebyshevMelody          i    5.0000 t  186.3717 d    8.0244 k   47.1564 v   55.0300 p    0.1852 #  4
-Shiner                   i    8.0000 t  187.1681 d    8.0044 k   48.9804 v   57.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  187.1681 d    9.5575 k   52.0000 v   61.6400 p    0.8148 #  2
-ChebyshevPoly            i    6.0000 t  187.9647 d    8.0044 k   59.1564 v   60.7400 p    0.6574 #  3
-ChebyshevMelody          i    5.0000 t  188.7611 d    8.0244 k   47.1564 v   54.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  188.7611 d    8.0044 k   67.0000 v   60.5000 p    0.5000 #  3
-Shiner                   i    8.0000 t  189.5574 d    8.0044 k   54.1760 v   60.2300 p    0.3426 #  4
-ChebyshevPoly            i    6.0000 t  190.3541 d    8.0044 k   57.1173 v   59.7400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  191.1504 d    8.0244 k   48.9804 v   55.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  191.1504 d    8.0044 k   66.1760 v   59.5000 p    0.5000 #  4
-Shiner                   i    8.0000 t  191.9468 d    8.0044 k   54.1760 v   59.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  191.9468 d    8.0044 k   57.1173 v   59.6400 p    0.8148 #  5
-ChebyshevPoly            i    6.0000 t  192.7434 d    8.0044 k   62.0000 v   62.7400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  193.5398 d    8.0244 k   52.1369 v   57.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  193.5398 d    8.0044 k   64.1369 v   58.5000 p    0.5000 #  6
-Shiner                   i    8.0000 t  194.3362 d    8.0044 k   56.0000 v   60.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  194.3362 d    8.0044 k   56.0000 v   58.6400 p    0.8148 #  7
-ChebyshevPoly            i    6.0000 t  195.1328 d    8.0044 k   62.0000 v   61.7400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  195.9292 d   10.7722 k   52.1369 v   57.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  195.9292 d    8.0044 k   69.1173 v   61.5000 p    0.5000 #  7
-Shiner                   i    8.0000 t  196.7256 d    8.0044 k   59.1564 v   62.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  196.7256 d    8.0044 k   54.1760 v   57.6400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  197.5222 d    8.0044 k   64.1369 v   62.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  198.3186 d    8.0044 k   69.1173 v   60.5000 p    0.5000 #  7
-Shiner                   i    8.0000 t  199.1150 d   10.7522 k   59.1564 v   62.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  199.1150 d    8.0044 k   59.1564 v   60.6400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  199.9116 d    8.0044 k   67.0000 v   64.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  200.7080 d    8.0044 k   71.1564 v   61.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  201.5043 d    8.0044 k   59.1564 v   59.6400 p    0.8148 #  8
-ChebyshevMelody          i    5.0000 t  201.9027 d    7.7855 k   52.1369 v   56.0300 p    0.1852 #  2
-ChebyshevPoly            i    6.0000 t  202.3010 d   10.7522 k   67.0000 v   64.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  203.0973 d    8.0044 k   74.0000 v   63.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  203.8937 d    8.0044 k   60.9804 v   60.6400 p    0.8148 #  8
-ChebyshevMelody          i    5.0000 t  204.2920 d    7.7855 k   54.1760 v   58.0300 p    0.1852 #  3
-Shiner                   i    8.0000 t  205.0884 d    7.7655 k   59.1564 v   61.2300 p    0.3426 #  2
-Droner                   i   10.0000 t  205.4867 d   10.7522 k   74.0000 v   63.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  206.2831 d    8.0044 k   64.1369 v   62.6400 p    0.8148 #  8
-ChebyshevMelody          i    5.0000 t  206.6814 d    7.7855 k   52.1369 v   52.5300 p    0.1852 #  4
-Shiner                   i    8.0000 t  207.4778 d    7.7655 k   60.9804 v   63.2300 p    0.3426 #  3
-ChebyshevPoly            i    6.0000 t  208.2744 d    7.7655 k   67.0000 v   63.7400 p    0.6574 #  3
-Droner                   i   10.0000 t  208.6725 d   10.7522 k   64.1369 v   62.6400 p    0.8148 #  7
-ChebyshevMelody          i    5.0000 t  209.0708 d    7.7855 k   52.1369 v   51.5300 p    0.1852 #  4
-Shiner                   i    8.0000 t  209.8672 d    7.7655 k   59.1564 v   57.7300 p    0.3426 #  4
-ChebyshevPoly            i    6.0000 t  210.6638 d    7.7655 k   69.1173 v   65.7400 p    0.6574 #  3
-ChebyshevMelody          i    5.0000 t  211.4602 d    7.7855 k   51.0196 v   52.5300 p    0.1852 #  4
-Droner                   i   10.0000 t  211.4602 d    7.7655 k   74.0000 v   62.5000 p    0.5000 #  6
-Shiner                   i    8.0000 t  212.2566 d    7.7655 k   59.1564 v   56.7300 p    0.3426 #  4
-ChebyshevPoly            i    6.0000 t  213.0532 d    7.7655 k   67.0000 v   60.2400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  213.8496 d    7.7855 k   48.9804 v   51.5300 p    0.1852 #  4
-Droner                   i   10.0000 t  213.8496 d    7.7655 k   76.1369 v   64.5000 p    0.5000 #  5
-Shiner                   i    8.0000 t  214.6459 d    7.7655 k   58.0000 v   57.7300 p    0.3426 #  4
-Droner                   i   10.0000 t  214.6459 d    7.7655 k   64.1369 v   61.6400 p    0.8148 #  6
-ChebyshevPoly            i    6.0000 t  215.4426 d    7.7655 k   67.0000 v   59.2400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  216.2389 d    7.7855 k   52.1369 v   54.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  216.2389 d    7.7655 k   74.0000 v   59.0000 p    0.5000 #  6
-Shiner                   i    8.0000 t  217.0353 d    7.7655 k   56.0000 v   56.7300 p    0.3426 #  4
-Droner                   i   10.0000 t  217.0353 d    7.7655 k   66.1760 v   63.6400 p    0.8148 #  7
-ChebyshevPoly            i    6.0000 t  217.8319 d    7.7655 k   66.1760 v   60.2400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  218.6283 d    7.7855 k   51.0196 v   53.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  218.6283 d    7.7655 k   74.0000 v   58.0000 p    0.5000 #  7
-Shiner                   i    8.0000 t  219.4247 d    7.7655 k   59.1564 v   59.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  219.4247 d    7.7655 k   64.1369 v   58.1400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  220.2213 d    7.7655 k   64.1369 v   59.2400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  221.0177 d    7.7855 k   48.9804 v   52.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  221.0177 d    7.7655 k   72.9804 v   59.0000 p    0.5000 #  7
-Shiner                   i    8.0000 t  221.8141 d    7.7655 k   58.0000 v   58.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  221.8141 d    7.7655 k   64.1369 v   57.1400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  222.6107 d    7.7655 k   67.0000 v   61.7400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  223.4071 d   10.7722 k   47.1564 v   54.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  223.4071 d    7.7655 k   71.1564 v   58.0000 p    0.5000 #  8
-Shiner                   i    8.0000 t  224.2035 d    7.7655 k   56.0000 v   57.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  224.2035 d    7.7655 k   63.0196 v   58.1400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  225.0001 d    7.7655 k   66.1760 v   60.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  225.7965 d    7.7655 k   74.0000 v   60.5000 p    0.5000 #  8
-Shiner                   i    8.0000 t  226.5928 d   10.7522 k   54.1760 v   59.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  226.5928 d    7.7655 k   60.9804 v   57.1400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  227.3895 d    7.7655 k   64.1369 v   59.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  228.1858 d    7.7655 k   72.9804 v   59.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  228.9822 d    7.7655 k   64.1369 v   59.6400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  229.7788 d   10.7522 k   62.0000 v   61.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  230.5752 d    7.7655 k   71.1564 v   58.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  231.3716 d    7.7655 k   63.0196 v   58.6400 p    0.8148 #  8
-ChebyshevMelody          i    5.0000 t  232.9646 d    7.7855 k   47.1564 v   54.0300 p    0.1852 #  2
-Droner                   i   10.0000 t  232.9646 d   10.7522 k   69.1173 v   60.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  233.7610 d    7.7655 k   60.9804 v   57.6400 p    0.8148 #  8
-ChebyshevMelody          i    5.0000 t  235.3540 d    7.7855 k   48.9804 v   55.0300 p    0.1852 #  2
-Shiner                   i    8.0000 t  236.1504 d    7.7655 k   54.1760 v   59.2300 p    0.3426 #  2
-Droner                   i   10.0000 t  236.1504 d   10.7522 k   59.1564 v   59.6400 p    0.8148 #  7
-ChebyshevMelody          i    5.0000 t  237.7434 d    7.7855 k   52.1369 v   57.0300 p    0.1852 #  3
-Shiner                   i    8.0000 t  238.5397 d    7.7655 k   56.0000 v   60.2300 p    0.3426 #  2
-ChebyshevPoly            i    6.0000 t  239.3364 d    7.7655 k   62.0000 v   61.7400 p    0.6574 #  2
-ChebyshevMelody          i    5.0000 t  240.1327 d    7.7855 k   51.0196 v   54.0300 p    0.1852 #  4
-Shiner                   i    8.0000 t  240.9291 d    7.7655 k   59.1564 v   62.2300 p    0.3426 #  3
-ChebyshevPoly            i    6.0000 t  241.7257 d    7.7655 k   64.1369 v   62.7400 p    0.6574 #  3
-ChebyshevMelody          i    5.0000 t  242.5221 d    7.7855 k   48.9804 v   52.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  242.5221 d    7.7655 k   69.1173 v   60.5000 p    0.5000 #  4
-Shiner                   i    8.0000 t  243.3185 d    7.7655 k   58.0000 v   59.2300 p    0.3426 #  4
-ChebyshevPoly            i    6.0000 t  244.1151 d    7.7655 k   67.0000 v   64.7400 p    0.6574 #  3
-ChebyshevMelody          i    5.0000 t  244.9115 d    7.7855 k   47.1564 v   53.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  244.9115 d    7.7655 k   71.1564 v   61.5000 p    0.5000 #  3
-Shiner                   i    8.0000 t  245.7079 d    7.7655 k   56.0000 v   57.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  245.7079 d    7.7655 k   59.1564 v   59.6400 p    0.8148 #  4
-ChebyshevPoly            i    6.0000 t  246.5045 d    7.7655 k   66.1760 v   61.7400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  247.3009 d    7.7855 k   48.9804 v   55.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  247.3009 d    7.7655 k   74.0000 v   63.5000 p    0.5000 #  5
-Shiner                   i    8.0000 t  248.0973 d    7.7655 k   54.1760 v   58.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  248.0973 d    7.7655 k   60.9804 v   60.6400 p    0.8148 #  5
-ChebyshevPoly            i    6.0000 t  248.8939 d    7.7655 k   64.1369 v   59.7400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  249.6903 d   10.7722 k   47.1564 v   55.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  249.6903 d    7.7655 k   72.9804 v   60.5000 p    0.5000 #  6
-Shiner                   i    8.0000 t  250.4866 d    7.7655 k   56.0000 v   60.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  250.4866 d    7.7655 k   64.1369 v   62.6400 p    0.8148 #  7
-ChebyshevPoly            i    6.0000 t  251.2833 d    7.7655 k   62.0000 v   60.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  252.0796 d    7.7655 k   71.1564 v   58.5000 p    0.5000 #  7
-Shiner                   i    8.0000 t  252.8760 d   10.7522 k   54.1760 v   60.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  252.8760 d    7.7655 k   63.0196 v   59.6400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  253.6726 d    7.7655 k   64.1369 v   62.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  254.4690 d    7.7655 k   69.1173 v   59.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  255.2654 d    7.7655 k   60.9804 v   57.6400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  256.0620 d   10.7522 k   62.0000 v   62.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  256.8584 d    7.7655 k   71.1564 v   61.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  257.6548 d    7.7655 k   59.1564 v   58.6400 p    0.8148 #  8
-ChebyshevMelody          i    5.0000 t  259.2478 d    7.7855 k   48.9804 v   55.0300 p    0.1852 #  2
-Droner                   i   10.0000 t  259.2478 d   10.7522 k   69.1173 v   61.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  260.0442 d    7.7655 k   60.9804 v   60.6400 p    0.8148 #  8
-ChebyshevMelody          i    5.0000 t  261.6372 d    7.7855 k   51.0196 v   55.0300 p    0.1852 #  2
-Shiner                   i    8.0000 t  262.4335 d    7.7655 k   56.0000 v   60.2300 p    0.3426 #  2
-Droner                   i   10.0000 t  262.4335 d   10.7522 k   59.1564 v   60.6400 p    0.8148 #  7
-ChebyshevMelody          i    5.0000 t  264.0265 d    7.7855 k   47.1564 v   53.0300 p    0.1852 #  3
-Shiner                   i    8.0000 t  264.8229 d    7.7655 k   58.0000 v   60.2300 p    0.3426 #  2
-ChebyshevPoly            i    6.0000 t  265.6195 d    7.7655 k   64.1369 v   62.7400 p    0.6574 #  2
-ChebyshevMelody          i    5.0000 t  266.4159 d    7.7855 k   47.1564 v   54.0300 p    0.1852 #  4
-Shiner                   i    8.0000 t  267.2123 d    7.7655 k   54.1760 v   58.2300 p    0.3426 #  3
-ChebyshevPoly            i    6.0000 t  268.0089 d    7.7655 k   66.1760 v   62.7400 p    0.6574 #  3
-ChebyshevMelody          i    5.0000 t  268.8053 d    7.7855 k   44.0000 v   52.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  268.8053 d    7.7655 k   71.1564 v   61.5000 p    0.5000 #  4
-Shiner                   i    8.0000 t  269.6017 d    7.7655 k   54.1760 v   59.2300 p    0.3426 #  4
-ChebyshevPoly            i    6.0000 t  270.3983 d    7.7655 k   62.0000 v   60.7400 p    0.6574 #  3
-ChebyshevMelody          i    5.0000 t  271.1947 d    7.7855 k   48.9804 v   55.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  271.1947 d    7.7655 k   72.9804 v   61.5000 p    0.5000 #  3
-Shiner                   i    8.0000 t  271.9911 d    7.7655 k   51.0196 v   57.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  271.9911 d    7.7655 k   60.9804 v   60.6400 p    0.8148 #  4
-ChebyshevPoly            i    6.0000 t  272.7877 d    7.7655 k   62.0000 v   61.7400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  273.5841 d    7.7855 k   48.9804 v   54.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  273.5841 d    7.7655 k   69.1173 v   59.5000 p    0.5000 #  5
-Shiner                   i    8.0000 t  274.3805 d    7.7655 k   56.0000 v   60.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  274.3805 d    7.7655 k   63.0196 v   60.6400 p    0.8148 #  5
-ChebyshevPoly            i    6.0000 t  275.1771 d    7.7655 k   59.1564 v   59.7400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  275.9735 d   10.7722 k   42.1760 v   53.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  275.9735 d    7.7655 k   69.1173 v   60.5000 p    0.5000 #  6
-Shiner                   i    8.0000 t  276.7698 d    7.7655 k   56.0000 v   59.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  276.7698 d    7.7655 k   59.1564 v   58.6400 p    0.8148 #  7
-ChebyshevPoly            i    6.0000 t  277.5665 d    7.7655 k   64.1369 v   62.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  278.3628 d    7.7655 k   66.1760 v   58.5000 p    0.5000 #  7
-Shiner                   i    8.0000 t  279.1592 d   10.7522 k   48.9804 v   58.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  279.1592 d    7.7655 k   59.1564 v   59.6400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  279.9558 d    7.7655 k   64.1369 v   61.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  280.7522 d    7.7655 k   71.1564 v   61.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  281.5486 d    7.7655 k   56.0000 v   57.6400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  282.3452 d   10.7522 k   57.1173 v   60.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  283.1416 d    7.7655 k   71.1564 v   60.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  283.9380 d    7.7655 k   60.9804 v   60.6400 p    0.8148 #  8
-ChebyshevMelody          i    5.0000 t  285.5310 d    7.7855 k   44.0000 v   54.0300 p    0.1852 #  2
-Droner                   i   10.0000 t  285.5310 d   10.7522 k   64.1369 v   59.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  286.3274 d    7.7655 k   60.9804 v   59.6400 p    0.8148 #  8
-ChebyshevMelody          i    5.0000 t  287.9204 d    7.7855 k   47.1564 v   55.0300 p    0.1852 #  2
-Shiner                   i    8.0000 t  288.7167 d    7.7655 k   51.0196 v   59.2300 p    0.3426 #  2
-Droner                   i   10.0000 t  288.7167 d   10.7522 k   54.1760 v   58.6400 p    0.8148 #  7
-ChebyshevMelody          i    5.0000 t  290.3097 d    7.7855 k   47.1564 v   54.0300 p    0.1852 #  3
-Shiner                   i    8.0000 t  291.1061 d    7.7655 k   54.1760 v   60.2300 p    0.3426 #  2
-ChebyshevPoly            i    6.0000 t  291.9027 d    7.7655 k   59.1564 v   61.7400 p    0.6574 #  2
-ChebyshevMelody          i    5.0000 t  292.6991 d    7.7855 k   44.0000 v   53.0300 p    0.1852 #  4
-Shiner                   i    8.0000 t  293.4955 d    7.7655 k   54.1760 v   59.2300 p    0.3426 #  3
-ChebyshevPoly            i    6.0000 t  294.2921 d    7.7655 k   62.0000 v   62.7400 p    0.6574 #  3
-ChebyshevMelody          i    5.0000 t  295.0885 d    7.7855 k   47.1564 v   55.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  295.0885 d    7.7655 k   66.1760 v   60.5000 p    0.5000 #  4
-Shiner                   i    8.0000 t  295.8849 d    7.7655 k   51.0196 v   58.2300 p    0.3426 #  4
-ChebyshevPoly            i    6.0000 t  296.6815 d    7.7655 k   62.0000 v   61.7400 p    0.6574 #  3
-ChebyshevMelody          i    5.0000 t  297.4779 d    7.7855 k   48.9804 v   55.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  297.4779 d    7.7655 k   69.1173 v   61.5000 p    0.5000 #  3
-Shiner                   i    8.0000 t  298.2743 d    7.7655 k   54.1760 v   60.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  298.2743 d    7.7655 k   56.0000 v   59.6400 p    0.8148 #  4
-ChebyshevPoly            i    6.0000 t  299.0709 d    7.7655 k   59.1564 v   60.7400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  299.8673 d    7.7855 k   48.9804 v   54.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  299.8673 d    7.7655 k   69.1173 v   60.5000 p    0.5000 #  5
-Shiner                   i    8.0000 t  300.6636 d    7.7655 k   56.0000 v   60.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  300.6636 d    7.7655 k   59.1564 v   60.6400 p    0.8148 #  5
-ChebyshevPoly            i    6.0000 t  301.4603 d    7.7655 k   62.0000 v   62.7400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  302.2566 d   10.7722 k   47.1564 v   56.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  302.2566 d    7.7655 k   66.1760 v   59.5000 p    0.5000 #  6
-Shiner                   i    8.0000 t  303.0530 d    7.7655 k   56.0000 v   59.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  303.0530 d    7.7655 k   59.1564 v   59.6400 p    0.8148 #  7
-ChebyshevPoly            i    6.0000 t  303.8496 d    7.7655 k   64.1369 v   62.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  304.6460 d    7.7655 k   69.1173 v   61.5000 p    0.5000 #  7
-Shiner                   i    8.0000 t  305.4424 d   10.7522 k   54.1760 v   61.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  305.4424 d    7.7655 k   56.0000 v   58.6400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  306.2390 d    7.7655 k   64.1369 v   61.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  307.0354 d    7.7655 k   71.1564 v   61.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  307.8318 d    7.7655 k   59.1564 v   60.6400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  308.6284 d   10.7522 k   62.0000 v   63.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  309.4248 d    7.7655 k   71.1564 v   60.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  310.2212 d    7.7655 k   60.9804 v   60.6400 p    0.8148 #  8
-ChebyshevMelody          i    5.0000 t  311.8142 d    7.7855 k   48.9804 v   55.0300 p    0.1852 #  2
-Droner                   i   10.0000 t  311.8142 d   10.7522 k   69.1173 v   62.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  312.6105 d    7.7655 k   60.9804 v   59.6400 p    0.8148 #  8
-ChebyshevMelody          i    5.0000 t  314.2035 d    7.7855 k   51.0196 v   55.0300 p    0.1852 #  2
-Shiner                   i    8.0000 t  314.9999 d    7.7655 k   56.0000 v   60.2300 p    0.3426 #  2
-Droner                   i   10.0000 t  314.9999 d   10.7522 k   59.1564 v   61.6400 p    0.8148 #  7
-ChebyshevMelody          i    5.0000 t  316.5929 d    7.7855 k   47.1564 v   54.0300 p    0.1852 #  3
-Shiner                   i    8.0000 t  317.3893 d    7.7655 k   58.0000 v   60.2300 p    0.3426 #  2
-ChebyshevPoly            i    6.0000 t  318.1859 d    7.7655 k   64.1369 v   62.7400 p    0.6574 #  2
-ChebyshevMelody          i    5.0000 t  318.9823 d    7.7855 k   48.9804 v   55.0300 p    0.1852 #  4
-Shiner                   i    8.0000 t  319.7787 d    7.7655 k   54.1760 v   59.2300 p    0.3426 #  3
-ChebyshevPoly            i    6.0000 t  320.5753 d    7.7655 k   66.1760 v   62.7400 p    0.6574 #  3
-ChebyshevMelody          i    5.0000 t  321.3717 d    7.7855 k   47.1564 v   53.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  321.3717 d    7.7655 k   71.1564 v   61.5000 p    0.5000 #  4
-Shiner                   i    8.0000 t  322.1681 d    7.7655 k   56.0000 v   60.2300 p    0.3426 #  4
-ChebyshevPoly            i    6.0000 t  322.9647 d    7.7655 k   62.0000 v   61.7400 p    0.6574 #  3
-ChebyshevMelody          i    5.0000 t  323.7611 d    7.7855 k   45.1173 v   54.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  323.7611 d    7.7655 k   72.9804 v   61.5000 p    0.5000 #  3
-Shiner                   i    8.0000 t  324.5574 d    7.7655 k   54.1760 v   58.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  324.5574 d    7.7655 k   60.9804 v   60.6400 p    0.8148 #  4
-ChebyshevPoly            i    6.0000 t  325.3541 d    7.7655 k   64.1369 v   62.7400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  326.1504 d    7.7855 k   44.0000 v   53.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  326.1504 d    7.7655 k   69.1173 v   60.5000 p    0.5000 #  5
-Shiner                   i    8.0000 t  326.9468 d    7.7655 k   52.1369 v   59.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  326.9468 d    7.7655 k   63.0196 v   60.6400 p    0.8148 #  5
-ChebyshevPoly            i    6.0000 t  327.7434 d    7.7655 k   62.0000 v   60.7400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  328.5398 d    7.7855 k   42.1760 v   52.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  328.5398 d    7.7655 k   71.1564 v   61.5000 p    0.5000 #  6
-Shiner                   i    8.0000 t  329.3362 d    7.7655 k   51.0196 v   58.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  329.3362 d    7.7655 k   59.1564 v   59.6400 p    0.8148 #  7
-ChebyshevPoly            i    6.0000 t  330.1328 d    7.7655 k   60.0000 v   61.7400 p    0.6574 #  4
-ChebyshevMelody          i    5.0000 t  330.9292 d   17.9404 k   44.0000 v   57.0300 p    0.1852 #  4
-Droner                   i   10.0000 t  330.9292 d    7.7655 k   69.1173 v   59.5000 p    0.5000 #  7
-Shiner                   i    8.0000 t  331.7256 d    7.7655 k   48.9804 v   57.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  331.7256 d    7.7655 k   60.9804 v   60.6400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  332.5222 d    7.7655 k   59.1564 v   60.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  333.3186 d    7.7655 k   67.0000 v   60.5000 p    0.5000 #  8
-Shiner                   i    8.0000 t  334.1150 d   17.1240 k   51.0196 v   62.2300 p    0.3426 #  4
-Droner                   i   10.0000 t  334.1150 d    7.7655 k   59.1564 v   58.6400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  334.9116 d    7.7655 k   57.1173 v   59.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  335.7080 d    7.7655 k   66.1760 v   59.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  336.5043 d    7.7655 k   57.1173 v   59.6400 p    0.8148 #  8
-ChebyshevPoly            i    6.0000 t  337.3010 d   13.9380 k   59.1564 v   64.7400 p    0.6574 #  4
-Droner                   i   10.0000 t  338.0973 d    7.7655 k   64.1369 v   58.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  338.8937 d    7.7655 k   56.0000 v   58.6400 p    0.8148 #  8
-Droner                   i   10.0000 t  340.4867 d   10.7522 k   66.1760 v   63.5000 p    0.5000 #  8
-Droner                   i   10.0000 t  341.2831 d    7.7655 k   54.1760 v   57.6400 p    0.8148 #  8
-Droner                   i   10.0000 t  343.6725 d    7.5665 k   56.0000 v   62.6400 p    0.8148 #  7
+ChebyshevMelody          i    5.0000 t  174.4248 d    9.5775 k   40.0000 v   57.0300 p    0.1852 #  1
+Shiner                   i    8.0000 t  177.6105 d    9.5575 k   47.0196 v   62.2300 p    0.3426 #  1
+ChebyshevMelody          i    5.0000 t  179.2035 d    8.0244 k   45.1173 v   55.0300 p    0.1852 #  2
+ChebyshevPoly            i    6.0000 t  180.7965 d    9.5575 k   55.1564 v   64.7400 p    0.6574 #  1
+ChebyshevMelody          i    5.0000 t  181.5929 d    8.0244 k   44.0000 v   54.0300 p    0.1852 #  3
+Shiner                   i    8.0000 t  182.3893 d    8.0044 k   52.1369 v   60.2300 p    0.3426 #  2
+ChebyshevMelody          i    5.0000 t  183.9823 d    8.0244 k   42.1760 v   53.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  183.9823 d    9.5575 k   62.1760 v   63.5000 p    0.5000 #  1
+Shiner                   i    8.0000 t  184.7787 d    8.0044 k   51.0196 v   59.2300 p    0.3426 #  3
+ChebyshevPoly            i    6.0000 t  185.5753 d    8.0044 k   60.0000 v   62.7400 p    0.6574 #  2
+ChebyshevMelody          i    5.0000 t  186.3717 d    8.0244 k   47.1564 v   56.0300 p    0.1852 #  4
+Shiner                   i    8.0000 t  187.1681 d    8.0044 k   48.9804 v   58.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  187.1681 d    9.5575 k   52.0000 v   62.6400 p    0.8148 #  2
+ChebyshevPoly            i    6.0000 t  187.9647 d    8.0044 k   59.1564 v   61.7400 p    0.6574 #  3
+ChebyshevMelody          i    5.0000 t  188.7611 d    8.0244 k   47.1564 v   55.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  188.7611 d    8.0044 k   67.0000 v   61.5000 p    0.5000 #  3
+Shiner                   i    8.0000 t  189.5574 d    8.0044 k   54.1760 v   61.2300 p    0.3426 #  4
+ChebyshevPoly            i    6.0000 t  190.3541 d    8.0044 k   57.1173 v   60.7400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  191.1504 d    8.0244 k   48.9804 v   56.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  191.1504 d    8.0044 k   66.1760 v   60.5000 p    0.5000 #  4
+Shiner                   i    8.0000 t  191.9468 d    8.0044 k   54.1760 v   60.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  191.9468 d    8.0044 k   57.1173 v   60.6400 p    0.8148 #  5
+ChebyshevPoly            i    6.0000 t  192.7434 d    8.0044 k   62.0000 v   63.7400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  193.5398 d    8.0244 k   52.1369 v   58.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  193.5398 d    8.0044 k   64.1369 v   59.5000 p    0.5000 #  6
+Shiner                   i    8.0000 t  194.3362 d    8.0044 k   56.0000 v   61.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  194.3362 d    8.0044 k   56.0000 v   59.6400 p    0.8148 #  7
+ChebyshevPoly            i    6.0000 t  195.1328 d    8.0044 k   62.0000 v   62.7400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  195.9292 d   10.7722 k   52.1369 v   58.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  195.9292 d    8.0044 k   69.1173 v   62.5000 p    0.5000 #  7
+Shiner                   i    8.0000 t  196.7256 d    8.0044 k   59.1564 v   63.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  196.7256 d    8.0044 k   54.1760 v   58.6400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  197.5222 d    8.0044 k   64.1369 v   63.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  198.3186 d    8.0044 k   69.1173 v   61.5000 p    0.5000 #  7
+Shiner                   i    8.0000 t  199.1150 d   10.7522 k   59.1564 v   63.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  199.1150 d    8.0044 k   59.1564 v   61.6400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  199.9116 d    8.0044 k   67.0000 v   65.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  200.7080 d    8.0044 k   71.1564 v   62.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  201.5043 d    8.0044 k   59.1564 v   60.6400 p    0.8148 #  8
+ChebyshevMelody          i    5.0000 t  201.9027 d    7.7855 k   52.1369 v   57.0300 p    0.1852 #  2
+ChebyshevPoly            i    6.0000 t  202.3010 d   10.7522 k   67.0000 v   65.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  203.0973 d    8.0044 k   74.0000 v   64.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  203.8937 d    8.0044 k   60.9804 v   61.6400 p    0.8148 #  8
+ChebyshevMelody          i    5.0000 t  204.2920 d    7.7855 k   54.1760 v   59.0300 p    0.1852 #  3
+Shiner                   i    8.0000 t  205.0884 d    7.7655 k   59.1564 v   62.2300 p    0.3426 #  2
+Droner                   i   10.0000 t  205.4867 d   10.7522 k   74.0000 v   64.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  206.2831 d    8.0044 k   64.1369 v   63.6400 p    0.8148 #  8
+ChebyshevMelody          i    5.0000 t  206.6814 d    7.7855 k   52.1369 v   53.5300 p    0.1852 #  4
+Shiner                   i    8.0000 t  207.4778 d    7.7655 k   60.9804 v   64.2300 p    0.3426 #  3
+ChebyshevPoly            i    6.0000 t  208.2744 d    7.7655 k   67.0000 v   64.7400 p    0.6574 #  3
+Droner                   i   10.0000 t  208.6725 d   10.7522 k   64.1369 v   63.6400 p    0.8148 #  7
+ChebyshevMelody          i    5.0000 t  209.0708 d    7.7855 k   52.1369 v   52.5300 p    0.1852 #  4
+Shiner                   i    8.0000 t  209.8672 d    7.7655 k   59.1564 v   58.7300 p    0.3426 #  4
+ChebyshevPoly            i    6.0000 t  210.6638 d    7.7655 k   69.1173 v   66.7400 p    0.6574 #  3
+ChebyshevMelody          i    5.0000 t  211.4602 d    7.7855 k   51.0196 v   53.5300 p    0.1852 #  4
+Droner                   i   10.0000 t  211.4602 d    7.7655 k   74.0000 v   63.5000 p    0.5000 #  6
+Shiner                   i    8.0000 t  212.2566 d    7.7655 k   59.1564 v   57.7300 p    0.3426 #  4
+ChebyshevPoly            i    6.0000 t  213.0532 d    7.7655 k   67.0000 v   61.2400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  213.8496 d    7.7855 k   48.9804 v   52.5300 p    0.1852 #  4
+Droner                   i   10.0000 t  213.8496 d    7.7655 k   76.1369 v   65.5000 p    0.5000 #  5
+Shiner                   i    8.0000 t  214.6459 d    7.7655 k   58.0000 v   58.7300 p    0.3426 #  4
+Droner                   i   10.0000 t  214.6459 d    7.7655 k   64.1369 v   62.6400 p    0.8148 #  6
+ChebyshevPoly            i    6.0000 t  215.4426 d    7.7655 k   67.0000 v   60.2400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  216.2389 d    7.7855 k   52.1369 v   55.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  216.2389 d    7.7655 k   74.0000 v   60.0000 p    0.5000 #  6
+Shiner                   i    8.0000 t  217.0353 d    7.7655 k   56.0000 v   57.7300 p    0.3426 #  4
+Droner                   i   10.0000 t  217.0353 d    7.7655 k   66.1760 v   64.6400 p    0.8148 #  7
+ChebyshevPoly            i    6.0000 t  217.8319 d    7.7655 k   66.1760 v   61.2400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  218.6283 d    7.7855 k   51.0196 v   54.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  218.6283 d    7.7655 k   74.0000 v   59.0000 p    0.5000 #  7
+Shiner                   i    8.0000 t  219.4247 d    7.7655 k   59.1564 v   60.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  219.4247 d    7.7655 k   64.1369 v   59.1400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  220.2213 d    7.7655 k   64.1369 v   60.2400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  221.0177 d    7.7855 k   48.9804 v   53.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  221.0177 d    7.7655 k   72.9804 v   60.0000 p    0.5000 #  7
+Shiner                   i    8.0000 t  221.8141 d    7.7655 k   58.0000 v   59.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  221.8141 d    7.7655 k   64.1369 v   58.1400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  222.6107 d    7.7655 k   67.0000 v   62.7400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  223.4071 d   10.7722 k   47.1564 v   55.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  223.4071 d    7.7655 k   71.1564 v   59.0000 p    0.5000 #  8
+Shiner                   i    8.0000 t  224.2035 d    7.7655 k   56.0000 v   58.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  224.2035 d    7.7655 k   63.0196 v   59.1400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  225.0001 d    7.7655 k   66.1760 v   61.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  225.7965 d    7.7655 k   74.0000 v   61.5000 p    0.5000 #  8
+Shiner                   i    8.0000 t  226.5928 d   10.7522 k   54.1760 v   60.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  226.5928 d    7.7655 k   60.9804 v   58.1400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  227.3895 d    7.7655 k   64.1369 v   60.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  228.1858 d    7.7655 k   72.9804 v   60.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  228.9822 d    7.7655 k   64.1369 v   60.6400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  229.7788 d   10.7522 k   62.0000 v   62.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  230.5752 d    7.7655 k   71.1564 v   59.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  231.3716 d    7.7655 k   63.0196 v   59.6400 p    0.8148 #  8
+ChebyshevMelody          i    5.0000 t  232.9646 d    7.7855 k   47.1564 v   55.0300 p    0.1852 #  2
+Droner                   i   10.0000 t  232.9646 d   10.7522 k   69.1173 v   61.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  233.7610 d    7.7655 k   60.9804 v   58.6400 p    0.8148 #  8
+ChebyshevMelody          i    5.0000 t  235.3540 d    7.7855 k   48.9804 v   56.0300 p    0.1852 #  2
+Shiner                   i    8.0000 t  236.1504 d    7.7655 k   54.1760 v   60.2300 p    0.3426 #  2
+Droner                   i   10.0000 t  236.1504 d   10.7522 k   59.1564 v   60.6400 p    0.8148 #  7
+ChebyshevMelody          i    5.0000 t  237.7434 d    7.7855 k   52.1369 v   58.0300 p    0.1852 #  3
+Shiner                   i    8.0000 t  238.5397 d    7.7655 k   56.0000 v   61.2300 p    0.3426 #  2
+ChebyshevPoly            i    6.0000 t  239.3364 d    7.7655 k   62.0000 v   62.7400 p    0.6574 #  2
+ChebyshevMelody          i    5.0000 t  240.1327 d    7.7855 k   51.0196 v   55.0300 p    0.1852 #  4
+Shiner                   i    8.0000 t  240.9291 d    7.7655 k   59.1564 v   63.2300 p    0.3426 #  3
+ChebyshevPoly            i    6.0000 t  241.7257 d    7.7655 k   64.1369 v   63.7400 p    0.6574 #  3
+ChebyshevMelody          i    5.0000 t  242.5221 d    7.7855 k   48.9804 v   53.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  242.5221 d    7.7655 k   69.1173 v   61.5000 p    0.5000 #  4
+Shiner                   i    8.0000 t  243.3185 d    7.7655 k   58.0000 v   60.2300 p    0.3426 #  4
+ChebyshevPoly            i    6.0000 t  244.1151 d    7.7655 k   67.0000 v   65.7400 p    0.6574 #  3
+ChebyshevMelody          i    5.0000 t  244.9115 d    7.7855 k   47.1564 v   54.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  244.9115 d    7.7655 k   71.1564 v   62.5000 p    0.5000 #  3
+Shiner                   i    8.0000 t  245.7079 d    7.7655 k   56.0000 v   58.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  245.7079 d    7.7655 k   59.1564 v   60.6400 p    0.8148 #  4
+ChebyshevPoly            i    6.0000 t  246.5045 d    7.7655 k   66.1760 v   62.7400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  247.3009 d    7.7855 k   48.9804 v   56.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  247.3009 d    7.7655 k   74.0000 v   64.5000 p    0.5000 #  5
+Shiner                   i    8.0000 t  248.0973 d    7.7655 k   54.1760 v   59.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  248.0973 d    7.7655 k   60.9804 v   61.6400 p    0.8148 #  5
+ChebyshevPoly            i    6.0000 t  248.8939 d    7.7655 k   64.1369 v   60.7400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  249.6903 d   10.7722 k   47.1564 v   56.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  249.6903 d    7.7655 k   72.9804 v   61.5000 p    0.5000 #  6
+Shiner                   i    8.0000 t  250.4866 d    7.7655 k   56.0000 v   61.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  250.4866 d    7.7655 k   64.1369 v   63.6400 p    0.8148 #  7
+ChebyshevPoly            i    6.0000 t  251.2833 d    7.7655 k   62.0000 v   61.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  252.0796 d    7.7655 k   71.1564 v   59.5000 p    0.5000 #  7
+Shiner                   i    8.0000 t  252.8760 d   10.7522 k   54.1760 v   61.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  252.8760 d    7.7655 k   63.0196 v   60.6400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  253.6726 d    7.7655 k   64.1369 v   63.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  254.4690 d    7.7655 k   69.1173 v   60.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  255.2654 d    7.7655 k   60.9804 v   58.6400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  256.0620 d   10.7522 k   62.0000 v   63.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  256.8584 d    7.7655 k   71.1564 v   62.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  257.6548 d    7.7655 k   59.1564 v   59.6400 p    0.8148 #  8
+ChebyshevMelody          i    5.0000 t  259.2478 d    7.7855 k   48.9804 v   56.0300 p    0.1852 #  2
+Droner                   i   10.0000 t  259.2478 d   10.7522 k   69.1173 v   62.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  260.0442 d    7.7655 k   60.9804 v   61.6400 p    0.8148 #  8
+ChebyshevMelody          i    5.0000 t  261.6372 d    7.7855 k   51.0196 v   56.0300 p    0.1852 #  2
+Shiner                   i    8.0000 t  262.4335 d    7.7655 k   56.0000 v   61.2300 p    0.3426 #  2
+Droner                   i   10.0000 t  262.4335 d   10.7522 k   59.1564 v   61.6400 p    0.8148 #  7
+ChebyshevMelody          i    5.0000 t  264.0265 d    7.7855 k   47.1564 v   54.0300 p    0.1852 #  3
+Shiner                   i    8.0000 t  264.8229 d    7.7655 k   58.0000 v   61.2300 p    0.3426 #  2
+ChebyshevPoly            i    6.0000 t  265.6195 d    7.7655 k   64.1369 v   63.7400 p    0.6574 #  2
+ChebyshevMelody          i    5.0000 t  266.4159 d    7.7855 k   47.1564 v   55.0300 p    0.1852 #  4
+Shiner                   i    8.0000 t  267.2123 d    7.7655 k   54.1760 v   59.2300 p    0.3426 #  3
+ChebyshevPoly            i    6.0000 t  268.0089 d    7.7655 k   66.1760 v   63.7400 p    0.6574 #  3
+ChebyshevMelody          i    5.0000 t  268.8053 d    7.7855 k   44.0000 v   53.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  268.8053 d    7.7655 k   71.1564 v   62.5000 p    0.5000 #  4
+Shiner                   i    8.0000 t  269.6017 d    7.7655 k   54.1760 v   60.2300 p    0.3426 #  4
+ChebyshevPoly            i    6.0000 t  270.3983 d    7.7655 k   62.0000 v   61.7400 p    0.6574 #  3
+ChebyshevMelody          i    5.0000 t  271.1947 d    7.7855 k   48.9804 v   56.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  271.1947 d    7.7655 k   72.9804 v   62.5000 p    0.5000 #  3
+Shiner                   i    8.0000 t  271.9911 d    7.7655 k   51.0196 v   58.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  271.9911 d    7.7655 k   60.9804 v   61.6400 p    0.8148 #  4
+ChebyshevPoly            i    6.0000 t  272.7877 d    7.7655 k   62.0000 v   62.7400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  273.5841 d    7.7855 k   48.9804 v   55.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  273.5841 d    7.7655 k   69.1173 v   60.5000 p    0.5000 #  5
+Shiner                   i    8.0000 t  274.3805 d    7.7655 k   56.0000 v   61.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  274.3805 d    7.7655 k   63.0196 v   61.6400 p    0.8148 #  5
+ChebyshevPoly            i    6.0000 t  275.1771 d    7.7655 k   59.1564 v   60.7400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  275.9735 d   10.7722 k   42.1760 v   54.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  275.9735 d    7.7655 k   69.1173 v   61.5000 p    0.5000 #  6
+Shiner                   i    8.0000 t  276.7698 d    7.7655 k   56.0000 v   60.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  276.7698 d    7.7655 k   59.1564 v   59.6400 p    0.8148 #  7
+ChebyshevPoly            i    6.0000 t  277.5665 d    7.7655 k   64.1369 v   63.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  278.3628 d    7.7655 k   66.1760 v   59.5000 p    0.5000 #  7
+Shiner                   i    8.0000 t  279.1592 d   10.7522 k   48.9804 v   59.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  279.1592 d    7.7655 k   59.1564 v   60.6400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  279.9558 d    7.7655 k   64.1369 v   62.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  280.7522 d    7.7655 k   71.1564 v   62.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  281.5486 d    7.7655 k   56.0000 v   58.6400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  282.3452 d   10.7522 k   57.1173 v   61.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  283.1416 d    7.7655 k   71.1564 v   61.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  283.9380 d    7.7655 k   60.9804 v   61.6400 p    0.8148 #  8
+ChebyshevMelody          i    5.0000 t  285.5310 d    7.7855 k   44.0000 v   55.0300 p    0.1852 #  2
+Droner                   i   10.0000 t  285.5310 d   10.7522 k   64.1369 v   60.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  286.3274 d    7.7655 k   60.9804 v   60.6400 p    0.8148 #  8
+ChebyshevMelody          i    5.0000 t  287.9204 d    7.7855 k   47.1564 v   56.0300 p    0.1852 #  2
+Shiner                   i    8.0000 t  288.7167 d    7.7655 k   51.0196 v   60.2300 p    0.3426 #  2
+Droner                   i   10.0000 t  288.7167 d   10.7522 k   54.1760 v   59.6400 p    0.8148 #  7
+ChebyshevMelody          i    5.0000 t  290.3097 d    7.7855 k   47.1564 v   55.0300 p    0.1852 #  3
+Shiner                   i    8.0000 t  291.1061 d    7.7655 k   54.1760 v   61.2300 p    0.3426 #  2
+ChebyshevPoly            i    6.0000 t  291.9027 d    7.7655 k   59.1564 v   62.7400 p    0.6574 #  2
+ChebyshevMelody          i    5.0000 t  292.6991 d    7.7855 k   44.0000 v   54.0300 p    0.1852 #  4
+Shiner                   i    8.0000 t  293.4955 d    7.7655 k   54.1760 v   60.2300 p    0.3426 #  3
+ChebyshevPoly            i    6.0000 t  294.2921 d    7.7655 k   62.0000 v   63.7400 p    0.6574 #  3
+ChebyshevMelody          i    5.0000 t  295.0885 d    7.7855 k   47.1564 v   56.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  295.0885 d    7.7655 k   66.1760 v   61.5000 p    0.5000 #  4
+Shiner                   i    8.0000 t  295.8849 d    7.7655 k   51.0196 v   59.2300 p    0.3426 #  4
+ChebyshevPoly            i    6.0000 t  296.6815 d    7.7655 k   62.0000 v   62.7400 p    0.6574 #  3
+ChebyshevMelody          i    5.0000 t  297.4779 d    7.7855 k   48.9804 v   56.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  297.4779 d    7.7655 k   69.1173 v   62.5000 p    0.5000 #  3
+Shiner                   i    8.0000 t  298.2743 d    7.7655 k   54.1760 v   61.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  298.2743 d    7.7655 k   56.0000 v   60.6400 p    0.8148 #  4
+ChebyshevPoly            i    6.0000 t  299.0709 d    7.7655 k   59.1564 v   61.7400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  299.8673 d    7.7855 k   48.9804 v   55.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  299.8673 d    7.7655 k   69.1173 v   61.5000 p    0.5000 #  5
+Shiner                   i    8.0000 t  300.6636 d    7.7655 k   56.0000 v   61.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  300.6636 d    7.7655 k   59.1564 v   61.6400 p    0.8148 #  5
+ChebyshevPoly            i    6.0000 t  301.4603 d    7.7655 k   62.0000 v   63.7400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  302.2566 d   10.7722 k   47.1564 v   57.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  302.2566 d    7.7655 k   66.1760 v   60.5000 p    0.5000 #  6
+Shiner                   i    8.0000 t  303.0530 d    7.7655 k   56.0000 v   60.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  303.0530 d    7.7655 k   59.1564 v   60.6400 p    0.8148 #  7
+ChebyshevPoly            i    6.0000 t  303.8496 d    7.7655 k   64.1369 v   63.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  304.6460 d    7.7655 k   69.1173 v   62.5000 p    0.5000 #  7
+Shiner                   i    8.0000 t  305.4424 d   10.7522 k   54.1760 v   62.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  305.4424 d    7.7655 k   56.0000 v   59.6400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  306.2390 d    7.7655 k   64.1369 v   62.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  307.0354 d    7.7655 k   71.1564 v   62.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  307.8318 d    7.7655 k   59.1564 v   61.6400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  308.6284 d   10.7522 k   62.0000 v   64.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  309.4248 d    7.7655 k   71.1564 v   61.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  310.2212 d    7.7655 k   60.9804 v   61.6400 p    0.8148 #  8
+ChebyshevMelody          i    5.0000 t  311.8142 d    7.7855 k   48.9804 v   56.0300 p    0.1852 #  2
+Droner                   i   10.0000 t  311.8142 d   10.7522 k   69.1173 v   63.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  312.6105 d    7.7655 k   60.9804 v   60.6400 p    0.8148 #  8
+ChebyshevMelody          i    5.0000 t  314.2035 d    7.7855 k   51.0196 v   56.0300 p    0.1852 #  2
+Shiner                   i    8.0000 t  314.9999 d    7.7655 k   56.0000 v   61.2300 p    0.3426 #  2
+Droner                   i   10.0000 t  314.9999 d   10.7522 k   59.1564 v   62.6400 p    0.8148 #  7
+ChebyshevMelody          i    5.0000 t  316.5929 d    7.7855 k   47.1564 v   55.0300 p    0.1852 #  3
+Shiner                   i    8.0000 t  317.3893 d    7.7655 k   58.0000 v   61.2300 p    0.3426 #  2
+ChebyshevPoly            i    6.0000 t  318.1859 d    7.7655 k   64.1369 v   63.7400 p    0.6574 #  2
+ChebyshevMelody          i    5.0000 t  318.9823 d    7.7855 k   48.9804 v   56.0300 p    0.1852 #  4
+Shiner                   i    8.0000 t  319.7787 d    7.7655 k   54.1760 v   60.2300 p    0.3426 #  3
+ChebyshevPoly            i    6.0000 t  320.5753 d    7.7655 k   66.1760 v   63.7400 p    0.6574 #  3
+ChebyshevMelody          i    5.0000 t  321.3717 d    7.7855 k   47.1564 v   54.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  321.3717 d    7.7655 k   71.1564 v   62.5000 p    0.5000 #  4
+Shiner                   i    8.0000 t  322.1681 d    7.7655 k   56.0000 v   61.2300 p    0.3426 #  4
+ChebyshevPoly            i    6.0000 t  322.9647 d    7.7655 k   62.0000 v   62.7400 p    0.6574 #  3
+ChebyshevMelody          i    5.0000 t  323.7611 d    7.7855 k   45.1173 v   55.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  323.7611 d    7.7655 k   72.9804 v   62.5000 p    0.5000 #  3
+Shiner                   i    8.0000 t  324.5574 d    7.7655 k   54.1760 v   59.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  324.5574 d    7.7655 k   60.9804 v   61.6400 p    0.8148 #  4
+ChebyshevPoly            i    6.0000 t  325.3541 d    7.7655 k   64.1369 v   63.7400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  326.1504 d    7.7855 k   44.0000 v   54.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  326.1504 d    7.7655 k   69.1173 v   61.5000 p    0.5000 #  5
+Shiner                   i    8.0000 t  326.9468 d    7.7655 k   52.1369 v   60.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  326.9468 d    7.7655 k   63.0196 v   61.6400 p    0.8148 #  5
+ChebyshevPoly            i    6.0000 t  327.7434 d    7.7655 k   62.0000 v   61.7400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  328.5398 d    7.7855 k   42.1760 v   53.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  328.5398 d    7.7655 k   71.1564 v   62.5000 p    0.5000 #  6
+Shiner                   i    8.0000 t  329.3362 d    7.7655 k   51.0196 v   59.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  329.3362 d    7.7655 k   59.1564 v   60.6400 p    0.8148 #  7
+ChebyshevPoly            i    6.0000 t  330.1328 d    7.7655 k   60.0000 v   62.7400 p    0.6574 #  4
+ChebyshevMelody          i    5.0000 t  330.9292 d   17.9404 k   44.0000 v   58.0300 p    0.1852 #  4
+Droner                   i   10.0000 t  330.9292 d    7.7655 k   69.1173 v   60.5000 p    0.5000 #  7
+Shiner                   i    8.0000 t  331.7256 d    7.7655 k   48.9804 v   58.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  331.7256 d    7.7655 k   60.9804 v   61.6400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  332.5222 d    7.7655 k   59.1564 v   61.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  333.3186 d    7.7655 k   67.0000 v   61.5000 p    0.5000 #  8
+Shiner                   i    8.0000 t  334.1150 d   17.1240 k   51.0196 v   63.2300 p    0.3426 #  4
+Droner                   i   10.0000 t  334.1150 d    7.7655 k   59.1564 v   59.6400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  334.9116 d    7.7655 k   57.1173 v   60.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  335.7080 d    7.7655 k   66.1760 v   60.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  336.5043 d    7.7655 k   57.1173 v   60.6400 p    0.8148 #  8
+ChebyshevPoly            i    6.0000 t  337.3010 d   13.9380 k   59.1564 v   65.7400 p    0.6574 #  4
+Droner                   i   10.0000 t  338.0973 d    7.7655 k   64.1369 v   59.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  338.8937 d    7.7655 k   56.0000 v   59.6400 p    0.8148 #  8
+Droner                   i   10.0000 t  340.4867 d   10.7522 k   66.1760 v   64.5000 p    0.5000 #  8
+Droner                   i   10.0000 t  341.2831 d    7.7655 k   54.1760 v   58.6400 p    0.8148 #  8
+Droner                   i   10.0000 t  343.6725 d    7.5665 k   56.0000 v   63.6400 p    0.8148 #  7
 SwirlPad                 i   11.0000 t  351.2389 d   20.8363 k   44.0000 v   60.0000 p    0.1852 #  1
 SwirlPad                 i   11.0000 t  351.2389 d   20.8363 k   48.9804 v   56.0000 p    0.3426 #  2
 SwirlPad                 i   11.0000 t  351.2389 d   20.8363 k   54.1760 v   52.0000 p    0.6574 #  3
@@ -631,14 +631,14 @@ SwirlPad                 i   11.0000 t  522.0796 d   24.4204 k   28.0000 v   70.
 end of Performance
 512 1536 sample blks of 24bit ints written to <temporary>/Sanguinisque_pretiosi_1.wav (WAV)
 inactive allocs returned to freespace
-		   overall amps:   -13.35   -13.15
-Elapsed time at end of performance: real: 14.396s, CPU: 14.389s
+		   overall amps:   -13.77   -12.99
+Elapsed time at end of performance: real: 16.619s, CPU: 16.616s
 
-[exit 0; 14.407 s]
+[exit 0; 16.643 s]
 
-Audio: 548.0 s, 2 ch, 48000 Hz, 24-bit pcm; peak -13.15 dBFS, RMS -31.94 dBFS, 0 clipped samples
+Audio: 548.0 s, 2 ch, 48000 Hz, 24-bit pcm; peak -12.99 dBFS, RMS -33.25 dBFS, 0 clipped samples
 
-Browser engine (@csound/browser 7.0.0): {"channels": 2, "checked": true, "compiled": true, "csound_version": "7.0", "duration_seconds": 548, "errors": [], "performed": true, "playable": true, "realtime_factor": 30.1, "runtime_errors": 0, "sample_rate": 48000, "seconds": 18.479, "started": true}
+Browser engine (@csound/browser 7.0.0): {"channels": 2, "checked": true, "compiled": true, "csound_version": "7.0", "duration_seconds": 548, "errors": [], "performed": true, "playable": true, "realtime_factor": 25.9, "runtime_errors": 0, "sample_rate": 48000, "seconds": 21.544, "started": true}
 SwirlPad                 i   11.0000 t  517.3009 d   10.8717 k   28.0000 v   66.0000 p    0.1852 # 13
 SwirlPad                 i   11.0000 t  519.6903 d   10.8717 k   62.1760 v   64.9500 p    0.5000 # 12
 SwirlPad                 i   11.0000 t  519.6903 d   10.8717 k   28.0000 v   65.0000 p    0.1852 # 13
@@ -647,11 +647,11 @@ SwirlPad                 i   11.0000 t  522.0796 d   24.4204 k   28.0000 v   70.
 end of Performance
 resetting Csound instance
 inactive allocs returned to freespace
-		   overall amps:   -13.35   -13.15
-Elapsed time at end of performance: real: 18.000s, CPU: 1.110s
+		   overall amps:   -13.77   -12.99
+Elapsed time at end of performance: real: 21.000s, CPU: 4.112s
 		   overall amps:      0.0
 Elapsed time at end of performance: real: 0.000s, CPU: 0.000s
 
-Render finished 2026-12-02T12:56:50Z: ok
+Render finished 2026-12-02T13:33:00Z: ok
 warning: no General MIDI notes. A note needs p4 (key) and p5 (velocity); mark a program with '; gm INSTR PROGRAM' or '; gm INSTR drums'.
 warning: <CsOptions> names an audio output; it is ignored: the studio renders to a temporary file and the player plays in real time. Leave the output out of <CsOptions>

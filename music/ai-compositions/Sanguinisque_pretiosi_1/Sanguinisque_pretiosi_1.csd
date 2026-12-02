@@ -6,9 +6,9 @@ Author:     Michael Gogins
 License:    Lesser GNU General Public License version 2.1
 Copyright:  2026 Michael Gogins
 
-Variant of justly-swirl.2: drone.csd voice (GEN10 + distort) with pre-reverb
-lowpass on each send and a darker reverbsc cutoff, so the wet tank stays
-open and spacious instead of recirculating waveshape grit.
+Variant of justly-swirl.2: drone.csd voice (GEN10 + soft distort) with
+bandlimiting and pre-reverb lowpass on every instrument, plus a darker
+reverbsc cutoff, so the wet tank stays open without recirculating aliases.
 
     E 1/1 | F 16/15 | G 6/5 | A 4/3 | B 3/2 | C 8/5 | D 9/5
 
@@ -72,7 +72,7 @@ gk_MasterOutput_level chnexport "gk_MasterOutput_level", 3
 gS_MasterOutput_filename chnexport "gS_MasterOutput_filename", 3
 
 ; Level is dB relative to drone.csd's ampdb(velocity) drive (velocity ~60).
-gk_SwirlPad_level init 0
+gk_SwirlPad_level init 1.0
 ; Canon flutes +4 dB (same boost previously on FMBell).
 gk_ZakianFlute_midi_dynamic_range init 20
 gk_ZakianFlute_level init -2.5
@@ -82,9 +82,9 @@ gi_ZakianFLute_space_left_to_front init 0.5
 ; Drone-like wet amount; darker tank + softer waveshape to cut edge/grit.
 gk_DroneField_feedback init 0.9
 gk_DroneField_wet init 0.8
-gk_DroneField_frequency_cutoff init 5500
+gk_DroneField_frequency_cutoff init 4800
 ; Headroom for many overlapping voices (drone.csd uses only ~3 at once).
-gk_MasterOutput_level init -12
+gk_MasterOutput_level init -16
 gS_MasterOutput_filename init ""
 ; Tempo so last written note-off (beat 226) falls at 9:00; file ends +8 s.
 gi_Justly_tempo init 25.111111
@@ -99,7 +99,7 @@ gi_Justly_canon_legato init 1.5
 ; Beat where section 2 / flute canon must be silent (G# reverse-pivot hold).
 gi_Justly_canon_end init 147
 ; Canon voices only (ZakianFlute): section trim vs accomp/final section.
-gi_Justly_canon_section_db init -5.0
+gi_Justly_canon_section_db init -4.0
 ; Voice ladder (dB): each lower accomp voice +2 vs the one above (alto = 0).
 ; Cantus is +gi_Justly_cantus_db above alto. Canon p11 vs top voice matches
 ; accomp vs cantus: (6/4/2/0) − 3 → +3/+1/−1/0.
@@ -114,15 +114,15 @@ gi_Justly_pan_bass init 0.185185
 gi_Justly_pan_bari init 0.342593
 gi_Justly_pan_tenor init 0.657407
 gi_Justly_pan_alto init 0.814815
-; Pre-reverb send lowpass (Hz): unload distort aliases before the tank.
-gi_Swirl_pre_reverb_lp init 4200
-gi_Flute_pre_reverb_lp init 6000
-; Milder distort drive than drone.csd's 0.125 (less grit on mid/high notes).
-gi_Swirl_distort_drive init 0.08
-
-; Same harmonic skeleton as drone.csd f1 / f2; 6th partial eased (was 2).
-gi_Swirl_harm ftgen 0, 0, 65536, 10, 3, 0, 0, 1, 0, 1
-gi_Swirl_distort ftgen 0, 0, 65536, 13, 1, 1, 0, 2, 0, 1
+; Pre-reverb send lowpass (Hz): unload alias energy before the tank.
+gi_Swirl_pre_reverb_lp init 3200
+gi_Flute_pre_reverb_lp init 4200
+; Soft distort drive (was 0.08); less grit / foldover on mid-high notes.
+gi_Swirl_distort_drive init 0.04
+; Softened harmonic skeleton (fewer high partials before distort).
+gi_Swirl_harm ftgen 0, 0, 65536, 10, 3, 0, 0, 0.7, 0, 0.35
+; Softer Chebyshev transfer (was 13,1,1,0,2,0,1).
+gi_Swirl_distort ftgen 0, 0, 65536, 13, 1, 1, 0, 1.1, 0, 0.35
 ; From patches/ZakianFlute.inc (Lee Zakian / Michael Gogins).
 gi_ZakianFLute_f2  ftgen 0, 0, 16, -2, 40, 40, 80, 160, 320, 640, 1280, 2560, 5120, 10240, 10240
 gi_ZakianFlute_f26 ftgen 0, 0, 65537, -10, 2000, 489, 74, 219, 125, 9, 33, 5, 5
@@ -417,6 +417,15 @@ flute_end:
     a_filtered_envelope tonex a_declicking_envelope, 40, 4
     a_signal = a_signal * i_amplitude * a_filtered_envelope * k_gain
     a_signal *= 0.7 * 20000
+    ; Bandlimit dense wavetable partials (key-tracked) before the reverb send.
+    i_flute_lp = iHz * 8.0
+    if i_flute_lp > gi_Flute_pre_reverb_lp then
+        i_flute_lp = gi_Flute_pre_reverb_lp
+    endif
+    if i_flute_lp < 1200 then
+        i_flute_lp = 1200
+    endif
+    a_signal butterlp a_signal, i_flute_lp
     a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
     a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
     outleta "outleft", a_out_left
@@ -425,14 +434,15 @@ flute_end:
            nstrstr(p1), p1, p2, p3, p4, p5, p7, active(p1)
 endin
 
-gk_Blower_grainDensity init 40
-gk_Blower_grainDuration init 0.2
-gk_Blower_grainAmplitudeRange init 100
-gk_Blower_grainFrequencyRange init 3
-gk_Blower_level init 0
+gk_Blower_grainDensity init 28
+gk_Blower_grainDuration init 0.16
+gk_Blower_grainAmplitudeRange init 80
+gk_Blower_grainFrequencyRange init 2
+gk_Blower_level init 1.5
 gk_Blower_midi_dynamic_range init 127
-gi_Blower_grtab ftgen 0, 0, 65537, 10, 1, .3, .1, 0, .2, .02, 0, .1, .04
-gi_Blower_wintab ftgen 0, 0, 65537, 10, 1, 0, .5, 0, .33, 0, .25, 0, .2, 0, .167
+; Softer grain spectrum (drop upper partials that fold under grain jitter).
+gi_Blower_grtab ftgen 0, 0, 65537, 10, 1, .22, .06, 0, .08
+gi_Blower_wintab ftgen 0, 0, 65537, 10, 1, 0, .4, 0, .2
 instr Blower
 ;////////////////////////////////////////////
 ; Original by Hans Mikelson.
@@ -492,7 +502,15 @@ xtratim i_attack + i_release
 a_declicking linsegr 0, i_attack, 1, i_sustain, 1, i_release, 0
 a_signal = a_signal * i_amplitude * a_declicking * k_gain
 ; Matched to ZakianFlute: 12.88 dB above the shared 0.7*20000 scale.
-a_signal *= 61692.18
+a_signal *= 70000
+i_blower_lp = ifqc * 6.0
+if i_blower_lp > 3500 then
+    i_blower_lp = 3500
+endif
+if i_blower_lp < 900 then
+    i_blower_lp = 900
+endif
+a_signal butterlp a_signal, i_blower_lp
 a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
 a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
 outleta "outleft", a_out_left
@@ -502,14 +520,15 @@ prints "%-24s i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d\n", nstrstr(p
 ;;printks "Blower         i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d l%9.4f r%9.4f\n", 1, p1, p2, p3, p4, p5, p7, active(p1), dbamp(rms(a_out_left)), dbamp(rms(a_out_right))
 endin
 
-gk_ChebyshevMelody_level init 0
+gk_ChebyshevMelody_level init 1.5
 gi_ChebyshevMelody_attack init 0.003
 gi_ChebyshevMelody_release init 0.01
 gk_ChebyshevMelody_midi_dynamic_range init 127
-gk_ChebyshevMelody_level init 0
-gi_ChebyshevMelody_chebyshev ftgen 0, 0, 65537, -7, -1, 150, 0.1, 110, 0, 252, 0
+gk_ChebyshevMelody_level init 1.5
+; Softer waveshape transfer + fewer driver partials (anti-alias).
+gi_ChebyshevMelody_chebyshev ftgen 0, 0, 65537, -7, -1, 180, 0.08, 140, 0, 180, 0
 gi_ChebyshevMelody_sine ftgen 0, 0, 65537, 10, 1
-gi_ChebyshevMelody_cook3 ftgen 0, 0, 65537, 10, 1, .4, 0.2, 0.1, 0.1, .05
+gi_ChebyshevMelody_cook3 ftgen 0, 0, 65537, 10, 1, .28, 0.1, 0.04, 0.015
 instr ChebyshevMelody
 ;/////////////////////////////////////////////////////
 ; Original by Jon Nelson.
@@ -559,24 +578,34 @@ ak1 = ak2 * ak1
 ; Amplitude envelope.
 ak10 expseg 0.0001, iattack, 1.0, isustain, 0.8, irelease, .0001
 ak10 = (ak10 - .0001)
-; Power to partials.
-k20 linseg 1.485, iattack, 1.5, (i_sustain + irelease), 1.485
+; Power to partials (lower FM index to cut sideband aliasing).
+k20 linseg 1.05, iattack, 1.12, (i_sustain + irelease), 1.05
 ; a1-3 are for cheby with p6=1-4
 a1 poscil ak1, k100 - .25, gi_ChebyshevMelody_cook3
+; Bandlimit the driver before the waveshape table.
+a1 butterlp a1, limit(iHz * 6.0, 900, 6000)
 ; Tables a1 to fn13, others normalize,
 a2 tablei a1, ip6, 1, .5
 a3 balance a2, a1
-; Try other waveforms as well.
+; Milder FM carrier mix; more sine foundation.
 a4 foscili 1, k100 + .04, 1, 2.000, k20, gi_ChebyshevMelody_sine
 a5 poscil 1, k100, gi_ChebyshevMelody_sine
-a6 = ((a3 * .1) + (a4 * .1) + (a5 * .8)) * ak10
+a6 = ((a3 * .08) + (a4 * .06) + (a5 * .86)) * ak10
 a7 comb a6, .5, 1 / i1
-a8 = (a6 * .9) + (a7 * .1)
+a8 = (a6 * .92) + (a7 * .08)
 asignal balance a8, a1
 a_declicking linsegr 0, gi_ChebyshevMelody_attack, 1, i_sustain, 1, gi_ChebyshevMelody_release, 0
 a_signal = asignal * i_amplitude * a_declicking * k_gain
 ; Matched to ZakianFlute's sustained level: 14.59 dB above the shared 0.7*20000 scale.
-a_signal *= 75130.56
+a_signal *= 82000
+i_cml_lp = iHz * 7.0
+if i_cml_lp > gi_Flute_pre_reverb_lp then
+    i_cml_lp = gi_Flute_pre_reverb_lp
+endif
+if i_cml_lp < 1000 then
+    i_cml_lp = 1000
+endif
+a_signal butterlp a_signal, i_cml_lp
 a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
 a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
 outleta "outleft", a_out_left
@@ -586,17 +615,17 @@ prints "%-24s i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d\n", nstrstr(p
 ;printks "ChebyshevMelody i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d l%9.4f r%9.4f\n", .1, p1, p2, p3, p4, p5, p7, active(p1), dbamp(rms(a_out_left)), dbamp(rms(a_out_right))
 endin
 
-gk_ChebyshevPoly_level init 0
-gk_ChebyshevPoly_Coefficient1 init .5
-gk_ChebyshevPoly_Coefficient2 init 1
+gk_ChebyshevPoly_level init 2.0
+gk_ChebyshevPoly_Coefficient1 init .55
+gk_ChebyshevPoly_Coefficient2 init .95
 gk_ChebyshevPoly_Coefficient3 init 0
-gk_ChebyshevPoly_Coefficient4 init .1
-gk_ChebyshevPoly_Coefficient5 init .01
-gk_ChebyshevPoly_Coefficient6 init .01
-gk_ChebyshevPoly_Coefficient7 init .01
-gk_ChebyshevPoly_Coefficient8 init .1
-gk_ChebyshevPoly_Coefficient9 init .01
-gk_ChebyshevPoly_Coefficient10 init .05
+gk_ChebyshevPoly_Coefficient4 init .05
+gk_ChebyshevPoly_Coefficient5 init .008
+gk_ChebyshevPoly_Coefficient6 init .005
+gk_ChebyshevPoly_Coefficient7 init .004
+gk_ChebyshevPoly_Coefficient8 init .03
+gk_ChebyshevPoly_Coefficient9 init .004
+gk_ChebyshevPoly_Coefficient10 init .015
 gi_ChebyshevPoly_attack init 0.003
 gi_ChebyshevPoly_release init 0.01
 gk_ChebyshevPoly_midi_dynamic_range init 127
@@ -634,11 +663,20 @@ endif
 aenvelope transegr 0.0, iattack / 2.0, 2.5, i_amplitude / 2.0, iattack / 2.0, -2.5, i_amplitude, i_sustain, 0.0, i_amplitude, idecay / 2.0, 2.5, i_amplitude / 2.0, idecay / 2.0, -2.5, 0.
 a_signal poscil3 1, i_frequency, gi_ChebyshevPoly_sine
 a_signal chebyshevpoly a_signal, 0, gk_ChebyshevPoly_Coefficient1, gk_ChebyshevPoly_Coefficient2, gk_ChebyshevPoly_Coefficient3, gk_ChebyshevPoly_Coefficient4, gk_ChebyshevPoly_Coefficient5, gk_ChebyshevPoly_Coefficient6, gk_ChebyshevPoly_Coefficient7, gk_ChebyshevPoly_Coefficient8, gk_ChebyshevPoly_Coefficient9, gk_ChebyshevPoly_Coefficient10
+; Key-tracked LP after polynomial waveshaping.
+i_cpoly_lp = i_frequency * 6.5
+if i_cpoly_lp > gi_Flute_pre_reverb_lp then
+    i_cpoly_lp = gi_Flute_pre_reverb_lp
+endif
+if i_cpoly_lp < 900 then
+    i_cpoly_lp = 900
+endif
+a_signal butterlp a_signal, i_cpoly_lp
 a_signal *= aenvelope
 a_declicking linsegr 0, gi_ChebyshevPoly_attack, 1, i_sustain, 1, gi_ChebyshevPoly_release, 0
 a_signal = a_signal * i_amplitude * a_declicking * k_gain
 ; Matched to ZakianFlute: 21.73 dB above the shared 0.7*20000 scale.
-a_signal *= 170892.61
+a_signal *= 190000
 a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
 a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
 outleta "outleft", a_out_left
@@ -648,7 +686,7 @@ prints "%-24s i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d\n", nstrstr(p
 ;;printks "ChebyshevPoly i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d l%9.4f r%9.4f\n", 1, p1, p2, p3, p4, p5, p7, active(p1), dbamp(rms(a_out_left)), dbamp(rms(a_out_right))
 endin
 
-gk_FMModulatedChorus_level init 0
+gk_FMModulatedChorus_level init 1.5
 gi_FMModulatedChorus_attack init 0.003
 gi_FMModulatedChorus_release init 0.01
 gk_FMModulatedChorus_midi_dynamic_range init 127
@@ -679,14 +717,15 @@ i_normalization = ampdb(-i_level_correction) / 2
 i_amplitude = ampdb(i_midi_velocity) * i_normalization
 k_gain = ampdb(gk_FMModulatedChorus_level)
 
-i_modr_start = 0.3
-i_modr_end = 2.2
+i_modr_start = 0.25
+i_modr_end = 1.35
 ; shift it.
 ishift = 4.0 / 12000
 ; convert parameter 5 to oct.
 ioct = i_midi_key
 akadsr linsegr 0, gi_FMModulatedChorus_attack, 1, i_sustain, 1, gi_FMModulatedChorus_release, 0
-akmodi linseg 0, gi_FMModulatedChorus_attack, 5, i_sustain, 2, gi_FMModulatedChorus_release, 0
+; Lower peak index (was 5→2) to shrink FM sideband aliases.
+akmodi linseg 0, gi_FMModulatedChorus_attack, 2.4, i_sustain, 1.1, gi_FMModulatedChorus_release, 0
 ; r moves from i_modr_start to i_modr_end in p3 secs.
 akmodr linseg i_modr_start, i_sustain, i_modr_end
 a1 = akmodi * (akmodr - 1 / akmodr) / 2
@@ -708,7 +747,15 @@ a_signal = asignal * i_amplitude
 a_declicking linsegr 0, gi_FMModulatedChorus_attack, 1, i_sustain, 1, gi_FMModulatedChorus_release, 0
 a_signal = a_signal * i_amplitude * a_declicking * k_gain
 ; Matched to ZakianFlute: 30.40 dB above the shared 0.7*20000 scale.
-a_signal *= 463379.50
+a_signal *= 520000
+i_fm_lp = i_frequency * 7.0
+if i_fm_lp > gi_Flute_pre_reverb_lp then
+    i_fm_lp = gi_Flute_pre_reverb_lp
+endif
+if i_fm_lp < 1000 then
+    i_fm_lp = 1000
+endif
+a_signal butterlp a_signal, i_fm_lp
 a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
 a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
 outleta "outleft", a_out_left
@@ -721,7 +768,7 @@ endin
 gk_Shiner_midi_dynamic_range init 127
 gk_Shiner_attack init .0125
 gk_Shiner_release init .0125
-gk_Shiner_level init 0.5
+gk_Shiner_level init 2.0
 instr Shiner
 i_instrument = p1
 i_time = p2
@@ -746,13 +793,22 @@ isustain = p3 - i(gk_Shiner_attack)
 xtratim iattack + idecay
 kenvelope transeg 0.0, iattack / 2.0, 1.5, i_amplitude / 2.0, iattack / 2.0, -1.5, i_amplitude, isustain, 0.0, i_amplitude, idecay / 2.0, 1.5, i_amplitude / 2.0, idecay / 2.0, -1.5, 0
 ihertz = cpsmidinn(i_midi_key)
-gk_Harmonics = 1 * 20
-asignal vco2 kenvelope * 4, ihertz, 12
+gk_Harmonics = 1 * 8
+; vco2 triangle is already band-limited; still key-track LP after.
+asignal vco2 kenvelope * 3.2, ihertz, 12
 kgain = ampdb(gk_Shiner_level) * .5
 adamping linseg 0, 0.03, 1, p3 - 0.1, 1, 0.07, 0
 a_signal = asignal * kgain * adamping
 ; Matched to ZakianFlute's sustained level: 10.65 dB above the shared 0.7*20000 scale.
-a_signal *= 47700.86
+a_signal *= 52000
+i_shiner_lp = ihertz * 8.0
+if i_shiner_lp > 4500 then
+    i_shiner_lp = 4500
+endif
+if i_shiner_lp < 1100 then
+    i_shiner_lp = 1100
+endif
+a_signal butterlp a_signal, i_shiner_lp
 a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
 a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
 outleta "outleft", a_out_left
@@ -760,7 +816,7 @@ outleta "outright", a_out_right
 prints "%-24s i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d\n", nstrstr(p1), p1, p2, p3, p4, p5, p7, active(p1)
 endin
 
-gk_FilteredSines_level init 0
+gk_FilteredSines_level init 1.5
 gi_FilteredSines_attack init 1
 gi_FilteredSines_release init 1
 instr FilteredSines
@@ -787,7 +843,8 @@ iattack init gi_FilteredSines_attack
 isustain init p3
 irelease init gi_FilteredSines_release
 idb = 1.5
-ibergeman ftgenonce 0, 0, 65537, 10, .28, 1, .74, .66, .78, .48, .05, .33, 0.12, .08, .01, .54, 0.19, .08, .05, 0.16, .01, 0.11, .3, .02, 0.2 ; Bergeman f1
+; Truncate upper Bergeman partials that alias under bp sweeps.
+ibergeman ftgenonce 0, 0, 65537, 10, .28, 1, .55, .4, .35, .2, .04, .12, 0.05
 ip5 = ibergeman
 ip3 = 5.0
 ip6 = 0.9
@@ -827,7 +884,15 @@ i_release = 0.01
 a_declicking linsegr 0, i_attack, 1, i_sustain, 1, i_release, 0
 a_signal = a_signal * i_amplitude * a_declicking * k_gain * 1.88
 ; Matched to ZakianFlute's sustained level: 32.18 dB above the shared 0.7*20000 scale.
-a_signal *= 569260.75
+a_signal *= 620000
+i_fs_lp = i_frequency * 6.0
+if i_fs_lp > 4000 then
+    i_fs_lp = 4000
+endif
+if i_fs_lp < 800 then
+    i_fs_lp = 800
+endif
+a_signal butterlp a_signal, i_fs_lp
 a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
 a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
 outleta "outleft", a_out_left
@@ -836,17 +901,17 @@ outleta "outright", a_out_right
 prints "%-24s i %9.4f t %9.4f d %9.4f k %9.4f v %9.4f p %9.4f #%3d\n", nstrstr(p1), p1, p2, p3, p4, p5, p7, active(p1)
 endin
 
-gk_Droner_partial1 init .5
-gk_Droner_partial2 init .05
-gk_Droner_partial3 init .1
-gk_Droner_partial4 init .2
-gk_Droner_partial5 init .1
+gk_Droner_partial1 init .55
+gk_Droner_partial2 init .04
+gk_Droner_partial3 init .08
+gk_Droner_partial4 init .1
+gk_Droner_partial5 init .04
 gk_Droner_partial6 init 0
 gk_Droner_partial7 init 0
 gk_Droner_partial8 init 0
 gk_Droner_partial9 init 0
 gk_Droner_partial10 init 0
-gk_Droner_level init 0
+gk_Droner_level init 2.5
 gi_Droner_waveform init 0
 instr Droner
 i_instrument = p1
@@ -881,7 +946,7 @@ xtratim iattack + idecay
 isustain = p3
 aenvelope transegr 0.0, iattack / 2.0, 1.5, 1 / 2.0, iattack / 2.0, -1.5, 1, isustain, 0.0, 1, idecay / 2.0, 1.5, 1 / 2.0, idecay / 2.0, -1.5, 0
 ihertz = cpsmidinn(i_midi_key)
-isine ftgenonce 0, 0, 65537, 10, 1, 0, .02
+isine ftgenonce 0, 0, 65537, 10, 1, 0, .01
 if iwaveform == 0 goto i_waveform_0
 if iwaveform == 1 goto i_waveform_1
 if iwaveform == 2 goto i_waveform_2
@@ -895,11 +960,20 @@ i_waveform_2:
 asignal vco2 1, ihertz, 12 ; triangle
 i_waveform_endif:
 asignal chebyshevpoly asignal, 0, k1, k2, k3, k4, k5, k6, k7, k8, k9, k10
+; Key-tracked LP after chebyshevpoly (and after vco2 paths).
+i_droner_lp = ihertz * 6.0
+if i_droner_lp > gi_Flute_pre_reverb_lp then
+    i_droner_lp = gi_Flute_pre_reverb_lp
+endif
+if i_droner_lp < 800 then
+    i_droner_lp = 800
+endif
+asignal butterlp asignal, i_droner_lp
 adeclicking linsegr 0, .004, 1, p3 - .014, 1, .1, 0
 a_signal = asignal * adeclicking
 a_signal = a_signal * i_amplitude * k_gain * 1.4
 ; Matched to ZakianFlute's sustained level: 7.31 dB above the shared 0.7*20000 scale.
-a_signal *= 32479.02
+a_signal *= 38000
 a_signal butterlp a_signal, gi_Flute_pre_reverb_lp
 a_out_left, a_out_right pan2 a_signal, k_space_left_to_right
 outleta "outleft", a_out_left
@@ -936,9 +1010,19 @@ instr SwirlPad
     endif
     kenvelope transeg 0.0, iattack, 0.0, iamp, isustain, 0.0, iamp, idecay, 0.0, 0.0
     asignal poscil3 kenvelope, i_frequency, gi_Swirl_harm
+    ; Bandlimit before distort so foldover cannot invent new partials.
+    i_swirl_pre = i_frequency * 5.5
+    if i_swirl_pre > 5000 then
+        i_swirl_pre = 5000
+    endif
+    if i_swirl_pre < 700 then
+        i_swirl_pre = 700
+    endif
+    asignal butterlp asignal, i_swirl_pre
     asignal distort asignal, gi_Swirl_distort_drive, gi_Swirl_distort
     ; Unload waveshape / alias energy before the shared reverb send.
     asignal butterlp asignal, gi_Swirl_pre_reverb_lp
+    asignal butterlp asignal, limit(i_frequency * 8.0, 900, gi_Swirl_pre_reverb_lp)
     aleft, aright pan2 asignal, ipan
     outleta "outleft", aleft
     outleta "outright", aright
