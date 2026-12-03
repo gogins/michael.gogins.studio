@@ -72,7 +72,8 @@ gk_MasterOutput_level chnexport "gk_MasterOutput_level", 3
 gS_MasterOutput_filename chnexport "gS_MasterOutput_filename", 3
 
 ; Level is dB relative to drone.csd's ampdb(velocity) drive (velocity ~60).
-gk_SwirlPad_level init 1.0
+; +26.5 dB so sections 1 and 3 match the loudness of section 2's entrance.
+gk_SwirlPad_level init 27.5
 ; Canon flutes +4 dB (same boost previously on FMBell).
 gk_ZakianFlute_midi_dynamic_range init 20
 gk_ZakianFlute_level init -2.5
@@ -83,8 +84,8 @@ gi_ZakianFLute_space_left_to_front init 0.5
 gk_DroneField_feedback init 0.9
 gk_DroneField_wet init 0.8
 gk_DroneField_frequency_cutoff init 4800
-; Headroom for many overlapping voices (drone.csd uses only ~3 at once).
-gk_MasterOutput_level init -16
+; Headroom for many overlapping voices; set so piece peak is about -6 dBFS.
+gk_MasterOutput_level init -9
 gS_MasterOutput_filename init ""
 ; Tempo so last written note-off (beat 226) falls at 9:00; file ends +8 s.
 gi_Justly_tempo init 25.111111
@@ -219,8 +220,8 @@ instr MasterOutput
     a_output_left = aleft * k_gain
     a_output_right = aright * k_gain
     outs a_output_left, a_output_right
-    ; fout in float; scale 0dbfs=20000 peak toward ~-3 dBFS float files.
-    i_amplitude_adjustment = ampdbfs(-3) / 20000
+    ; fout in float; scale 0dbfs=20000 peak toward ~-6 dBFS float files.
+    i_amplitude_adjustment = ampdbfs(-6) / 20000
     i_filename_length strlen gS_MasterOutput_filename
     if i_filename_length > 0 then
         prints sprintf("Output filename: %s\n", gS_MasterOutput_filename)

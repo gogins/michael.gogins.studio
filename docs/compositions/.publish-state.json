@@ -2,7 +2,7 @@
   "files": {
     "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-manifest.json": {
       "kind": "manifest",
-      "sha256": "6ce16c87eb5c9d50cc13753d57a4d6a1901a07b9b394ac6e5750f145cfed6d04",
+      "sha256": "10f4a8551c997f77572665972e6a0b89b80b4669d5dbfee827817be44edf3e46",
       "source": "music/ai-compositions/Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-manifest.json"
     },
     "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-prompt-001.md": {
@@ -45,9 +45,14 @@
       "sha256": "1ac4e84a8694345531c865775e9b31647bc69bc2387fd8c30c1240faaac4c133",
       "source": "music/ai-compositions/Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-prompt-008.md"
     },
+    "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-prompt-009.md": {
+      "kind": "prompts",
+      "sha256": "5c46a2e2ce3394ecc82110e6ec769d45cf3a77e6de1d44f653a55d218ed04612",
+      "source": "music/ai-compositions/Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1-prompt-009.md"
+    },
     "Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1.csd": {
       "kind": "csd",
-      "sha256": "41d475ab032189dd54515fb14af7d52956bca3b3042d7e99b3e2788bda6c30d6",
+      "sha256": "23e11bcdcd5531bc342b3cc96f7f9bb0f34cbe8a1a54f8961fb0e6c189befd14",
       "source": "music/ai-compositions/Sanguinisque_pretiosi_1/Sanguinisque_pretiosi_1.csd"
     },
     "Sanguinisque_pretiosi_1/version-0001/Sanguinisque_pretiosi_1-manifest.json": {
@@ -259,6 +264,56 @@
       "kind": "csd",
       "sha256": "1111ae3c7b6f5e98248101381ef1e88ad5b3bc767784416a7d74a8c35b3c660d",
       "source": "music/ai-compositions/Sanguinisque_pretiosi_1/version-0007/Sanguinisque_pretiosi_1.csd"
+    },
+    "Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-manifest.json": {
+      "kind": "manifest",
+      "sha256": "6ce16c87eb5c9d50cc13753d57a4d6a1901a07b9b394ac6e5750f145cfed6d04",
+      "source": "music/ai-compositions/Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-manifest.json"
+    },
+    "Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-001.md": {
+      "kind": "prompts",
+      "sha256": "8361761edfe478b8240378e18d039df7365ab5dc9c546764b70f6166c0853a92",
+      "source": "music/ai-compositions/Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-001.md"
+    },
+    "Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-002.md": {
+      "kind": "prompts",
+      "sha256": "bdd682b83a0224c0e96e816134910a1d0ce6466e7db126c638cb2b2cde6be107",
+      "source": "music/ai-compositions/Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-002.md"
+    },
+    "Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-003.md": {
+      "kind": "prompts",
+      "sha256": "e794da462b97efddf151e5c8a3cae698aa991cf51f8c80a0893cb500cc080881",
+      "source": "music/ai-compositions/Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-003.md"
+    },
+    "Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-004.md": {
+      "kind": "prompts",
+      "sha256": "6e024caae661bcf03bcbbccb1ea5f3af1cdcd3ee44dba616148aca2c83213bcd",
+      "source": "music/ai-compositions/Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-004.md"
+    },
+    "Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-005.md": {
+      "kind": "prompts",
+      "sha256": "7d2bc346b7a190999dfae4ac6d628dd65ed304131cc8598ebbdb1515e5da98b8",
+      "source": "music/ai-compositions/Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-005.md"
+    },
+    "Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-006.md": {
+      "kind": "prompts",
+      "sha256": "340d6969c74d1eb2f6bc85552858533cf48d499b3061a1b2bfdfe67d8f1dae6f",
+      "source": "music/ai-compositions/Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-006.md"
+    },
+    "Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-007.md": {
+      "kind": "prompts",
+      "sha256": "273b6de9431ddeb331a6ff6c31d3b8e4d926c8d345c5c6d01e2378c9de910766",
+      "source": "music/ai-compositions/Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-007.md"
+    },
+    "Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-008.md": {
+      "kind": "prompts",
+      "sha256": "1ac4e84a8694345531c865775e9b31647bc69bc2387fd8c30c1240faaac4c133",
+      "source": "music/ai-compositions/Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1-prompt-008.md"
+    },
+    "Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1.csd": {
+      "kind": "csd",
+      "sha256": "41d475ab032189dd54515fb14af7d52956bca3b3042d7e99b3e2788bda6c30d6",
+      "source": "music/ai-compositions/Sanguinisque_pretiosi_1/version-0008/Sanguinisque_pretiosi_1.csd"
     }
   },
   "schema": "ai-composition-studio/publish-state/1"

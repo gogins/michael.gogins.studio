@@ -1,4 +1,4 @@
-Render of Sanguinisque_pretiosi_1 started 2026-12-02T13:32:19Z
+Render of Sanguinisque_pretiosi_1 started 2026-12-03T09:00:24Z
 
 $ csound --syntax-check-only Sanguinisque_pretiosi_1.csd
 Reading CSD file:  Sanguinisque_pretiosi_1.csd
@@ -45,14 +45,14 @@ instr Melody uses instrument number 13
 instr CanonVoice uses instrument number 14
 instr AccompWithCantus uses instrument number 15
 	 ...done
-Elapsed time at end of code compilation: real: 0.024s, CPU: 0.024s
+Elapsed time at end of code compilation: real: 0.018s, CPU: 0.018s
 Syntax check completed.
 		   overall amps:      0        0  
-Elapsed time at end of performance: real: 0.024s, CPU: 0.024s
+Elapsed time at end of performance: real: 0.018s, CPU: 0.018s
 --Csound version 7.0 (double samples) Dec  2 2026
 [commit: 891a1d2bbce5a3e4701d89bc4420282fea709bcc]
 
-[exit 0; 0.038 s]
+[exit 0; 0.026 s]
 
 $ csound -d -W -3 -o <temporary>/Sanguinisque_pretiosi_1.wav Sanguinisque_pretiosi_1.csd
 Reading CSD file:  Sanguinisque_pretiosi_1.csd
@@ -99,7 +99,7 @@ instr Melody uses instrument number 13
 instr CanonVoice uses instrument number 14
 instr AccompWithCantus uses instrument number 15
 	 ...done
-Elapsed time at end of code compilation: real: 0.022s, CPU: 0.022s
+Elapsed time at end of code compilation: real: 0.018s, CPU: 0.018s
 displays suppressed
 sr = 48000.0, kr = 4800.000, ksmps = 10
 0dBFS level = 20000.0, A4 tuning = 440.0
@@ -108,7 +108,7 @@ writing 1536-byte blks of 24bit ints to <temporary>/Sanguinisque_pretiosi_1.wav 
 SECTION 1:
 DroneField               i    1.0000 t    0.0000 d   -1.0000 k    0.0000 v    0.0000 p    0.0000 #  1
 MasterOutput             i    2.0000 t    0.0000 d   -1.0000 k    0.0000 v    0.0000 p    0.0000 #  1
-Master gain: 0.158489
+Master gain: 0.354813
 SwirlPad                 i   11.0000 t    3.5841 d   13.3805 k   64.0000 v   66.0000 p    0.5000 #  1
 SwirlPad                 i   11.0000 t    3.5841 d   13.3805 k   28.0000 v   69.0000 p    0.1852 #  2
 SwirlPad                 i   11.0000 t    3.5841 d   31.2301 k   35.0196 v   67.0000 p    0.3426 #  3
@@ -631,14 +631,14 @@ SwirlPad                 i   11.0000 t  522.0796 d   24.4204 k   28.0000 v   70.
 end of Performance
 512 1536 sample blks of 24bit ints written to <temporary>/Sanguinisque_pretiosi_1.wav (WAV)
 inactive allocs returned to freespace
-		   overall amps:   -13.77   -12.99
-Elapsed time at end of performance: real: 16.619s, CPU: 16.616s
+		   overall amps:    -6.77    -5.99
+Elapsed time at end of performance: real: 16.336s, CPU: 16.335s
 
-[exit 0; 16.643 s]
+[exit 0; 16.347 s]
 
-Audio: 548.0 s, 2 ch, 48000 Hz, 24-bit pcm; peak -12.99 dBFS, RMS -33.25 dBFS, 0 clipped samples
+Audio: 548.0 s, 2 ch, 48000 Hz, 24-bit pcm; peak -5.99 dBFS, RMS -22.68 dBFS, 0 clipped samples
 
-Browser engine (@csound/browser 7.0.0): {"channels": 2, "checked": true, "compiled": true, "csound_version": "7.0", "duration_seconds": 548, "errors": [], "performed": true, "playable": true, "realtime_factor": 25.9, "runtime_errors": 0, "sample_rate": 48000, "seconds": 21.544, "started": true}
+Browser engine (@csound/browser 7.0.0): {"channels": 2, "checked": true, "compiled": true, "csound_version": "7.0", "duration_seconds": 548, "errors": [], "performed": true, "playable": true, "realtime_factor": 26.7, "runtime_errors": 0, "sample_rate": 48000, "seconds": 20.795, "started": true}
 SwirlPad                 i   11.0000 t  517.3009 d   10.8717 k   28.0000 v   66.0000 p    0.1852 # 13
 SwirlPad                 i   11.0000 t  519.6903 d   10.8717 k   62.1760 v   64.9500 p    0.5000 # 12
 SwirlPad                 i   11.0000 t  519.6903 d   10.8717 k   28.0000 v   65.0000 p    0.1852 # 13
@@ -647,11 +647,11 @@ SwirlPad                 i   11.0000 t  522.0796 d   24.4204 k   28.0000 v   70.
 end of Performance
 resetting Csound instance
 inactive allocs returned to freespace
-		   overall amps:   -13.77   -12.99
-Elapsed time at end of performance: real: 21.000s, CPU: 4.112s
+		   overall amps:    -6.77    -5.99
+Elapsed time at end of performance: real: 20.000s, CPU: 3.418s
 		   overall amps:      0.0
 Elapsed time at end of performance: real: 0.000s, CPU: 0.000s
 
-Render finished 2026-12-02T13:33:00Z: ok
+Render finished 2026-12-03T09:01:05Z: ok
 warning: no General MIDI notes. A note needs p4 (key) and p5 (velocity); mark a program with '; gm INSTR PROGRAM' or '; gm INSTR drums'.
 warning: <CsOptions> names an audio output; it is ignored: the studio renders to a temporary file and the player plays in real time. Leave the output out of <CsOptions>
