@@ -1,4 +1,4 @@
-# csound-extended WebAssembly Examples
+# WebAssembly Examples
 
 Michael Gogins<br>
 https://github.com/gogins<br>
@@ -6,9 +6,13 @@ http://michaelgogins.tumblr.com
 
 ## Introduction
 
-These are examples demonstrating some of the capabilities of Csound for 
-WebAssembly from the csound-extended repository. These examples should run 
-from your Web browser without requiring an installation of Csound.
+These pages demonstrate Csound and CsoundAC in the browser. Browser Csound
+comes from [`@csound/browser`](https://github.com/csound/csound/tree/main/csound/browser).
+CsoundAC comes from [csound-ac-wasm](https://github.com/gogins/csound-ac-wasm).
+The pages should run without a native installation of Csound.
+
+Some older pages still load `CsoundAudioNode.js`. New pages should use
+`@csound/browser` for Csound.
 
 [cmask.html](https://gogins.github.io/csound-examples/cmask.html)
 
@@ -24,7 +28,7 @@ Demonstrates duplex audio input and output in Csound using WebAudio.
 
 [minimal.html](https://gogins.github.io/csound-examples/minimal.html)
 
-Minimal working example for the WebAssembly build of Csound.
+Older minimal example for a browser Csound build.
 
 [player.html](https://gogins.github.io/csound-examples/player.html)
 

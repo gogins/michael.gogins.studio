@@ -7,7 +7,7 @@ Use a consistent toolkit on both macOS and Linux. This should be as small as pos
 
  - The studio should include Visual Studio Code, Audacity, ffmpeg, sox, Reaper, MuseScore, and TexLive. Any number of plugins for these tools is permitted.
 
- - From my own software, the studio should include Csound, csound-ac including the playpen.py utility, cloud-5, csound-wasm, csound-node, csound-vst3-opcodes, and  csound-cxx-opcodes.
+ - From my own software, the studio should include Csound, csound-ac including the playpen.py utility, cloud-5, csound-ac-wasm, csound-node, csound-vst3-opcodes, and  csound-cxx-opcodes.
 
  - Each new piece should be started in its own subdirectory of michael.gogins.studio/music. The title of the piece, the name of this subdirectory, the basename of the composition code, and the basename of the output soundfile should be exactly the same. The filepath of the composition file should be embedded in the metadata of the output soundfile. As far as possible, the piece should consist of one source code file (.csd, .html, .py, .cpp).
  
