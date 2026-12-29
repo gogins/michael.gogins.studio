@@ -3,7 +3,7 @@
 # for a Cursor Cloud Agent or any other Linux machine:
 #
 #   Csound 7 (from source), CsoundAC with its Python bindings (from source),
-#   the CsoundAC WebAssembly build (from a csound-wasm release), Node.js,
+#   the CsoundAC WebAssembly build (from a csound-ac-wasm release), Node.js,
 #   Node.js, and a C++ toolchain.
 #
 # STATUS: this script has NOT been run on Linux. It was written on macOS,
@@ -28,7 +28,7 @@
 #   STUDIO_INSTALL_STEPS steps to run          (default: "packages csound csoundac wasm env")
 #   CSOUND_REPO, CSOUND_REF          Csound repository and branch, tag or commit
 #   CSOUNDAC_REPO, CSOUNDAC_REF      CsoundAC repository and branch, tag or commit
-#   CSOUND_WASM_REPO, CSOUND_WASM_RELEASE, CSOUND_WASM_ASSET   csound-wasm release
+#   CSOUND_WASM_REPO, CSOUND_WASM_RELEASE, CSOUND_WASM_ASSET   csound-ac-wasm release
 #   STUDIO_JOBS          parallel build jobs   (default: number of processors)
 #
 # With no *_REF the default branch of each repository is built, as the
@@ -46,9 +46,9 @@ CSOUND_REPO=${CSOUND_REPO:-https://github.com/csound/csound.git}
 CSOUND_REF=${CSOUND_REF:-}
 CSOUNDAC_REPO=${CSOUNDAC_REPO:-https://github.com/gogins/csound-ac.git}
 CSOUNDAC_REF=${CSOUNDAC_REF:-}
-CSOUND_WASM_REPO=${CSOUND_WASM_REPO:-gogins/csound-wasm}
+CSOUND_WASM_REPO=${CSOUND_WASM_REPO:-gogins/csound-ac-wasm}
 CSOUND_WASM_RELEASE=${CSOUND_WASM_RELEASE:-v4.1.2-beta}
-CSOUND_WASM_ASSET=${CSOUND_WASM_ASSET:-csound-wasm-4.0.0-beta.zip}
+CSOUND_WASM_ASSET=${CSOUND_WASM_ASSET:-csound-ac-wasm-4.0.0-beta.zip}
 STUDIO_JOBS=${STUDIO_JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)}
 
 TOOLS_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -85,7 +85,7 @@ step_packages() {
     export DEBIAN_FRONTEND=noninteractive
     as_root apt-get update
     # The list of the CsoundAC Linux build, plus what the studio itself uses:
-    # Node.js (JavaScript generators and the player-engine check), unzip and curl
+    # Node.js (JavaScript generators and the browser-engine check), unzip and curl
     # (the WebAssembly release), libsamplerate and gettext (csound/BUILD.md).
     as_root apt-get install -y --no-install-recommends \
         git ca-certificates curl unzip \
@@ -143,8 +143,12 @@ step_wasm() {
     say "Fetching the CsoundAC WebAssembly build ($CSOUND_WASM_RELEASE)"
     local dir="$STUDIO_PREFIX/csound-wasm"
     local url="https://github.com/$CSOUND_WASM_REPO/releases/download/$CSOUND_WASM_RELEASE/$CSOUND_WASM_ASSET"
+    local old_url="https://github.com/gogins/csound-wasm/releases/download/$CSOUND_WASM_RELEASE/csound-wasm-4.0.0-beta.zip"
     mkdir -p "$dir" "$STUDIO_SOURCE_DIR"
-    curl --fail --location --retry 3 --output "$STUDIO_SOURCE_DIR/$CSOUND_WASM_ASSET" "$url"
+    if ! curl --fail --location --retry 3 --output "$STUDIO_SOURCE_DIR/$CSOUND_WASM_ASSET" "$url"; then
+        say "New csound-ac-wasm release asset not found; trying the former csound-wasm release"
+        curl --fail --location --retry 3 --output "$STUDIO_SOURCE_DIR/$CSOUND_WASM_ASSET" "$old_url"
+    fi
     # Only the two files the studio's Node loader needs.
     unzip -o -q "$STUDIO_SOURCE_DIR/$CSOUND_WASM_ASSET" CsoundAC.js CsoundAC.wasm -d "$dir"
     printf '%s %s\n' "$CSOUND_WASM_RELEASE" "$CSOUND_WASM_ASSET" > "$dir/RELEASE"

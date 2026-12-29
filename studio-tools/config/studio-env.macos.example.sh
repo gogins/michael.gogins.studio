@@ -1,7 +1,7 @@
 # Example environment for the AI composition studio on macOS.
 #
-# The studio finds Csound and Node.js on the PATH by itself, and the player's
-# @csound/browser engine under docs/studio/csound/. This file
+# The studio finds Csound and Node.js on the PATH by itself, and the browser
+# @csound/browser engine under studio-tools/js/csound/. This file
 # tells it where the optional parts are. Adjust the paths, then either source
 # it in your shell:
 #
@@ -25,8 +25,8 @@ export STUDIO_PYTHON="$HOME/venv/csound/bin/python"
 # The CsoundAC source checkout, used only to record its revision in manifests.
 export CSOUNDAC_SOURCE_DIR="$HOME/csound-ac"
 
-# CsoundAC.js and CsoundAC.wasm, from a csound-wasm build or release.
-export CSOUNDAC_WASM_DIR="$HOME/csound-wasm/dist"
+# CsoundAC.js and CsoundAC.wasm, from a csound-ac-wasm build or release.
+export CSOUNDAC_WASM_DIR="$HOME/csound-ac-wasm/dist"
 
 # For C++ generating programs (studio-cxx): CsoundAC, Csound, Boost and Eigen.
 _csoundac="$HOME/csound-ac/dist/csound-ac"

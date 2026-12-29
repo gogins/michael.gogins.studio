@@ -8,16 +8,15 @@ small piece in a temporary directory.
 | --- | --- | --- |
 | Python 3.9 or later, standard library | The tools themselves | yes |
 | Csound 7 (`csound` command) | Validation and rendering | yes, to render |
-| `@csound/browser` under `docs/studio/csound/` | Listening in the player, and the render-time playability check | yes for listening; install with `studio-tools/js/update-csound-browser.sh` |
+| `@csound/browser` under `studio-tools/js/csound/` | The render-time playability check | install with `studio-tools/js/update-csound-browser.sh` |
 | Python 3.12 with the CsoundAC module | Python generating programs | no |
 | Node.js | Render-time check that a piece performs in `@csound/browser`; JavaScript generators | recommended for the check; required for JS generators |
 | `CsoundAC.js` and `CsoundAC.wasm` | JavaScript generating programs that use CsoundAC | no |
 | C++17 compiler, CsoundAC headers and library, Boost, Eigen | C++ generating programs | no |
 | Git | Committing; the repository tests | no |
-| Chrome or Chromium | The browser test of the player | no |
+| Chrome or Chromium | Optional browser checks | no |
 
-The tools use no Python packages outside the standard library, and the
-player uses no JavaScript libraries.
+The tools use no Python packages outside the standard library.
 
 ## Configuration
 
@@ -26,7 +25,7 @@ Everything is found through environment variables, with sensible defaults:
 | Variable | Meaning | Default |
 | --- | --- | --- |
 | `STUDIO_CSOUND` | Csound executable | `csound` on the PATH |
-| `STUDIO_CSOUND_WASM` | path to `@csound/browser`'s `csound.js`, or `none` | `docs/studio/csound/csound.js` |
+| `STUDIO_CSOUND_WASM` | path to `@csound/browser`'s `csound.js`, or `none` | `studio-tools/js/csound/csound.js` |
 | `STUDIO_PYTHON` | Python that can import CsoundAC | `python3` |
 | `STUDIO_NODE` | Node.js executable | `node` on the PATH |
 | `CSOUNDAC_WASM_DIR` | Directory holding `CsoundAC.js` and `CsoundAC.wasm` | not set |
@@ -44,11 +43,11 @@ silicon) with:
 
 - Csound 7.0 (commit `f9434ffc`), installed in `/usr/local/bin`, framework
   in `/Library/Frameworks/CsoundLib64.framework`.
-- Node.js 26.13 from Homebrew; `@csound/browser` 7.0.0 under `docs/studio/csound/`.
+- Node.js 26.13 from Homebrew; `@csound/browser` 7.0.0 under `studio-tools/js/csound/`.
 - CsoundAC built from `~/csound-ac` (`v9.1.1-beta-26-gd884dea62`) with its
   Python module installed in the virtual environment `~/venv/csound`
   (Python 3.12.16).
-- The CsoundAC WebAssembly build in `~/csound-wasm/dist`.
+- The CsoundAC WebAssembly build in `~/csound-ac-wasm/dist`.
 - Apple clang for C++, Boost and Eigen from Homebrew.
 
 `studio-tools/config/studio-env.macos.example.sh` holds these settings.
@@ -75,8 +74,8 @@ does not build or modify them.
 3. Builds CsoundAC and its Python module from
    `https://github.com/gogins/csound-ac.git`, with submodules, with the
    options of the "Configure - Linux" step of the CsoundAC CI.
-4. Downloads the `csound-wasm` release (`v4.1.2-beta`,
-   `csound-wasm-4.0.0-beta.zip`) and extracts `CsoundAC.js` and
+4. Downloads the `csound-ac-wasm` release (`v4.1.2-beta`,
+   `csound-ac-wasm-4.0.0-beta.zip`) and extracts `CsoundAC.js` and
    `CsoundAC.wasm`.
 5. Writes `~/.local/ai-composition-studio/studio-env.sh`, which `studio`
    loads automatically, and `studio-versions.txt` with the commits built.
@@ -118,7 +117,7 @@ cloud environment until it prints "All checks that could run passed" there.
 
 - Csound and CsoundAC sources and binaries.
 - `CsoundAC.wasm` (about 33 MB) and `CsoundAC.js`; they come from the
-  `csound-wasm` repository's build or releases.
+  `csound-ac-wasm` repository's build or releases.
 - Samples, SoundFonts and plugins. A composition that needs them must
   record them (`studio accept --dependency samples:NAME`), and the
   environment must provide them; none are needed by the demonstration.

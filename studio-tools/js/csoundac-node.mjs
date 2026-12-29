@@ -8,7 +8,7 @@
 //   const text = score.getCsoundScore(12.0, false);
 //
 // CsoundAC.js and CsoundAC.wasm are not part of this repository. They come
-// from a csound-wasm build or release; set CSOUNDAC_WASM_DIR to the directory
+// from a csound-ac-wasm build or release; set CSOUNDAC_WASM_DIR to the directory
 // that holds both files.
 //
 // Two things differ from Python and must be respected (both verified):

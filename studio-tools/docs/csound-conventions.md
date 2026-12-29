@@ -38,7 +38,7 @@ from 0 (near) to 1 (far) as a reverberation send.
 
 Verified on macOS on 12 November 2026 against the CsoundAC source at
 `v9.1.1-beta-26-gd884dea62`, with the Python bindings (Python 3.12), the
-WebAssembly build (Node.js 26; both a local `csound-wasm` build and the
+WebAssembly build (Node.js 26; both a local `csound-ac-wasm` build and the
 `v4.1.2-beta` release), and the C++ library. `studio env` repeats the
 Python check in whatever environment it runs in and records the result in
 every manifest; the tests in `tests/test_generators.py` repeat all three.
